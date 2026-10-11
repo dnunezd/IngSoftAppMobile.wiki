@@ -1,3 +1,9 @@
+## Introducción
+
+Vinilos es una aplicación móvil para consultar y administrar un catálogo de álbumes musicales. Permite explorar álbumes y artistas, y a los coleccionistas les permite aportar información al catálogo: crear álbumes, agregarles tracks, comentarlos y marcar artistas favoritos.
+
+El proyecto se desarrolla para la materia de Aplicaciones Móviles y consume el servicio **BackVynils**, una API REST ya existente.
+
 ## Equipo
 
 * Daniel Alejandro Nuñez Donado
@@ -23,12 +29,6 @@
 | **Reunión del lunes** | **9:00 p. m. — Obligatoria, mínimo una hora. Planear la semana, definir objetivos y distribuir tareas.** |
 | Otras reuniones | Miércoles 9:00 p. m. para seguimiento, viernes 9:00 p. m. para avances y sábado 9:00 a. m. para trabajo colaborativo. |
 | Asistencia | Avisar con al menos dos horas de anticipación si no se puede asistir. |
-
-## Introducción
-
-Vinilos es una aplicación móvil para consultar y administrar un catálogo de álbumes musicales. Permite explorar álbumes y artistas, y a los coleccionistas les permite aportar información al catálogo: crear álbumes, agregarles tracks, comentarlos y marcar artistas favoritos.
-
-El proyecto se desarrolla para la materia de Aplicaciones Móviles y consume el servicio **BackVynils**, una API REST ya existente.
 
 ## Iteraciones del proyecto
 
