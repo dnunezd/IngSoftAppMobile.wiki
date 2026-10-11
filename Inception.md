@@ -1,1 +1,1 @@
-* [Listado de historias de usuario](Listado-de-historias-de-usuario)
+* En el [Listado de historias de usuario](Listado-de-historias-de-usuario) encontrará las historias de usuario seleccionadas para el desarrollo del proyecto, junto con los enlaces a sus respectivos detalles y actividades.
