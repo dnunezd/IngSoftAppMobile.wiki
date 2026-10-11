@@ -13,7 +13,7 @@ El proyecto se desarrolla para la materia de Aplicaciones Móviles y consume el 
 
 ## Iteraciones del proyecto
 
-* Inception
+* Inception[Inception]
 * Sprint 1
 * Sprint 2
 * Sprint 3
