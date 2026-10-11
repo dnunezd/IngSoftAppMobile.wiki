@@ -1,5 +1,7 @@
 ## Listado de Historias de usuario 
 
+En la siguiente tabla encontrará el listado de historias de usuario seleccionadas para el desarrollo del proyecto, junto con los enlaces a los detalles y actividades correspondientes a cada una.
+
 | Identificador | Nombre | Descripción |
 |---------------|--------|-------------|
 | [HU01](HU01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |
@@ -14,6 +16,12 @@
 | [HU15](HU15) | Agregar un álbum a un artista | Como coleccionista quiero agregar un álbum a un artista para actualizar su información. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |
 
 ## Producto Backlog
+
+El backlog reúne las historias de usuario del alcance de este entregable, ordenadas por prioridad. Las historias del visitante (HU01 a HU06) van primero porque permiten consultar la información del catálogo, no dependen de otras funcionalidades y dan valor desde el inicio. Después van las historias del coleccionista (HU10, HU07, HU08, HU09 y HU15), que permiten aportar información al catálogo.
+
+Cada historia tiene una estimación en **puntos de historia** con la escala de Fibonacci (2, 3 y 5), según su complejidad relativa: las de 2 puntos reutilizan una pantalla ya existente, las de 3 corresponden a una pantalla o formulario sencillo y las de 5 involucran varias pantallas, estados o llamadas a la API. El total estimado es de **42 puntos**.
+
+Al hacer clic en el identificador de cada historia se accede a su descripción detallada, con criterios de aceptación, mockups y actividades de las HUs.
 
 | Prioridad | Identificador | Nombre | Puntos |
 |-----------|---------------|--------|--------|
