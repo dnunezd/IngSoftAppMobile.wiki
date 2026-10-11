@@ -11,6 +11,13 @@ El proyecto se desarrolla para la materia de Aplicaciones Móviles y consume el 
 * Michael Andrés Mora Poveda
 * Ivette Lorena Nossa Ruiz
 
+## Iteraciones del proyecto
+
+* [Inception](Inception)
+* [Sprint 1](Sprint-1)
+* [Sprint 2](Sprint-2)
+* [Sprint 3](Sprint-3)
+
 ## Acuerdos de equipo
 
 * [Documento acuerdos de equipo](https://uniandes-my.sharepoint.com/:w:/g/personal/i_nossa_uniandes_edu_co/IQCL8zH-7XC5R4kztgQ3dyxYAQUgW0Tq85bMWZbcDW5CN60?e=BZaT4s)
@@ -30,9 +37,3 @@ El proyecto se desarrolla para la materia de Aplicaciones Móviles y consume el 
 | Otras reuniones | Miércoles 9:00 p. m. para seguimiento, viernes 9:00 p. m. para avances y sábado 9:00 a. m. para trabajo colaborativo. |
 | Asistencia | Avisar con al menos dos horas de anticipación si no se puede asistir. |
 
-## Iteraciones del proyecto
-
-* [Inception](Inception)
-* [Sprint 1](Sprint-1)
-* [Sprint 2](Sprint-2)
-* [Sprint 3](Sprint-3)
