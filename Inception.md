@@ -34,3 +34,9 @@ Al hacer clic en el identificador de cada historia se accede a su descripción d
 | 8 | [HU09](HU09) | Comentar un álbum | 3 |
 | 9 | [HU15](HU15) | Agregar un álbum a un artista | 5 |
 | | | **Total** | **37** |
+
+## Wireframe prototipo
+
+Inicios del prototipo
+
+* [Prototipo](https://www.figma.com/proto/CmEthhbfqWLLyhBRU9YLYm/Vinilos-App?timeline=keyframe&node-id=1-3&p=f&t=fXy7Rfa2i1z7ylcy-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3)
