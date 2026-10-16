@@ -2,8 +2,6 @@
 
 En esta página se registran las reuniones del equipo como evidencia del trabajo semanal. De acuerdo con los [acuerdos de equipo](Home#acuerdos-de-equipo), la reunión del **lunes a las 9:00 p. m.** es obligatoria (mínimo una hora) y en ella se planea la semana, se definen los objetivos y se distribuyen las tareas. Las reuniones de seguimiento (miércoles), avances (viernes) y trabajo colaborativo (sábado) también se registran aquí.
 
-Cada acta debe incluir al menos: fecha y hora, asistentes, temas tratados, acuerdos y decisiones, tareas asignadas (con su issue del tablero) y un enlace a la evidencia (grabación, captura de la videollamada o hilo de Slack). Para registrar una nueva reunión, copie la tabla de un acta anterior y agregue una fila en el registro de reuniones.
-
 ## Registro de reuniones
 
 | Semana | Fecha | Tipo de reunión | Acta |
