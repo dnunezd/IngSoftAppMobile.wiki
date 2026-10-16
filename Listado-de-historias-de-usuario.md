@@ -1,5 +1,6 @@
 | Identificador | Nombre | Descripción |
 |---------------|--------|-------------|
+| [HU00](HU00) | Ingreso a la plataforma | Como usuario de Vinilos quiero elegir si ingreso como visitante o como coleccionista (seleccionando mi perfil) para acceder a las funcionalidades que corresponden a mi rol. Esta HU es necesaria pues habilita el acceso a todas las funcionalidades del visitante y del coleccionista. |
 | [HU01](HU01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |
 | [HU02](HU02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |
 | [HU03](HU03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger lo que más me interesan. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |

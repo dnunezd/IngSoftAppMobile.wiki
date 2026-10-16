@@ -4,6 +4,7 @@ En la siguiente tabla encontrará el listado de historias de usuario seleccionad
 
 | Identificador | Nombre | Descripción |
 |---------------|--------|-------------|
+| [HU00](HU00) | Ingreso a la plataforma | Como usuario de Vinilos quiero elegir si ingreso como visitante o como coleccionista (seleccionando mi perfil) para acceder a las funcionalidades que corresponden a mi rol. Esta HU es necesaria pues habilita el acceso a todas las funcionalidades del visitante y del coleccionista. |
 | [HU01](HU01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |
 | [HU02](HU02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |
 | [HU03](HU03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger lo que más me interesan. Esta HU es necesaria pues hace parte de las funcionalidades más importantes del sistema. |
@@ -16,24 +17,25 @@ En la siguiente tabla encontrará el listado de historias de usuario seleccionad
 
 ## Producto Backlog
 
-El backlog reúne las historias de usuario del alcance de este entregable, ordenadas por prioridad. Las historias del visitante (HU01 a HU04) van primero porque permiten consultar la información del catálogo, no dependen de otras funcionalidades y dan valor desde el inicio. Después van las historias del coleccionista (HU10, HU07, HU08, HU09 y HU15), que permiten aportar información al catálogo.
+El backlog reúne las historias de usuario del alcance de este entregable, ordenadas por prioridad. La historia de ingreso (HU00) va primero porque es la puerta de entrada a la aplicación y de ella dependen las demás. Le siguen las historias del visitante (HU01 a HU04) porque permiten consultar la información del catálogo, no dependen de otras funcionalidades y dan valor desde el inicio. Después van las historias del coleccionista (HU10, HU07, HU08, HU09 y HU15), que permiten aportar información al catálogo.
 
-Cada historia tiene una estimación en **puntos de historia** con la escala de Fibonacci (3 y 5), según su complejidad relativa: las de 3 corresponden a una pantalla o formulario sencillo y las de 5 involucran varias pantallas, estados o llamadas a la API. El total estimado es de **37 puntos**.
+Cada historia tiene una estimación en **puntos de historia** con la escala de Fibonacci (3 y 5), según su complejidad relativa: las de 3 corresponden a una pantalla o formulario sencillo y las de 5 involucran varias pantallas, estados o llamadas a la API. El total estimado es de **40 puntos**.
 
 Al hacer clic en el identificador de cada historia se accede a su descripción detallada, con criterios de aceptación, mockups y actividades de las HUs.
 
 | Prioridad | Identificador | Nombre | Puntos |
 |-----------|---------------|--------|--------|
-| 1 | [HU01](HU01) | Consultar catálogo de álbumes | 5 |
-| 2 | [HU02](HU02) | Consultar la información detallada de un álbum | 5 |
-| 3 | [HU03](HU03) | Consultar el listado de artistas | 3 |
-| 4 | [HU04](HU04) | Consultar la información detallada de un artista | 3 |
-| 5 | [HU10](HU10) | Agregar artistas favoritos | 5 |
-| 6 | [HU07](HU07) | Crear un álbum | 5 |
-| 7 | [HU08](HU08) | Asociar tracks con un álbum | 3 |
-| 8 | [HU09](HU09) | Comentar un álbum | 3 |
-| 9 | [HU15](HU15) | Agregar un álbum a un artista | 5 |
-| | | **Total** | **37** |
+| 1 | [HU00](HU00) | Ingreso a la plataforma | 3 |
+| 2 | [HU01](HU01) | Consultar catálogo de álbumes | 5 |
+| 3 | [HU02](HU02) | Consultar la información detallada de un álbum | 5 |
+| 4 | [HU03](HU03) | Consultar el listado de artistas | 3 |
+| 5 | [HU04](HU04) | Consultar la información detallada de un artista | 3 |
+| 6 | [HU10](HU10) | Agregar artistas favoritos | 5 |
+| 7 | [HU07](HU07) | Crear un álbum | 5 |
+| 8 | [HU08](HU08) | Asociar tracks con un álbum | 3 |
+| 9 | [HU09](HU09) | Comentar un álbum | 3 |
+| 10 | [HU15](HU15) | Agregar un álbum a un artista | 5 |
+| | | **Total** | **40** |
 
 ## Wireframe prototipo
 
