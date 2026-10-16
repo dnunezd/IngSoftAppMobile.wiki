@@ -8,18 +8,18 @@ Cada acta debe incluir al menos: fecha y hora, asistentes, temas tratados, acuer
 
 | Semana | Fecha | Tipo de reunión | Acta |
 |---|---|---|---|
-| Semana 1 | _por completar_ | Planeación (lunes) | [Ver acta](#semana-1) |
-| Semana 2 | _por completar_ | Planeación (lunes) | [Ver acta](#semana-2) |
+| Semana 1 | 2026-10-05 | Planeación (lunes) | [Ver acta](#semana-1) |
+| Semana 2 | 2026-10-12 | Planeación (lunes) | [Ver acta](#semana-2) |
 
 ## Semana 1
 
-### Reunión de planeación — _fecha por completar_
+### Reunión de planeación — 2026-10-05
 
 | Campo | Detalle |
 |---|---|
-| Fecha y hora | |
-| Asistentes | |
-| Ausentes (y aviso previo) | |
+| Fecha y hora | 2026-10-05 (lunes), 9:00 p. m. |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
 | Temas tratados | |
 | Acuerdos y decisiones | |
 | Tareas asignadas | |
@@ -27,13 +27,13 @@ Cada acta debe incluir al menos: fecha y hora, asistentes, temas tratados, acuer
 
 ## Semana 2
 
-### Reunión de planeación — _fecha por completar_
+### Reunión de planeación — 2026-10-12
 
 | Campo | Detalle |
 |---|---|
-| Fecha y hora | |
-| Asistentes | |
-| Ausentes (y aviso previo) | |
+| Fecha y hora | 2026-10-12 (lunes), 9:00 p. m. |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
 | Temas tratados | |
 | Acuerdos y decisiones | |
 | Tareas asignadas | |
