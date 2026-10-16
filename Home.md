@@ -22,6 +22,8 @@ El proyecto se desarrolla para la materia de Aplicaciones Móviles y consume el 
 
 * [Documento acuerdos de equipo](https://uniandes-my.sharepoint.com/:w:/g/personal/i_nossa_uniandes_edu_co/IQCL8zH-7XC5R4kztgQ3dyxYAQUgW0Tq85bMWZbcDW5CN60?e=BZaT4s)
 
+* [Actas de reunión](Actas-de-reunión): evidencia de las reuniones semanales del equipo
+
 * Resumen de los acuerdos 
 
 | Tema | Acuerdos principales |
