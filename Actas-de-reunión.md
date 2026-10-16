@@ -2,7 +2,7 @@
 
 En esta página se registran las reuniones del equipo como evidencia del trabajo semanal. De acuerdo con los [acuerdos de equipo](Home#acuerdos-de-equipo), la reunión del **lunes a las 9:00 p. m.** es obligatoria (mínimo una hora) y en ella se planea la semana, se definen los objetivos y se distribuyen las tareas. Las reuniones de seguimiento (miércoles), avances (viernes) y trabajo colaborativo (sábado) también se registran aquí.
 
-Cada acta debe incluir al menos: fecha y hora, asistentes, temas tratados, acuerdos y decisiones, tareas asignadas (con su issue del tablero) y un enlace a la evidencia (grabación, captura de la videollamada o hilo de Slack).
+Cada acta debe incluir al menos: fecha y hora, asistentes, temas tratados, acuerdos y decisiones, tareas asignadas (con su issue del tablero) y un enlace a la evidencia (grabación, captura de la videollamada o hilo de Slack). Para registrar una nueva reunión, copie la tabla de un acta anterior y agregue una fila en el registro de reuniones.
 
 ## Registro de reuniones
 
@@ -38,21 +38,3 @@ Cada acta debe incluir al menos: fecha y hora, asistentes, temas tratados, acuer
 | Acuerdos y decisiones | |
 | Tareas asignadas | |
 | Evidencia | |
-
-## Plantilla de acta
-
-Para registrar una nueva reunión, copie este bloque al final de la semana correspondiente y agregue una fila en el registro de reuniones.
-
-```
-### <Tipo de reunión> — <AAAA-MM-DD>
-
-| Campo | Detalle |
-|---|---|
-| Fecha y hora | <AAAA-MM-DD, hh:mm – hh:mm> |
-| Asistentes | <nombres> |
-| Ausentes (y aviso previo) | <nombres, o "Ninguno"> |
-| Temas tratados | <lista de temas> |
-| Acuerdos y decisiones | <lista de acuerdos> |
-| Tareas asignadas | <tarea – responsable – issue #> |
-| Evidencia | <enlace a grabación, captura o hilo de Slack> |
-```
