@@ -23,19 +23,19 @@ Cada historia tiene una estimación en **puntos de historia** con la escala de F
 
 Al hacer clic en el identificador de cada historia se accede a su descripción detallada, con criterios de aceptación, mockups y actividades de las HUs.
 
-| Prioridad | Identificador | Nombre | Puntos |
-|-----------|---------------|--------|--------|
-| 1 | [HU00](HU00) | Ingreso a la plataforma | 3 |
-| 2 | [HU01](HU01) | Consultar catálogo de álbumes | 5 |
-| 3 | [HU02](HU02) | Consultar la información detallada de un álbum | 5 |
-| 4 | [HU03](HU03) | Consultar el listado de artistas | 3 |
-| 5 | [HU04](HU04) | Consultar la información detallada de un artista | 3 |
-| 6 | [HU10](HU10) | Agregar artistas favoritos | 5 |
-| 7 | [HU07](HU07) | Crear un álbum | 5 |
-| 8 | [HU08](HU08) | Asociar tracks con un álbum | 3 |
-| 9 | [HU09](HU09) | Comentar un álbum | 3 |
-| 10 | [HU15](HU15) | Agregar un álbum a un artista | 5 |
-| | | **Total** | **40** |
+| Prioridad | Identificador | Nombre | Sprint | Puntos |
+|-----------|---------------|--------|--------|--------|
+| 1 | [HU00](HU00) | Ingreso a la plataforma | Sprint 1 | 3 |
+| 2 | [HU01](HU01) | Consultar catálogo de álbumes | Sprint 1 | 5 |
+| 3 | [HU02](HU02) | Consultar la información detallada de un álbum | Sprint 1 | 5 |
+| 4 | [HU03](HU03) | Consultar el listado de artistas | Sprint 1 | 3 |
+| 5 | [HU04](HU04) | Consultar la información detallada de un artista | Sprint 2 | 3 |
+| 6 | [HU10](HU10) | Agregar artistas favoritos | Sprint 2 | 5 |
+| 7 | [HU07](HU07) | Crear un álbum | Sprint 2 | 5 |
+| 8 | [HU08](HU08) | Asociar tracks con un álbum | Sprint 3 | 3 |
+| 9 | [HU09](HU09) | Comentar un álbum | Sprint 3 | 3 |
+| 10 | [HU15](HU15) | Agregar un álbum a un artista | Sprint 3 | 5 |
+| | | **Total** | | **40** |
 
 ## Wireframe prototipo
 
