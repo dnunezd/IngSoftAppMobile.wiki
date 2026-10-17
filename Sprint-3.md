@@ -45,7 +45,7 @@ Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m
 * Los criterios de aceptación de cada historia se cumplen.
 * El código tiene pruebas unitarias y pasa las pruebas E2E contra el backend real.
 * Cada Pull Request fue revisado por al menos dos miembros del equipo y se integró con *squash and merge* a `develop`.
-* La wiki y los mockups de la historia están actualizados y el issues estan en Done.
+* La wiki y los mockups de la historia están actualizados y los issues están en Done.
 
 ## Retrospectiva
 
