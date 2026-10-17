@@ -43,10 +43,16 @@ Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m
 
 ## Definición de terminado
 
-* Los criterios de aceptación de cada historia se cumplen.
-* El código tiene pruebas unitarias y pasa las pruebas E2E contra el backend real.
-* Cada Pull Request fue revisado por al menos dos miembros del equipo y se integró con *squash and merge* a `develop`.
-* La wiki y los mockups de la historia están actualizados y los issues están en Done.
+1. Se cumplen todos los criterios de aceptación de la historia.
+2. El proyecto compila sin errores, el análisis estático (lint) no reporta problemas y las pruebas unitarias pasan.
+3. Las pruebas E2E de la historia pasan contra el backend real.
+4. La funcionalidad se probó en un emulador y no rompe las historias ya integradas.
+5. Se manejan los estados de carga, vacío y error, la app no se cierra ante fallos de red o del servidor y la rotación de pantalla no pierde datos.
+6. Los textos y las pantallas coinciden con los criterios de aceptación y con el wireframe.
+7. Cada Pull Request fue revisado por al menos dos miembros del equipo y se integró con *squash and merge* a `develop`.
+8. El Pull Request enlaza su issue (`Closes #n`) y explica qué cambia y cómo probarlo.
+9. La wiki y los mockups de la historia están actualizados y los issues están en Done.
+10. Al cierre del sprint hay una versión instalable (APK) etiquetada en `main` y la retrospectiva está completa.
 
 ## Retrospectiva
 
