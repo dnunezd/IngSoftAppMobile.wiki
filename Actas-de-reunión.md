@@ -47,7 +47,7 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Fecha y hora | 2026-10-19 (lunes), 9:00 p. m. |
 | Asistentes | *Por completar tras la reunión* |
 | Ausentes (y aviso previo) | *Por completar tras la reunión* |
-| Temas tratados | Cierre del Inception e inicio del [Sprint 1](Sprint-1):<br>1. **Cierre del Inception:** revisión del wireframe en Figma, que reúne todas las pantallas de las historias de usuario del visitante y del coleccionista, y de los issues de diseño que siguen abiertos.<br>2. **Retroalimentación de la entrega:** revisión de los comentarios del equipo docente sobre la entrega del Inception y definición de cómo atenderlos.<br>3. **Planeación del Sprint 1:** revisión de las historias HU00 a HU03, de las tareas y de sus responsables, y estimación de la carga de cada integrante.<br>4. **Tablero y repositorio:** actualización del estado de los issues en GitHub Projects y creación de la rama `develop` para Gitflow. |
+| Temas tratados | *Por completar tras la reunión* |
 | Acuerdos y decisiones | *Por completar tras la reunión* |
 | Tareas asignadas | *Por completar tras la reunión* |
 | Evidencia | *Por completar (captura de asistencia, grabación o acta)* |
