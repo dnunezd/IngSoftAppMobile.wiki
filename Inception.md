@@ -39,7 +39,7 @@ Al hacer clic en el identificador de cada historia se accede a su descripción d
 
 ## Wireframe prototipo
 
-Inicios del prototipo (Por ahora contiene Chooser de usuario, dos pantallas más y algunos clicks )
+Se desarrolló un único wireframe navegable de media fidelidad en Figma que contiene todas las pantallas a implementar para cada historia de usuario, tanto del visitante como del coleccionista (ingreso, catálogo y detalle de álbumes, listado y detalle de artistas, y las acciones del coleccionista: crear álbum, agregar tracks, comentar, artistas favoritos y asociar un álbum a un artista).
 
 * [Prototipo](https://www.figma.com/proto/CmEthhbfqWLLyhBRU9YLYm/Vinilos-App?timeline=keyframe&node-id=1-3&p=f&t=fXy7Rfa2i1z7ylcy-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3)
 
