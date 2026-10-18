@@ -45,6 +45,23 @@ Se desarrolló un único wireframe navegable de media fidelidad en Figma que con
 
 * [Diseño UX](https://www.figma.com/design/CmEthhbfqWLLyhBRU9YLYm/Vinilos-App?node-id=0-1&t=Ro9uo2TgXGdJk5bJ-1)
 
+## Retrospectiva
+
+Balance del equipo al cierre del Inception: qué funcionó, qué se debe mejorar y qué acciones se toman a partir del Sprint 1. Las filas están ordenadas por prioridad.
+
+| # | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
+|---|---|---|---|
+| 1 | Los acuerdos de equipo (reuniones, comunicación, uso de IA, Gitflow) se definieron entre todos en la semana 1 y quedaron documentados con grabación. | Los acuerdos son extensos y no todos se aplican aún (por ejemplo, Gitflow sin rama `develop`). | Crear la rama `develop`, proteger `main` y repasar los acuerdos en la reunión de planeación de cada semana. |
+| 2 | Se seleccionaron y priorizaron 10 historias de usuario, con estimación en puntos (40 en total) repartidas en tres sprints. | La estimación se hizo por complejidad relativa, sin datos reales de velocidad del equipo. | Reestimar al cierre del Sprint 1 con la velocidad real y ajustar la carga de los Sprint 2 y 3. |
+| 3 | Cada historia tiene criterios de aceptación detallados (carga, vacío, error, rotación) que guían el desarrollo y las pruebas. | Algunos criterios pueden interpretarse de más de una forma y no todos son fácilmente verificables. | Revisar los criterios de cada historia al iniciar su sprint y convertirlos en casos de prueba. |
+| 4 | El backlog se convirtió en 63 issues con etiquetas, milestone, responsable, prioridad, tamaño, estimación y fechas, enlazados a la wiki. | El conteo de issues cambió al agregar la HU00 y el acta quedó desactualizada hasta que se revisó. | Contrastar wiki, issues y actas al cierre de cada semana para que las cifras coincidan. |
+| 5 | Se creó un único wireframe navegable en Figma con todas las pantallas de las historias del visitante y del coleccionista, con acceso restringido a integrantes y tutores. | El diseño se completó tarde; parte de los issues de diseño siguió abierta cerca de la fecha de cierre. | Cerrar los issues de diseño pendientes y fijar una fecha interna de revisión del wireframe antes de cada sprint. |
+| 6 | El tablero Kanban tiene las columnas acordadas (TO-DO, Diseño, Implementación, Integración, Pruebas, Done) y todas las tareas están asignadas. | El estado del tablero y el de los issues no siempre coincidió (tareas en Done con el issue abierto). | Cerrar el issue al mover la tarea a Done y revisar el tablero en la reunión de seguimiento del miércoles. |
+| 7 | Las reuniones semanales de planeación se registraron en actas con asistentes, temas, acuerdos, tareas y evidencia. | Falta evidencia en video de algunas reuniones y las actas se redactan al final de la semana. | Redactar el acta durante o inmediatamente después de la reunión y adjuntar siempre captura de asistencia o grabación. |
+| 8 | La wiki tiene una estructura clara: Home, Inception, una página por historia, páginas de sprint y actas. | Las páginas de sprint estuvieron vacías al inicio y hubo contenido duplicado y nombres inconsistentes (Sprint 0 frente a Inception). | Mantener un solo nombre por etapa, evitar duplicados y actualizar la wiki al terminar cada tarea. |
+| 9 | La entrega recibió retroalimentación del equipo docente que permitió detectar a tiempo los faltantes del diseño UX y de la documentación. | Los comentarios del equipo docente aún no estaban incorporados en la versión entregada. | Registrar los comentarios recibidos, asignar responsables y verificar en la reunión del lunes que se atiendan antes de la siguiente entrega. |
+| 10 | El trabajo se distribuyó entre los cuatro integrantes, con responsable general por historia y actividades en conjunto. | La carga no está equilibrada entre roles (por ejemplo, las pruebas E2E se concentran en pocas personas) y aún no hay código ni integración continua. | Equilibrar responsables en la planeación del Sprint 1 y configurar compilación, lint y pruebas automáticas desde el primer Pull Request. |
+
 ## Reuniones del equipo
 
 Las actas de las reuniones semanales de esta etapa están en [Actas de reunión](Actas-de-reunión).
