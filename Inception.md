@@ -43,6 +43,8 @@ Se desarrolló un único wireframe navegable de media fidelidad en Figma que con
 
 * [Prototipo](https://www.figma.com/proto/CmEthhbfqWLLyhBRU9YLYm/Vinilos-App?timeline=keyframe&node-id=1-3&p=f&t=fXy7Rfa2i1z7ylcy-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3)
 
+* [Diseño UX](https://www.figma.com/design/CmEthhbfqWLLyhBRU9YLYm/Vinilos-App?node-id=0-1&t=Ro9uo2TgXGdJk5bJ-1)
+
 ## Reuniones del equipo
 
 Las actas de las reuniones semanales de esta etapa están en [Actas de reunión](Actas-de-reunión).
