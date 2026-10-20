@@ -103,11 +103,9 @@ sequenceDiagram
     end
 ```
 
-### Acceso a datos y DAO
+### Acceso a datos
 
-Para el Sprint 1 el acceso a datos se limita al backend: todas las historias del sprint (HU00 a HU03) solo **consultan** información y la definición de terminado exige probarlas contra el backend real. Por eso el acceso se encapsula en una interfaz de acceso por entidad (por ejemplo `AlbumApi`), que es la única que conoce las rutas y los formatos del backend, y el resto de la app depende únicamente del `Repository`.
-
-No se incluye base de datos local en este sprint porque ninguna historia pide funcionar sin conexión ni guardar datos en el dispositivo. Si en un sprint posterior una historia lo requiere (por ejemplo, ver el catálogo sin conexión o conservar datos propios del dispositivo), se agrega **Room** con un **DAO** por entidad (`AlbumDao`) dentro del `Repository`, que pasaría a decidir si responde con los datos locales o con los remotos. Como las pantallas y los `ViewModel` solo hablan con el `Repository`, ese cambio no los afecta.
+Todos los datos provienen del backend: las historias del sprint (HU00 a HU03) solo **consultan** información y la definición de terminado exige probarlas contra el backend real. El acceso se encapsula en una interfaz por entidad (por ejemplo `AlbumApi`), que es la única que conoce las rutas y los formatos del backend, y el resto de la app depende únicamente del `Repository`.
 
 ### Organización de paquetes
 
