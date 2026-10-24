@@ -152,6 +152,7 @@ Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m
 
 ## Estrategia de pruebas
 
+En proceso
 
 ## Retrospectiva
 
