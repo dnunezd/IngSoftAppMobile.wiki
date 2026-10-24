@@ -45,9 +45,9 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Campo | Detalle |
 |---|---|
 | Fecha y hora | 2026-10-19 (lunes), 9:00 p. m. |
-| Asistentes | *Por completar tras la reunión* |
-| Ausentes (y aviso previo) | *Por completar tras la reunión* |
-| Temas tratados | *Por completar tras la reunión* |
-| Acuerdos y decisiones | *Por completar tras la reunión* |
-| Tareas asignadas | *Por completar tras la reunión* |
-| Evidencia | *Por completar (captura de asistencia, grabación o acta)* |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
+| Temas tratados | Inicio del [Sprint 1](Sprint-1):<br>1. **Scaffolding del proyecto:** definición de la estructura base del proyecto para que todos los integrantes trabajen sobre la misma estructura al iniciar el desarrollo de las historias de usuario.<br>2. **Historias de usuario del Sprint 1:** inicio del desarrollo de las historias priorizadas: [HU00](HU00) Ingreso a la plataforma (3 puntos), [HU01](HU01) Consultar catálogo de álbumes (5 puntos), [HU02](HU02) Consultar la información detallada de un álbum (5 puntos) y [HU03](HU03) Consultar el listado de artistas (3 puntos).<br>3. **Pautas del curso:** revisión de las pautas de desarrollo y arquitectura de la aplicación Vinilos descritas en Coursera, para detallar en la wiki los avances de la semana y generar los entregables correspondientes. |
+| Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 2](#semana-2).<br>• Generar primero un PR prioritario de scaffolding y, una vez integrado, iniciar la implementación de las historias de usuario.<br>• Cada integrante tiene asignadas varias actividades de las historias de usuario del Sprint 1.<br>• Avanzar esta semana en la implementación de las historias, para que en la siguiente semana del Sprint 1 se defina la estrategia de pruebas alrededor de ellas. |
+| Tareas asignadas | Actividades de implementación de esta semana (detalle e issues en [Sprint 1](Sprint-1#tareas-del-sprint)):<br>• **Daniel Nuñez:** HU00 (consulta de coleccionistas, pantalla de ingreso y selector de coleccionista, sesión según el rol).<br>• **Jeffrey Díaz:** HU01 (consumo de `GET /albums`, pantalla del catálogo y acceso desde el ingreso).<br>• **Lorena Nossa:** HU02 (consumo de `GET /albums/{id}`, pantalla del detalle del álbum y navegación desde el catálogo).<br>• **Michael Mora:** HU03 (consumo de `GET /musicians` y `GET /bands`, pantalla del listado de artistas y navegación al detalle del artista).<br>• **Todos los integrantes:** revisar las pautas de desarrollo y arquitectura de Coursera y actualizar la wiki con los avances de la semana. |
+| Evidencia | Reunión realizada en Microsoft Teams. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 3](images/acta-semana-3-asistencia.webp) |
