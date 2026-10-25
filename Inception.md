@@ -47,8 +47,6 @@ Se desarrolló un único wireframe navegable de media fidelidad en Figma que con
 
 ## Retrospectiva
 
-<img width="2400" height="1400" alt="tablero_retrospectiva_espanol" src="https://github.com/user-attachments/assets/6c0de421-a56e-462b-960f-3faf4726f547" />
-
 Balance del equipo al cierre del Inception: qué funcionó, qué se debe mejorar y qué acciones se toman a partir del Sprint 1. Las filas están ordenadas por prioridad.
 
 | # | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
