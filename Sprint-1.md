@@ -57,7 +57,20 @@ La app consume [BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils) 
 
 ### Convenciones UML de los diagramas
 
-Los diagramas siguen UML 2.5 y se dibujan con [Mermaid](https://mermaid.js.org/), que la wiki muestra directamente (los de componentes y paquetes usan su diagrama de flujo con los símbolos de UML). Visibilidad `+` público, `-` privado y `#` protegido; `/` marca un atributo derivado y los miembros de un `companion object` aparecen subrayados. Flechas: herencia (continua con triángulo), realización (punteada con triángulo), composición (rombo lleno), asociación con rol y multiplicidad, y dependencia punteada con `«create»`, `«use»`, `«call»` o `«import»`. `«layer»` marca una capa de MVVM (convención no estándar) y `«dataclass»`, `«object»` y `«utility»` corresponden a construcciones de Kotlin.
+Los diagramas siguen UML 2.5 y se dibujan con [Mermaid](https://mermaid.js.org/), que la wiki muestra directamente (los de componentes y paquetes usan su diagrama de flujo con los símbolos de UML).
+
+| Elemento | Significado |
+|---|---|
+| `+` `-` `#` | Visibilidad pública, privada y protegida |
+| `/atributo` | Atributo derivado (se calcula a partir de otros) |
+| <ins>miembro</ins> | Miembro de un `companion object` (estático) |
+| `A ───▷ B` | Herencia: A hereda de B |
+| `A ┄┄┄▷ B` | Realización: A implementa la interfaz B |
+| `A ◆─── B` | Composición: A crea a B y controla su ciclo de vida |
+| `A ───> B` | Asociación: A tiene una referencia a B, con nombre de rol y multiplicidad |
+| `A ┄┄┄> B` | Dependencia: A crea (`«create»`), usa (`«use»`), invoca (`«call»`) o importa (`«import»`) a B |
+| `«layer»` | Capa de MVVM (convención no estándar de UML) |
+| `«dataclass»` `«object»` `«utility»` | Data class, objeto único y funciones de nivel superior de Kotlin |
 
 ### Diagrama de componentes
 
