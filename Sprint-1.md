@@ -14,8 +14,8 @@
 | Historia | Nombre | Puntos | Responsable | Estado | Pull Request |
 |---|---|---|---|---|---|
 | [HU00](HU00) | Ingreso a la plataforma | 3 | Daniel Nuñez | Integrada en `develop` | [#64](https://github.com/dnunezd/IngSoftAppMobile/pull/64), [#75](https://github.com/dnunezd/IngSoftAppMobile/pull/75) (evidencia E2E) |
-| [HU01](HU01) | Consultar catálogo de álbumes | 5 | Jeffrey Díaz | Integrada en `develop` | [#72](https://github.com/dnunezd/IngSoftAppMobile/pull/72), [#78](https://github.com/dnunezd/IngSoftAppMobile/pull/78) (evidencia E2E, en revisión) |
-| [HU02](HU02) | Consultar la información detallada de un álbum | 5 | Lorena Nossa | Integrada en `develop` | [#71](https://github.com/dnunezd/IngSoftAppMobile/pull/71), [#77](https://github.com/dnunezd/IngSoftAppMobile/pull/77) (pruebas E2E, en revisión) |
+| [HU01](HU01) | Consultar catálogo de álbumes | 5 | Jeffrey Díaz | Integrada en `develop` | [#72](https://github.com/dnunezd/IngSoftAppMobile/pull/72), [#78](https://github.com/dnunezd/IngSoftAppMobile/pull/78) (evidencia E2E) |
+| [HU02](HU02) | Consultar la información detallada de un álbum | 5 | Lorena Nossa | Integrada en `develop` | [#71](https://github.com/dnunezd/IngSoftAppMobile/pull/71), [#77](https://github.com/dnunezd/IngSoftAppMobile/pull/77) (pruebas E2E) |
 | [HU03](HU03) | Consultar el listado de artistas | 3 | Michael Mora | Integrada en `develop` | [#66](https://github.com/dnunezd/IngSoftAppMobile/pull/66), [#76](https://github.com/dnunezd/IngSoftAppMobile/pull/76) (pruebas E2E) |
 
 Además se integró una mejora transversal que no corresponde a una historia: el **`ServiceAdapter`** como único punto de acceso al backend y el ajuste de `minSdk` a 23 ([#68](https://github.com/dnunezd/IngSoftAppMobile/pull/68)).
