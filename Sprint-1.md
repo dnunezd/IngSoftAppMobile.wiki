@@ -125,7 +125,7 @@ flowchart TB
 | Entidad | Historias | View | ViewModel | Model | Estado |
 |---|---|---|---|---|---|
 | Coleccionistas | HU00 | `PantallaIngreso`, `PantallaColeccionistas`, `PantallaInicio` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` (#64) |
-| Álbumes | HU01 | Pantalla del catálogo | `AlbumsViewModel` | `AlbumRepository` → `GET /albums` | En desarrollo |
+| Álbumes | HU01 | `PantallaCatalogo` | `AlbumsViewModel` | `AlbumRepository` → `GET /albums` | En `develop` (#72) |
 | Álbumes | HU02 | `PantallaDetalleAlbum` | `AlbumViewModel` | `AlbumRepository` → `GET /albums/{id}` | En desarrollo |
 | Artistas | HU03 | `PantallaArtistas` | `ArtistsViewModel` | `ArtistRepository` → `GET /musicians`, `GET /bands` | En revisión (#66) |
 | Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost`, `Rutas` | Sesión: `SessionViewModel` | `ServiceAdapter` (#68) | En `develop` |
@@ -330,7 +330,7 @@ Clases de cada historia del sprint según el patrón:
 | Entidad · HU | `ViewModel` | `UiState` | Repositorio | Interfaz Retrofit → DTO | Modelo | Particularidades |
 |---|---|---|---|---|---|---|
 | Coleccionistas · HU00 | `CollectorsViewModel` | `CollectorsUiState`: `Cargando`, `Exito`, `Vacio`, `Error` | `CollectorRepository.obtenerColeccionistas()` | `CollectorApi.getCollectors()` → `CollectorDto` | `Collector` | Búsqueda por nombre o correo con `buscar(texto)`. |
-| Álbumes · HU01 | `AlbumsViewModel` | `AlbumsUiState`: mismos estados | `AlbumRepository.obtenerAlbumes()` | `AlbumApi.getAlbums()` → `AlbumDto` | `Album` | Actualización al deslizar con `actualizar()`. Pendiente (T01-2, T01-3). |
+| Álbumes · HU01 | `AlbumsViewModel` | `AlbumsUiState`: `Cargando`, `Exito(albumes)`, `Vacio`, `Error`; `Exito` y `Vacio` llevan `actualizando` y `errorAlActualizar` | `AlbumRepository.obtenerAlbumes()` | `AlbumApi.obtenerAlbumes()` → `AlbumDto` | `AlbumResumen` (id, nombre, portada, género, artista y año) | El repositorio descarta los álbumes incompletos y los ordena alfabéticamente. Actualización al deslizar con `actualizar()`; si falla, la lista se conserva y se avisa una vez (`avisoMostrado()`). |
 | Álbumes · HU02 | `AlbumViewModel` | `AlbumUiState`: `Cargando`, `Exito(album)`, `NoDisponible`, `Error` | `AlbumRepository.obtenerAlbum(id)` | `AlbumApi.obtenerAlbum(id)` → `Response<AlbumDto>` | `Album`, compuesto por `Cancion`, `Artista` y `Comentario` (0..* cada uno) | Si el backend responde 404 el repositorio devuelve `AlbumNoDisponible` (subclase de `Exception`) en lugar de `ErrorDeCarga`. Comparte `AlbumRepository` con HU01. |
 | Artistas · HU03 | `ArtistsViewModel` | `ArtistsUiState`: mismos estados que coleccionistas | `ArtistRepository.obtenerArtistas()` | `ArtistApi.getMusicians()` → `MusicianDto` y `ArtistApi.getBands()` → `BandDto` | `Artist` con `type: ArtistType` (`MUSICO`, `BANDA`) | Consulta músicos y bandas en paralelo, los une y los ordena alfabéticamente sin distinguir tildes ni mayúsculas. Búsqueda por nombre. |
 
