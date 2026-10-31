@@ -16,7 +16,7 @@
 | [HU00](HU00) | Ingreso a la plataforma | 3 | Daniel Nuñez | Integrada en `develop` | [#64](https://github.com/dnunezd/IngSoftAppMobile/pull/64) |
 | [HU01](HU01) | Consultar catálogo de álbumes | 5 | Jeffrey Díaz | En desarrollo | (*) |
 | [HU02](HU02) | Consultar la información detallada de un álbum | 5 | Lorena Nossa | En desarrollo (rama `feature/HU02-consultar-detalle-album`) | (*) |
-| [HU03](HU03) | Consultar el listado de artistas | 3 | Michael Mora | En revisión | [#66](https://github.com/dnunezd/IngSoftAppMobile/pull/66) |
+| [HU03](HU03) | Consultar el listado de artistas | 3 | Michael Mora | Integrada en develop | [#66](https://github.com/dnunezd/IngSoftAppMobile/pull/66) |
 
 Además se integró una mejora transversal que no corresponde a una historia: el **`ServiceAdapter`** como único punto de acceso al backend y el ajuste de `minSdk` a 23 ([#68](https://github.com/dnunezd/IngSoftAppMobile/pull/68)).
 
