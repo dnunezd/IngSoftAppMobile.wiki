@@ -9,6 +9,7 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Semana 1 | 2026-10-05 | Planeación (lunes) | [Ver acta](#semana-1) |
 | Semana 2 | 2026-10-12 | Planeación (lunes) | [Ver acta](#semana-2) |
 | Semana 3 | 2026-10-19 | Planeación (lunes) | [Ver acta](#semana-3) |
+| Semana 4 | 2026-10-26 | Planeación (lunes) | [Ver acta](#semana-4) |
 
 ## Semana 1
 
@@ -51,3 +52,17 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 2](#semana-2).<br>• Generar primero un PR prioritario de scaffolding y, una vez integrado, iniciar la implementación de las historias de usuario.<br>• Cada integrante tiene asignadas varias actividades de las historias de usuario del Sprint 1.<br>• Avanzar esta semana en la implementación de las historias, para que en la siguiente semana del Sprint 1 se defina la estrategia de pruebas alrededor de ellas. |
 | Tareas asignadas | Actividades de implementación de esta semana (detalle e issues en [Sprint 1](Sprint-1#tareas-del-sprint)):<br>• **Daniel Nuñez:** HU00 (consulta de coleccionistas, pantalla de ingreso y selector de coleccionista, sesión según el rol).<br>• **Jeffrey Díaz:** HU01 (consumo de `GET /albums`, pantalla del catálogo y acceso desde el ingreso).<br>• **Lorena Nossa:** HU02 (consumo de `GET /albums/{id}`, pantalla del detalle del álbum y navegación desde el catálogo).<br>• **Michael Mora:** HU03 (consumo de `GET /musicians` y `GET /bands`, pantalla del listado de artistas y navegación al detalle del artista).<br>• **Todos los integrantes:** revisar las pautas de desarrollo y arquitectura de Coursera y actualizar la wiki con los avances de la semana. |
 | Evidencia | Reunión realizada en Microsoft Teams. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 3](images/acta-semana-3-asistencia.webp) |
+
+## Semana 4
+
+### Reunión de planeación — 2026-10-26
+
+| Campo | Detalle |
+|---|---|
+| Fecha y hora | 2026-10-26 (lunes), 9:00 p. m. |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
+| Temas tratados | Continuación del [Sprint 1](Sprint-1):<br>1. **Historias de usuario pendientes:** seguimiento al desarrollo de las historias del Sprint 1 que siguen en curso: [HU00](HU00), [HU01](HU01), [HU02](HU02) y [HU03](HU03).<br>2. **Pruebas E2E:** implementación de las pruebas E2E de cada historia de usuario contra el backend BackVynils.<br>3. **Estrategia de pruebas:** documentación en la wiki de la estrategia de pruebas del sprint.<br>4. **Inventario de pruebas:** registro, por cada funcionalidad, de sus escenarios de prueba y de las evidencias de su ejecución. |
+| Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 3](#semana-3).<br>• Continuar con el desarrollo de las historias de usuario pendientes del Sprint 1.<br>• Cada integrante implementa las pruebas E2E de las historias de usuario a su cargo.<br>• Documentar la estrategia de pruebas en la wiki.<br>• Consolidar el inventario de pruebas por funcionalidad, con sus escenarios y las evidencias de ejecución.<br>• Mantener la wiki actualizada con los avances de cada historia de usuario. |
+| Tareas asignadas | Cada integrante, sobre las historias de usuario a su cargo, termina su desarrollo, implementa sus pruebas E2E con sus escenarios y evidencias de ejecución, y actualiza la wiki:<br>• **Daniel Nuñez:** [HU00](HU00) Ingreso a la plataforma.<br>• **Jeffrey Díaz:** [HU01](HU01) Consultar catálogo de álbumes.<br>• **Lorena Nossa:** [HU02](HU02) Consultar la información detallada de un álbum.<br>• **Michael Mora:** [HU03](HU03) Consultar el listado de artistas.<br>• **Todos los integrantes:** documentar la estrategia de pruebas y completar el inventario de pruebas por funcionalidad en la wiki. |
+| Evidencia | Reunión realizada en Microsoft Teams. |
