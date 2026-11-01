@@ -8,7 +8,7 @@
 | Tablero e issues | [GitHub Projects](https://github.com/users/dnunezd/projects/1/views/1) · [issues del Sprint 1](https://github.com/dnunezd/IngSoftAppMobile/milestone/2) (tareas T00 a T03) |
 | Versión entregada | [`v1.0.0`](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v1.0.0) en `main`, con el APK `vinilos-v1.0.0.apk` adjunto al release (Android 6.0 o superior). Se compila con `-PbaseUrl=http://localhost:3000/` para usarse en un dispositivo físico con BackVynils en el computador y `adb reverse tcp:3000 tcp:3000` |
 | Retrospectiva del Inception | [Inception → Retrospectiva](Inception#retrospectiva) |
-| Estrategia de pruebas| [Contexto](#estrategia-de-pruebas) y [Documento](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE) |
+| Estrategia de pruebas| [Contexto](#estrategia-de-pruebas) y [Documento](https://uniandes-my.sharepoint.com/:b:/g/personal/ma_morap1_uniandes_edu_co/IQBh9CK-fDSbS6Rutr7qQ55IAQDHaJjx2SvZIpjoaN9eYno) |
 | Evidencias Pruebas E2E| [Inventario Pruebas E2E - Sprint 1](https://uniandes-my.sharepoint.com/:x:/g/personal/ma_morap1_uniandes_edu_co/IQCMtBNA2vLmRYdOSdQH-DiyARfhYOd75t1h_caLU00vBlE) |
 |APK de la aplicación|[Descargar Aquí](https://uniandes-my.sharepoint.com/:u:/g/personal/ma_morap1_uniandes_edu_co/IQDv3Ob41NMqRIkr7Lwkzk27Aa7AiHoFE-q2Id6ZL6wJS44?e=qFRuPI)|
 
@@ -382,7 +382,7 @@ sequenceDiagram
 
 # Estrategia de pruebas
 
-La estrategia de pruebas completa de Vinilos (objetivos, niveles y técnicas, duración, presupuesto y distribución de esfuerzo) está en el documento [Estrategia de pruebas - Iteración 1](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=CCXv1A).
+La estrategia de pruebas completa de Vinilos (objetivos, niveles y técnicas, duración, presupuesto y distribución de esfuerzo) está en el documento [Estrategia de pruebas - Iteración 1](https://uniandes-my.sharepoint.com/:b:/g/personal/ma_morap1_uniandes_edu_co/IQBh9CK-fDSbS6Rutr7qQ55IAQDHaJjx2SvZIpjoaN9eYno).
 
 Esta página describe únicamente **en qué ambiente** y **con qué datos** se ejecutaron las pruebas del Sprint 1 (HU00 a HU03).
 
