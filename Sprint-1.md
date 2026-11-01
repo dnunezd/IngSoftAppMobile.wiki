@@ -461,6 +461,7 @@ Cada fila de la tabla corresponde a un escenario de prueba e indica:
 
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/cbe3a14a-302c-4e00-ad57-ff571eeadd90" />
 
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/7b86e979-97ca-4bc3-87a5-5b31d32095f2" />
 
 ---
 
