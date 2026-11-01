@@ -457,9 +457,9 @@ Cada fila de la tabla corresponde a un escenario de prueba e indica:
 - **Herramienta de ejecución** utilizada (Jetpack Compose UI Test – AndroidX Test).
 - **Estado final** de la prueba (éxito o fallo).
 
-## Evidencia pruebas unitarias en GitHubAction por PR
+## Evidencias pruebas unitarias en GitHubAction por PR
 
-<img width="1130" height="793" alt="image" src="https://github.com/user-attachments/assets/cbe3a14a-302c-4e00-ad57-ff571eeadd90" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/cbe3a14a-302c-4e00-ad57-ff571eeadd90" />
 
 
 ---
