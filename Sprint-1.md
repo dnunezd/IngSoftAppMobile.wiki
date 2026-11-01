@@ -380,7 +380,7 @@ sequenceDiagram
 
 # Estrategia de pruebas
 
-La estrategia de pruebas completa de Vinilos (objetivos, niveles y técnicas, duración, presupuesto y distribución de esfuerzo) está en el documento [Estrategia de pruebas - Iteración 1](ENLACE-AL-DOCUMENTO).
+La estrategia de pruebas completa de Vinilos (objetivos, niveles y técnicas, duración, presupuesto y distribución de esfuerzo) está en el documento [Estrategia de pruebas - Iteración 1](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=CCXv1A).
 
 Esta página describe únicamente **en qué ambiente** y **con qué datos** se ejecutaron las pruebas del Sprint 1 (HU00 a HU03).
 
