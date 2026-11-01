@@ -461,6 +461,8 @@ Cada fila de la tabla corresponde a un escenario de prueba e indica:
 
 Por cada Pull Request (PR) se ejecutan automáticamente pruebas mediante **GitHub Actions**. Este flujo de integración continua se encarga de ejecutar las pruebas unitarias asociadas a cada Historia de Usuario (HU), con el fin de verificar que los cambios realizados no afecten el funcionamiento del código existente y que la implementación cumpla con las validaciones definidas antes de integrar los cambios a la rama correspondiente.
 
+Cabe aclarar que cada HU se desarrolló aplicando **TDD (Test-Driven Development)**, es decir, primero se definieron y ejecutaron las pruebas y, posteriormente, se implementó el código necesario para hacerlas pasar. De esta manera, las pruebas unitarias acompañaron el desarrollo de cada funcionalidad desde el inicio.
+
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/cbe3a14a-302c-4e00-ad57-ff571eeadd90" />
 
 Flujo explicado:
