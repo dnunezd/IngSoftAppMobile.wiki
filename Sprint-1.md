@@ -10,7 +10,7 @@
 | Retrospectiva del Inception | [Inception → Retrospectiva](Inception#retrospectiva) |
 | Estrategia de pruebas| [Contexto](#estrategia-de-pruebas) y [Documento](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE) |
 | Evidencias Pruebas E2E| [Inventario Pruebas E2E - Sprint 1](https://uniandes-my.sharepoint.com/:x:/g/personal/ma_morap1_uniandes_edu_co/IQCMtBNA2vLmRYdOSdQH-DiyARfhYOd75t1h_caLU00vBlE) |
-|APK de la aplicación|[Descargar Aquí](https://uniandes-my.sharepoint.com/:u:/g/personal/ma_morap1_uniandes_edu_co/IQCH_uznGIPeTIDk1uls08hrAbNjv0NOiMweFJWM_bE3Tbg?e=2Z23J7)|
+|APK de la aplicación|[Descargar Aquí](https://uniandes-my.sharepoint.com/:u:/g/personal/ma_morap1_uniandes_edu_co/IQBdfQnu2YlpQqIUqKhXKQtVAQrM3Yn1gn6VGBGFgUAEZXM?e=bq4IhL)|
 
 ## Historias de usuario del sprint
 
