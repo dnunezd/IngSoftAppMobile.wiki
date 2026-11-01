@@ -442,7 +442,7 @@ Las portadas y fotos de los datos de ejemplo vienen de sitios externos, y alguna
 
 Las pruebas no modifican los datos. Si algún caso los alterara, se restauran con el script `sql/data.sql` de BackVynils, que borra y vuelve a insertar el conjunto de ejemplo.
 
-### Inventario Pruebas E2E - Sprint 1
+## Inventario Pruebas E2E - Sprint 1
 
 El inventario completo de las pruebas del Sprint 1 y su evidencia de ejecución está en el archivo [Inventario de pruebas y evidencia - Sprint 1](https://uniandes-my.sharepoint.com/:x:/r/personal/ma_morap1_uniandes_edu_co/_layouts/15/Doc.aspx?sourcedoc=%7B4013B48C-F2DA-45E6-874E-49D407F838B2%7D&file=inventario-pruebas-e2e.xlsx&action=default&mobileredirect=true&wdwpf=t). Es la fuente de trazabilidad entre las historias, las pruebas y los objetivos de esta estrategia.
 
