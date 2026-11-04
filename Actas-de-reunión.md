@@ -10,6 +10,7 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Semana 2 | 2026-10-12 | Planeación (lunes) | [Ver acta](#semana-2) |
 | Semana 3 | 2026-10-19 | Planeación (lunes) | [Ver acta](#semana-3) |
 | Semana 4 | 2026-10-26 | Planeación (lunes) | [Ver acta](#semana-4) |
+| Semana 5 | 2026-11-03 | Planeación (martes) | [Ver acta](#semana-5) |
 
 ## Semana 1
 
@@ -66,3 +67,17 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 3](#semana-3).<br>• Continuar con el desarrollo de las historias de usuario pendientes del Sprint 1.<br>• Cada integrante implementa las pruebas E2E de las historias de usuario a su cargo.<br>• Documentar la estrategia de pruebas en la wiki.<br>• Consolidar el inventario de pruebas por funcionalidad, con sus escenarios y las evidencias de ejecución.<br>• Mantener la wiki actualizada con los avances de cada historia de usuario. |
 | Tareas asignadas | Cada integrante, sobre las historias de usuario a su cargo, termina su desarrollo, implementa sus pruebas E2E con sus escenarios y evidencias de ejecución, y actualiza la wiki:<br>• **Daniel Nuñez:** [HU00](HU00) Ingreso a la plataforma.<br>• **Jeffrey Díaz:** [HU01](HU01) Consultar catálogo de álbumes.<br>• **Lorena Nossa:** [HU02](HU02) Consultar la información detallada de un álbum.<br>• **Michael Mora:** [HU03](HU03) Consultar el listado de artistas.<br>• **Todos los integrantes:** documentar la estrategia de pruebas y completar el inventario de pruebas por funcionalidad en la wiki. |
 | Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 4](images/acta-semana-4-asistencia.webp) |
+
+## Semana 5
+
+### Reunión de planeación — 2026-11-03
+
+| Campo | Detalle |
+|---|---|
+| Fecha y hora | 2026-11-03 (martes), 9:00 p. m. |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
+| Temas tratados | Inicio del [Sprint 2](Sprint-2): revisión de los entregables del sprint, definición de los primeros avances y preparación de preguntas para los tutores y el profesor:<br>1. **Historias de usuario del sprint:** implementación de [HU04](HU04) Consultar la información detallada de un artista, [HU10](HU10) Agregar artistas favoritos y [HU07](HU07) Crear un álbum, y su estrategia de pruebas.<br>2. **Micro optimizaciones:** se solicita un reporte de micro optimizaciones en la wiki.<br>3. **Cierre del Sprint 1:** gráfico de burndown, retrospectiva y coevaluación.<br>4. **Reporte de consumo de recursos:** perfilamiento de la app y validación de buenas prácticas para prevenir ANR (*Application Not Responding*).<br>5. **Preguntas para el profesor:**<br>&nbsp;&nbsp;a. ¿Es necesario usar Room en el Sprint 2?<br>&nbsp;&nbsp;b. ¿Es necesario crear actividades adicionales en el tablero Kanban para las micro optimizaciones?<br>&nbsp;&nbsp;c. ¿Se deben aplicar solamente pruebas E2E para las historias de usuario que se van a implementar?<br>&nbsp;&nbsp;d. ¿El documento de estrategia de pruebas debe enfocarse en la iteración 2 o ser acumulativo, incluyendo lo del Sprint 1?<br>&nbsp;&nbsp;e. ¿Cómo se debe medir el consumo de recursos y si se mide sobre el total de historias implementadas hasta el Sprint 2? |
+| Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 4](#semana-4).<br>• **Micro optimizaciones:** el reporte se hace sobre las historias de usuario implementadas en el Sprint 1. Las del Sprint 2 se implementan de forma normal, identificando desde ya las micro optimizaciones posibles para aplicarlas después como mejoras.<br>• **Consumo de recursos:** se perfila la app actual, con todas las historias implementadas y sin micro optimizaciones, para tener una referencia del antes y el después; también se valida si se usan buenas prácticas para prevenir ANR.<br>• **Cierre del Sprint 1:** se elabora el gráfico de burndown y la retrospectiva, y cada integrante hace su coevaluación.<br>• Consultar con el profesor las preguntas pendientes antes de avanzar en los entregables que dependen de ellas. |
+| Tareas asignadas | Desarrollo y pruebas del Sprint 2 (detalle e issues en [Sprint 2](Sprint-2#tareas-del-sprint)):<br>• **Daniel Nuñez:** [HU04](HU04) Consultar la información detallada de un artista.<br>• **Lorena Nossa:** [HU10](HU10) Agregar artistas favoritos.<br>• **Jeffrey Díaz:** [HU07](HU07) Crear un álbum.<br>• **Michael Mora:** pruebas E2E de [HU04](HU04), [HU10](HU10) y [HU07](HU07).<br>• **Todos los integrantes:** reporte de micro optimizaciones de las historias del Sprint 1, perfilamiento del consumo de recursos, gráfico de burndown y retrospectiva del Sprint 1, y coevaluación individual. |
+| Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 5](images/acta-semana-5-asistencia.webp) |
