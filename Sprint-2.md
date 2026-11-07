@@ -58,7 +58,7 @@ Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m
 9. La wiki y los mockups de la historia están actualizados y los issues están en Done.
 10. Al cierre del sprint hay una versión instalable (APK) etiquetada en `main` y la retrospectiva está completa.
 
-## Retrospectiva
+## Retrospectiva Sprint 2
 
 | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
 |---|---|---|
