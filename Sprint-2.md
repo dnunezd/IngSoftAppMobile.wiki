@@ -15,7 +15,7 @@ Haciendo [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1
 
 Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan los resultados obtenidos, las situaciones que afectaron su comportamiento y las oportunidades de mejora identificadas para el siguiente sprint, pueden hacer [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#an%C3%A1lisis-del-burndown-chart--sprint-1)
 
-## Historias de usuario del sprint
+## Historias de usuario del sprint 2
 
 | Historia | Nombre | Puntos |
 |---|---|---|
@@ -23,7 +23,7 @@ Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan lo
 | [HU10](HU10) | Agregar artistas favoritos | 5 |
 | [HU07](HU07) | Crear un álbum | 5 |
 
-## Tareas del sprint
+## Tareas del sprint 2
 
 | Id | Tarea | Tipo | Responsable | Issue |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan lo
 | T07-6 | Pruebas de regresión visual y funcional de HU07 | Prueba | Michael Mora | [#40](https://github.com/dnunezd/IngSoftAppMobile/issues/40) |
 | T07-7 | Actualizar la wiki y los mockups de HU07 | Documentación | Jeffrey Díaz | [#41](https://github.com/dnunezd/IngSoftAppMobile/issues/41) |
 
-## Reuniones del sprint
+## Reuniones del sprint 2
 
 Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m., obligatoria), seguimiento (miércoles 9:00 p. m.), avances (viernes 9:00 p. m.) y trabajo colaborativo (sábado 9:00 a. m.). Las actas están en [Actas de reunión](Actas-de-reunión).
 
