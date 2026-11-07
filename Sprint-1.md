@@ -475,6 +475,38 @@ Flujo explicado:
 
 Planeación del sprint el 2026-10-19 (semana 3) y de la estrategia de pruebas el 2026-10-26 (semana 4), más las reuniones de seguimiento acordadas. Las actas están en [Actas de reunión](Actas-de-reunión).
 
+---
+
+## Análisis del Burndown Chart – Sprint 1
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/1dec9b44-291a-4602-bfa4-756dd1dd852a" />
+
+Al revisar el Burndown Chart, se observa que durante la mayor parte del sprint las 20 actividades permanecieron en estado abierto y que, hacia el cierre, se registró el paso de 12 actividades a completadas, mientras que 8 quedaron abiertas.
+
+Sin embargo, este comportamiento no refleja completamente el avance real del equipo durante el sprint, debido a algunas situaciones que identificamos:
+
+- **Workflow:** Teníamos una automatización que cerraba las actividades al pasar a *Pruebas* y no a *Done*, por lo que algunas tareas no se marcaron correctamente como completadas. Esta configuración ya fue corregida.
+- **Actualización del tablero:** Algunas actividades no se movieron oportunamente conforme avanzaba su desarrollo.
+- **Integración del código:** Aunque las actividades se desarrollaron progresivamente, la entrega se consolidó principalmente al final mediante un único Pull Request, haciendo que el avance se reflejara de manera concentrada en el tablero.
+
+### Oportunidades de mejora para el Sprint 2
+
+A partir de esta experiencia, proponemos:
+
+1. Mantener el tablero actualizado de acuerdo con el avance real de cada actividad.
+2. Verificar que las automatizaciones y los estados del tablero funcionen correctamente.
+3. Procurar realizar las integraciones mediante Pull Requests de manera más progresiva.
+4. Mejorar la trazabilidad del trabajo para obtener métricas que representen mejor el avance del equipo.
+
+### Consideraciones adicionales
+
+En general, consideramos que las actividades del Sprint 1 permitieron cubrir las funcionalidades previstas. Las nuevas necesidades identificadas, relacionadas con microoptimizaciones y la implementación del almacenamiento local mediante Room, se registrarán como *Issues* independientes para mantener organizado el tablero y facilitar su priorización en el backlog.
+
+### Conclusión
+
+Aunque el Burndown Chart no representa con total precisión el avance diario del equipo, nos permitió identificar oportunidades de mejora en el seguimiento de las actividades y en el proceso de integración. Para el Sprint 2 buscamos tener un tablero más actualizado y una representación más fiel del progreso del equipo.
+
+
 ## Retrospectiva Sprint 1
 
 La retrospectiva del Sprint 1 se entrega al inicio del Sprint 2, como pide el curso. La del Inception está en [Inception → Retrospectiva](Inception#retrospectiva).
