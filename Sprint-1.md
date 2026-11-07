@@ -475,7 +475,7 @@ Flujo explicado:
 
 Planeación del sprint el 2026-10-19 (semana 3) y de la estrategia de pruebas el 2026-10-26 (semana 4), más las reuniones de seguimiento acordadas. Las actas están en [Actas de reunión](Actas-de-reunión).
 
-## Retrospectiva
+## Retrospectiva Sprint 1
 
 La retrospectiva del Sprint 1 se entrega al inicio del Sprint 2, como pide el curso. La del Inception está en [Inception → Retrospectiva](Inception#retrospectiva).
 
