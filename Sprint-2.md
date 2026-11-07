@@ -7,6 +7,20 @@
 | Puntos de historia | 13 |
 | Tablero | [GitHub Projects](https://github.com/users/dnunezd/projects/1/views/1) |
 
+## Retrospectiva Sprint 1
+
+<img width="auto" height="auto" alt="image (2)" src="https://github.com/user-attachments/assets/4fbdef63-019a-46ea-9cfd-37fad873a54a" />
+
+| N.º | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
+| :---: | :--- | :--- | :--- |
+| **1** | El uso de **Open Spec** permitió mantener una estructura de solución y arquitectura uniforme en el equipo. | Las dependencias entre historias no se detectaron a tiempo en la planeación, generando bloqueos en el avance. | **Detectar y mapear activamente las dependencias** entre historias desde la reunión de planeación para organizar mejor las actividades. |
+| **2** | Se mantuvo la **doble validación de PRs** y la realización de pruebas en los dispositivos de cada integrante para mayor variedad. | Las pruebas se basaron en un solo backend, lo que provocó fallos e inconsistencias al cambiar de entorno. | **Reducir la dependencia de un único backend** y realizar validaciones contra múltiples entornos o mocks de servicios. |
+| **3** | El desarrollo se mantuvo guiado por **TDD** con validación automatizada en el pipeline de Integración Continua (CI). | No se estaban utilizando herramientas ni revisiones enfocadas en detectar y aplicar **microoptimizaciones** al código. | Incorporar e implementar **herramientas de análisis** para revisar y aplicar microoptimizaciones en la implementación. |
+| **4** | Las reuniones semanales contaron con **asistencia puntual**, compromiso y un ambiente de respeto y valoración de opiniones. | Las reuniones obligatorias en lunes festivos dificultaban la preparación adecuada por compromisos personales/familiares. | **Modificar el acuerdo de equipo** para trasladar la reunión obligatoria del lunes al martes cuando el lunes sea festivo. |
+| **5** | Se cumplió con los **criterios de evaluación** para facilitar el desarrollo en paralelo de historias relacionadas. | Se daban por cerradas las actividades en la columna de *Pruebas* en vez de la columna *Done*, restando control al tablero. | Ajustar los workflows del tablero para que el cierre oficial de cualquier actividad ocurra **únicamente al mover a la columna Done**. |
+| **6** | El equipo mantuvo una **colaboración fluida** y constante durante la ejecución del sprint. | El movimiento extemporáneo de tareas en el tablero distorsionó el **Burndown Chart**, no reflejando el trabajo real de la semana. | **Mover y actualizar las tareas a tiempo** en el tablero Kanban para que el Burndown Chart refleje el progreso verdadero. |
+| **7** | Se avanzó en la implementación respetando la estructura y estándares acordados desde el inicio. | Se asumían tareas como finalizadas sin verificar la ejecución completa del workflow, provocando errores en el seguimiento. | **Verificar la finalización exitosa** de los workflows y la conclusión real de la tarea antes de darla por completada. |
+
 ## Historias de usuario del sprint
 
 | Historia | Nombre | Puntos |
@@ -54,8 +68,3 @@ Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m
 9. La wiki y los mockups de la historia están actualizados y los issues están en Done.
 10. Al cierre del sprint hay una versión instalable (APK) etiquetada en `main` y la retrospectiva está completa.
 
-## Retrospectiva
-
-| Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
-|---|---|---|
-| *Por completar al cierre del sprint* | *Por completar al cierre del sprint* | *Por completar al cierre del sprint* |
