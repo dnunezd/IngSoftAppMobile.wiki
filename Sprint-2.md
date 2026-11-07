@@ -11,6 +11,10 @@
 
 Haciendo [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#retrospectiva-sprint-1), podrán consultar la retrospectiva del Sprint 1, en la que recopilamos los principales puntos conversados durante la reunión, las situaciones que identificamos como equipo y las oportunidades de mejora que propusimos para seguir fortaleciendo nuestra forma de trabajo en los próximos sprints.
 
+## Burndown Cart Sprint 1 
+
+Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan los resultados obtenidos, las situaciones que afectaron su comportamiento y las oportunidades de mejora identificadas para el siguiente sprint, pueden hacer [click aquí](<img width="aunto" height="auto" alt="image" src="https://github.com/user-attachments/assets/480c8478-07f1-402a-822b-ef60596cc11d" />)
+
 ## Historias de usuario del sprint
 
 | Historia | Nombre | Puntos |
