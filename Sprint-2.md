@@ -13,7 +13,7 @@ Haciendo [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1
 
 ## Burndown Cart Sprint 1 
 
-Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan los resultados obtenidos, las situaciones que afectaron su comportamiento y las oportunidades de mejora identificadas para el siguiente sprint, pueden hacer [click aquí](<img width="aunto" height="auto" alt="image" src="https://github.com/user-attachments/assets/480c8478-07f1-402a-822b-ef60596cc11d" />)
+Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan los resultados obtenidos, las situaciones que afectaron su comportamiento y las oportunidades de mejora identificadas para el siguiente sprint, pueden hacer [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#an%C3%A1lisis-del-burndown-chart--sprint-1)
 
 ## Historias de usuario del sprint
 
