@@ -2,10 +2,14 @@
 
 | Campo | Detalle |
 |---|---|
-| Fechas | 2026-11-02 a 2026-11-15 (milestone [Sprint 2](https://github.com/dnunezd/IngSoftAppMobile/milestones)) |
+| Fechas | 2026-11-02 a 2026-11-15 (semanas 5 y 6, milestone [Sprint 2](https://github.com/dnunezd/IngSoftAppMobile/milestone/3)) |
 | Objetivo | Completar la consulta del detalle de un artista y habilitar las primeras acciones del coleccionista: marcar artistas favoritos y crear álbumes. |
 | Puntos de historia | 13 |
-| Tablero | [GitHub Projects](https://github.com/users/dnunezd/projects/1/views/1) |
+| Tablero e issues | [GitHub Projects](https://github.com/users/dnunezd/projects/1/views/1) · [issues del Sprint 2](https://github.com/dnunezd/IngSoftAppMobile/milestone/3) (tareas T04, T07 y T10) |
+| Versión entregada | El primer release del sprint es **v2.0.0 – Sprint 2** (`versionName` 2.0.0, `versionCode` 3), que se publica en [releases](https://github.com/dnunezd/IngSoftAppMobile/releases) sobre `main` (requiere Android 6.0 o superior). El APK está compilado contra BackVynils local (`http://localhost:3000/`), porque el 8 de noviembre de 2026 el backend desplegado de los tutores respondía `500`. Para usarlo hay que levantar BackVynils con Docker ([README, opción B](https://github.com/dnunezd/IngSoftAppMobile#opción-b-backend-local-con-docker)) y ejecutar `adb reverse tcp:3000 tcp:3000` con el teléfono o el emulador conectado. |
+| Retrospectiva y burndown del Sprint 1 | [Retrospectiva](#retrospectiva-sprint-1) y [Burndown Chart](#burndown-chart-sprint-1) |
+| Pruebas E2E del sprint | HU04 `FN04-ESC01` a `ESC07` ([#84](https://github.com/dnunezd/IngSoftAppMobile/pull/84)) y HU07 `FN07-ESC01` a `ESC07` ([#85](https://github.com/dnunezd/IngSoftAppMobile/pull/85)), con un PDF de evidencia por escenario. Validadas en un Motorola Edge 30 (Android 14), un emulador Pixel 8 (API 34) y un emulador Nexus 5X (API 23) |
+| APK de la aplicación | [Descargar aquí](https://uniandes-my.sharepoint.com/:u:/g/personal/ma_morap1_uniandes_edu_co/IQCXSbC5z9Z-Rp88nz09hh0vAQVqoCPKdppKI-yZ5mSZiuk?e=KdGPgl) |
 
 ## Retrospectiva Sprint 1
 
