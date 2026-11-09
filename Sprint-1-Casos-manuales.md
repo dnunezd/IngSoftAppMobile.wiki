@@ -1,4 +1,4 @@
-Casos E2E manuales de la [estrategia de pruebas del Sprint 1](Sprint-1#estrategia-de-pruebas). Usan los [datos de prueba](Sprint-1#datos-de-prueba) de BackVynils; los casos que los modifican los restauran al terminar con `sql/data.sql`. Los defectos encontrados se reportan como issues según el [reporte de defectos](Sprint-1#reporte-de-defectos).
+Casos E2E manuales de la [estrategia de pruebas del Sprint 1](Sprint-1#estrategia-de-pruebas). Usan los [datos de prueba](Sprint-1#datos-de-prueba) de BackVynils; los casos que los modifican los restauran al terminar con `sql/data.sql`. Los defectos encontrados se reportan como issues según el [reporte de defectos](Sprint-1#estrategia-de-pruebas).
 
 Cada caso se ejecuta en emulador (API 34) y en un dispositivo físico, con BackVynils arriba salvo que el caso diga lo contrario. Se registra el resultado (Pasa / Falla con el número del issue).
 
