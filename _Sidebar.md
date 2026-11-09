@@ -1,0 +1,16 @@
+### [Vinilos · Equipo 9](Home)
+
+**Iteraciones**
+* [Inception](Inception)
+* [Sprint 1](Sprint-1) · [casos manuales](Sprint-1-Casos-manuales)
+* [Sprint 2](Sprint-2)
+* [Sprint 3](Sprint-3)
+
+**Historias de usuario**
+* [Listado de historias](Listado-de-historias-de-usuario)
+* Sprint 1: [HU00](HU00) · [HU01](HU01) · [HU02](HU02) · [HU03](HU03)
+* Sprint 2: [HU04](HU04) · [HU07](HU07) · [HU10](HU10)
+* Sprint 3: [HU08](HU08) · [HU09](HU09) · [HU15](HU15)
+
+**Equipo**
+* [Actas de reunión](Actas-de-reunión)
