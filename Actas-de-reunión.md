@@ -11,6 +11,7 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Semana 3 | 2026-10-19 | Planeación (lunes) | [Ver acta](#semana-3) |
 | Semana 4 | 2026-10-26 | Planeación (lunes) | [Ver acta](#semana-4) |
 | Semana 5 | 2026-11-03 | Planeación (martes) | [Ver acta](#semana-5) |
+| Semana 6 | 2026-11-09 | Planeación (lunes) | [Ver acta](#semana-6) |
 
 ## Semana 1
 
@@ -81,3 +82,17 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 4](#semana-4).<br>• **Micro optimizaciones:** el reporte se hace sobre las historias de usuario implementadas en el Sprint 1. Las del Sprint 2 se implementan de forma normal, identificando desde ya las micro optimizaciones posibles para aplicarlas después como mejoras.<br>• **Consumo de recursos:** se perfila la app actual, con todas las historias implementadas y sin micro optimizaciones, para tener una referencia del antes y el después; también se valida si se usan buenas prácticas para prevenir ANR.<br>• **Cierre del Sprint 1:** se elabora el gráfico de burndown y la retrospectiva, y cada integrante hace su coevaluación.<br>• Consultar con el profesor las preguntas pendientes antes de avanzar en los entregables que dependen de ellas. |
 | Tareas asignadas | Desarrollo y pruebas del Sprint 2 (detalle e issues en [Sprint 2](Sprint-2#tareas-del-sprint-2)):<br>• **Daniel Nuñez:** [HU04](HU04) Consultar la información detallada de un artista.<br>• **Lorena Nossa:** [HU10](HU10) Agregar artistas favoritos.<br>• **Jeffrey Díaz:** [HU07](HU07) Crear un álbum.<br>• **Michael Mora:** pruebas E2E de [HU04](HU04), [HU10](HU10) y [HU07](HU07).<br>• **Todos los integrantes:** reporte de micro optimizaciones de las historias del Sprint 1, perfilamiento del consumo de recursos, gráfico de burndown y retrospectiva del Sprint 1, y coevaluación individual. |
 | Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 5](images/acta-semana-5-asistencia.webp) |
+
+## Semana 6
+
+### Reunión de planeación — 2026-11-09
+
+| Campo | Detalle |
+|---|---|
+| Fecha y hora | 2026-11-09 (lunes), 9:00 p. m. |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
+| Temas tratados | Seguimiento del [Sprint 2](Sprint-2):<br>1. **Pruebas E2E de HU04 y HU07:** continuación de la revisión de los PR de pruebas E2E de [HU04](HU04) Consultar la información detallada de un artista ([#84](https://github.com/dnunezd/IngSoftAppMobile/pull/84)) y [HU07](HU07) Crear un álbum ([#85](https://github.com/dnunezd/IngSoftAppMobile/pull/85)).<br>2. **HU10:** revisión del PR de [HU10](HU10) Agregar artistas favoritos ([#86](https://github.com/dnunezd/IngSoftAppMobile/pull/86)), que se aprobó e integró a `develop` después de dos rondas de correcciones. |
+| Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 5](#semana-5).<br>• Con la HU10 aprobada e integrada, se inician sus pruebas E2E.<br>• Se definen tres temas prioritarios para la semana:<br>&nbsp;&nbsp;1. Pruebas E2E de la HU10.<br>&nbsp;&nbsp;2. Revisión de cómo implementar Room para la persistencia de datos de la app.<br>&nbsp;&nbsp;3. Revisión del documento de las cuatro micro optimizaciones y su aplicación, con la medición del consumo de memoria antes y después de las mejoras. |
+| Tareas asignadas | Detalle e issues en [Sprint 2](Sprint-2#tareas-del-sprint-2):<br>• **Michael Mora:** pruebas E2E de [HU10](HU10) ([T10-5](https://github.com/dnunezd/IngSoftAppMobile/issues/33)).<br>• **Todos los integrantes:** revisar cómo implementar Room para la persistencia de datos de la app.<br>• **Todos los integrantes:** revisar el documento de las cuatro micro optimizaciones y su aplicación, y medir el consumo de memoria antes y después de las mejoras. |
+| Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 6](images/acta-semana-6-asistencia.webp) |
