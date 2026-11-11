@@ -70,7 +70,9 @@ Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m
 
 ## Arquitectura
 
-La arquitectura no cambia: sigue siendo **MVVM** con **Repository** y el **Service Adapter** como único acceso al backend (ver la [arquitectura del Sprint 1](Sprint-1#arquitectura) para las capas, las convenciones UML y la base común). Este sprint agrega dos novedades: **la primera escritura sobre el backend** (crear álbum y agregar favorito, con `POST`) y **un detalle que combina varios recursos** (artista con sus álbumes y premios). Las pantallas siguen sin estado: `Navegación` lee la `Sesión` y les indica si deben mostrar las acciones del Coleccionista.
+La arquitectura se mantiene: sigue siendo **MVVM** con **Repository** y el **Service Adapter** como único acceso al backend (ver la [arquitectura del Sprint 1](Sprint-1#arquitectura) para las capas, las convenciones UML y la base común). Este sprint agrega tres novedades: **la primera escritura sobre el backend** (crear álbum y agregar favorito, con `POST`), **un detalle que combina varios recursos** (artista con sus álbumes y premios) y **la adopción de Room** como caché local del catálogo de álbumes. Las pantallas siguen sin estado: `Navegación` lee la `Sesión` y les indica si deben mostrar las acciones del Coleccionista.
+
+Room se adopta solo en el catálogo de álbumes: `AlbumRepository` guarda en el dispositivo la última respuesta de `GET /albums` y la muestra cuando el backend no responde. El backend sigue siendo la fuente de verdad: Room solo guarda lo que el backend devuelve, y las demás pantallas y las escrituras siguen dependiendo de la conexión. A las tecnologías del Sprint 1 se suman **Room 2.6.1** y **KSP `1.9.0-1.0.13`**.
 
 ### Decisiones de diseño del Sprint 2
 
@@ -81,10 +83,13 @@ La arquitectura no cambia: sigue siendo **MVVM** con **Repository** y el **Servi
 | Favoritos (HU10) | Se agregan con `POST /collectors/{id}/musicians/{musicianId}` o `/bands/{bandId}`; la lista sale de `GET /collectors/{id}/performers`. No comprueba si ya era favorito | La app consulta primero si el artista ya es favorito y, si lo es, muestra "Ya es favorito" sin ofrecer agregarlo |
 | Quitar favorito | `DELETE` responde 204 pero **no elimina** el favorito (defecto del backend) | HU10 solo agrega; no se ofrece quitar. Se registra como issue del backend, no de la app |
 | Crear álbum (HU07) | `POST /albums` responde 200 con el álbum; datos inválidos responden 400. Género y disquera son valores fijos | La app valida los campos obligatorios antes de enviar y limita género (Classical, Salsa, Rock, Folk) y disquera (Sony Music, EMI, Discos Fuentes, Elektra, Fania Records) a listas desplegables |
+| Catálogo sin conexión (Room) | `GET /albums` es la única fuente del catálogo. El backend desplegado se duerme, y la app corta cada consulta a los 10 s, así que la primera apertura podía terminar en error | `AlbumRepository` guarda en Room la última respuesta válida y la reemplaza completa en cada consulta exitosa, así que un álbum borrado en el backend desaparece. Al abrir el catálogo se muestran los álbumes guardados mientras se consulta; si la consulta falla, se conservan con el aviso "No pudimos actualizar el catálogo". "No pudimos cargar el catálogo" queda solo para cuando no hay nada guardado. El orden se sigue calculando en Kotlin, porque SQLite no ignora tildes. Si la base local falla, el catálogo sigue solo con la red |
+| Portadas sin conexión | Las portadas vienen de servidores externos al backend | Room guarda solo la URL de la portada. Las imágenes quedan en la caché de disco de Coil: sin conexión se ven las ya descargadas y las demás muestran la imagen genérica |
+| Versión de Room | No aplica | Room 2.6.1 con KSP `1.9.0-1.0.13`, la última versión compatible con Kotlin 1.9.0 (Room 2.8.5 exige Kotlin 2.1). Por fijarla, lint reporta 9 avisos `GradleDependency` que se aceptan hasta que se suba Kotlin |
 
 ### Diagrama de componentes
 
-Se mantiene la agrupación por entidad: HU04 y HU10 se agregan a la entidad de artistas y de coleccionistas, y HU07 a la de álbumes. La pantalla de artistas usa el `ViewModel` de favoritos, que pertenece a la entidad de coleccionistas porque el recurso que consulta es `/collectors`.
+Se mantiene la agrupación por entidad: HU04 y HU10 se agregan a la entidad de artistas y de coleccionistas, y HU07 a la de álbumes. La pantalla de artistas usa el `ViewModel` de favoritos, que pertenece a la entidad de coleccionistas porque el recurso que consulta es `/collectors`. Con Room, la capa Model suma la base local del catálogo: `AlbumRepository` la usa a través de `AlbumDao`, y ningún otro componente la conoce.
 
 ```mermaid
 flowchart TB
@@ -108,6 +113,8 @@ flowchart TB
             R_ART["«component»<br/>ArtistRepository"]
             I_SA(("Acceso al backend"))
             SA["«component»<br/>ServiceAdapter"]
+            DAO["«component»<br/>AlbumDao"]
+            DB_LOCAL[("«database»<br/>VinilosDb (Room)")]
         end
         NAV -.->|«use»| SES
         V_COL -.->|«use»| VM_COL
@@ -119,6 +126,8 @@ flowchart TB
         VM_ART -.->|«use»| R_ART
         R_COL -.->|/collectors · favoritos| I_SA
         R_ALB -.->|/albums| I_SA
+        R_ALB -.->|caché del catálogo| DAO
+        DAO -.->|«use»| DB_LOCAL
         R_ART -.->|/musicians · /bands · /prizes| I_SA
         I_SA --- SA
     end
@@ -137,7 +146,7 @@ flowchart TB
 |---|---|---|---|---|---|
 | Coleccionistas | HU00 | `PantallaIngreso`, `PantallaColeccionistas`, `PantallaInicio` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` |
 | Coleccionistas | HU10 | Botón de favorito en `PantallaDetalleArtista` | `FavoriteViewModel` | `CollectorRepository` → `GET /collectors/{id}/performers`, `POST /collectors/{id}/musicians/{musicianId}` y `/bands/{bandId}` | Por implementar |
-| Álbumes | HU01, HU02 | `PantallaCatalogo`, `PantallaDetalleAlbum` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}` | En `develop` |
+| Álbumes | HU01, HU02 | `PantallaCatalogo`, `PantallaDetalleAlbum` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}`; catálogo guardado con `AlbumDao` (Room) | En `develop` |
 | Álbumes | HU07 | `PantallaCrearAlbum` | `CreateAlbumViewModel` | `AlbumRepository` → `POST /albums` | Por implementar |
 | Artistas | HU03 | `PantallaArtistas` | `ArtistsViewModel` | `ArtistRepository` → `GET /musicians`, `GET /bands` | En `develop` |
 | Artistas | HU04 | `PantallaDetalleArtista` | `ArtistViewModel` | `ArtistRepository` → `GET /musicians/{id}`, `GET /bands/{id}`, `GET /prizes` | Por implementar |
@@ -145,14 +154,47 @@ flowchart TB
 
 ### Diagrama de paquetes
 
-No cambia: las nuevas clases entran en los paquetes existentes y las dependencias siguen yendo hacia abajo, sin ciclos. Solo se amplía el contenido del paquete `ui`:
+Las nuevas clases de las historias entran en los paquetes existentes. La adopción de Room agrega un paquete, `data.local`, en la capa Model, que solo importa `data.repository`. Las dependencias siguen yendo hacia abajo, sin ciclos.
+
+```mermaid
+flowchart TB
+    RAIZ["«package»<br/>com.example.vinilos"]
+    subgraph V["«layer» View"]
+        direction LR
+        NAV["«package»<br/>navigation"]
+        UI["«package»<br/>ui"]
+    end
+    subgraph VMS["«layer» ViewModel"]
+        VM["«package»<br/>viewmodel"]
+    end
+    subgraph M["«layer» Model"]
+        subgraph DATA["«package» data"]
+            direction LR
+            REPO["«package»<br/>repository"]
+            REMOTE["«package»<br/>remote"]
+            LOCAL["«package»<br/>local"]
+            MODEL["«package»<br/>model"]
+        end
+    end
+    RAIZ -.->|«import»| NAV
+    NAV -.->|«import»| UI
+    NAV -.->|«import»| VM
+    UI -.->|«import»| VM
+    VM -.->|«import»| REPO
+    REPO -.->|«import»| REMOTE
+    REPO -.->|«import»| LOCAL
+    REPO -.->|«import»| MODEL
+```
+
+Como en el Sprint 1, se omiten las dependencias que no aportan a la lectura: todos los paquetes usan `data.model`, y la raíz y `navigation` importan los demás para crear las dependencias (la raíz también crea la base local).
 
 | Paquete | Contenido nuevo del sprint |
 |---|---|
 | `ui` | Subpaquetes `artistas` (ahora también el detalle del artista y el botón de favorito) y `crear` (formulario de álbum nuevo). |
 | `viewmodel` | `ArtistViewModel`, `FavoriteViewModel` y `CreateAlbumViewModel`, con su `UiState`. |
-| `data.repository` | Se amplían `ArtistRepository`, `CollectorRepository` y `AlbumRepository`; no hay repositorios nuevos. |
+| `data.repository` | Se amplían `ArtistRepository`, `CollectorRepository` y `AlbumRepository`; no hay repositorios nuevos. `AlbumRepository` además guarda y lee el catálogo con `AlbumDao`. |
 | `data.remote` | `PrizeApi` y los DTO de premios, de creación de álbum y de favoritos. |
+| `data.local` (nuevo) | Caché del catálogo con Room: `AlbumEntity` (tabla `albumes`), `AlbumDao` y `VinilosDb`. El esquema se exporta en `app/schemas/`. |
 | `data.model` | `ArtistaDetalle`, `Premio`, `FormularioAlbum` y los valores de género y disquera. |
 
 ### Diagramas de clases
@@ -390,6 +432,66 @@ classDiagram
     CollectorRepository --> "1" CollectorApi : -api
 ```
 
+#### Catálogo sin conexión (Room)
+
+La adopción de Room no cambia las pantallas ni `AlbumsUiState`: el catálogo guardado se muestra con los mismos estados que ya usaba deslizar para actualizar (`Exito` con `actualizando` o con `errorAlActualizar`). `AlbumsViewModel` solo cambia su carga inicial, que primero pide lo guardado. `AlbumRepository` recibe el `AlbumDao` como dependencia opcional (multiplicidad `0..1`): sin él se comporta como antes. `VinilosApplication` crea la base en `onCreate` y se la entrega a `AppContainer`.
+
+```mermaid
+classDiagram
+    direction TB
+    class ViewModel["androidx.lifecycle.ViewModel"] {
+        <<abstract>>
+    }
+    class RoomDatabase["androidx.room.RoomDatabase"] {
+        <<abstract>>
+    }
+    class AlbumsViewModel {
+        +uiState: StateFlow~AlbumsUiState~
+        +actualizar() Unit
+        -cargar() Unit
+    }
+    class AlbumRepository {
+        +obtenerAlbumes() Result~List~AlbumResumen~~
+        +obtenerAlbumesGuardados() List~AlbumResumen~
+        -guardar(albumes: List~AlbumResumen~) Unit
+    }
+    class AlbumDao {
+        <<abstract>>
+        +todos() List~AlbumEntity~
+        +reemplazar(albumes: List~AlbumEntity~) Unit
+    }
+    class AlbumEntity {
+        <<entity>>
+        +id: Int
+        +nombre: String
+        +portada: String?
+        +genero: String
+        +artista: String
+        +anio: String?
+    }
+    class VinilosDb {
+        <<abstract>>
+        +albumDao() AlbumDao
+        +crear(context: Context)$ VinilosDb
+    }
+    class VinilosApplication
+    class AppContainer
+    class ServiceAdapter
+    class AlbumResumen
+
+    ViewModel <|-- AlbumsViewModel
+    RoomDatabase <|-- VinilosDb
+    AlbumsViewModel --> "1" AlbumRepository : -repositorio
+    AlbumRepository --> "1" ServiceAdapter : -adaptador
+    AlbumRepository --> "0..1" AlbumDao : -albumDao
+    AlbumRepository ..> AlbumResumen : «create»
+    AlbumDao ..> AlbumEntity : «use»
+    VinilosDb ..> AlbumDao : «create»
+    VinilosApplication ..> VinilosDb : «create»
+    VinilosApplication --> "1" AppContainer : +container
+    AppContainer --> "1" AlbumRepository : +albumRepository
+```
+
 ### Diagrama de secuencia
 
 Muestra la primera escritura de la app con el formulario de crear álbum (HU07). Agregar un favorito (HU10) sigue la misma secuencia con `POST /collectors/{id}/musicians/{musicianId}` (o `/bands/{bandId}`), precedida por la consulta de favoritos para saber si el artista ya lo era.
@@ -431,6 +533,60 @@ sequenceDiagram
         deactivate SA
         deactivate R
     end
+    deactivate VM
+```
+
+La apertura del catálogo con Room primero lee lo guardado y después consulta el backend. Si la consulta sale bien, su respuesta reemplaza lo guardado. Si falla, el resultado depende de si había algo guardado.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant P as :PantallaCatalogo
+    participant VM as :AlbumsViewModel
+    participant R as :AlbumRepository
+    participant D as :AlbumDao
+    participant SA as :ServiceAdapter
+    participant B as :BackVynils
+
+    U->>P: Ver álbumes
+    P->>VM: cargar()
+    activate VM
+    VM-)P: uiState = Cargando
+    VM->>R: obtenerAlbumesGuardados()
+    activate R
+    R->>D: todos()
+    D-->>R: álbumes guardados
+    R-->>VM: álbumes guardados, ordenados
+    deactivate R
+    opt hay álbumes guardados
+        VM-)P: uiState = Exito(guardados, actualizando)
+    end
+    VM->>R: obtenerAlbumes()
+    activate R
+    R->>SA: llamar { api.obtenerAlbumes() }
+    activate SA
+    SA->>B: GET /albums
+    alt respuesta 200
+        B-->>SA: lista de AlbumDto
+        SA-->>R: Result.success(álbumes)
+        R->>D: reemplazar(álbumes)
+        R-->>VM: Result.success(álbumes)
+        VM-)P: uiState = Exito(álbumes) o Vacio
+    else sin conexión, backend dormido o error del servidor
+        B--xSA: falla
+        SA-->>R: Result.failure(ErrorDeCarga)
+        R-->>VM: Result.failure(ErrorDeCarga)
+        alt había álbumes guardados
+            VM-)P: uiState = Exito(guardados, errorAlActualizar)
+            Note over P: aviso "No pudimos actualizar el catálogo"
+        else no había nada guardado
+            VM-)P: uiState = Error
+            Note over P: "No pudimos cargar el catálogo" y "Reintentar"
+        end
+    end
+    deactivate SA
+    deactivate R
     deactivate VM
 ```
 
