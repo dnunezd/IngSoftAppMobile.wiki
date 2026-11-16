@@ -811,7 +811,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Escenario.** El usuario entra como Coleccionista, abre un artista que no es favorito, lo marca. Sirve para ver el costo de marcar favoritos y de guardar el estado.
 
-**Pasos.** 1. Abrir un artista no favorito → 2. Esperar 3 s y marcar favorito → 3. Esperar 3 s y verificar el estado → 5. Quitar favorito; esperar 3 s →  6. Comprobar la persistencia y detener.
+**Pasos.** 1. Abrir un artista no favorito → 2. Esperar 3 s y marcar favorito → 3. Esperar 3 s y verificar el estado  →  4. Comprobar la persistencia y detener.
 
 **Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
