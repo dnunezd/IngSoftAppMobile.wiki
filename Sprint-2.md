@@ -623,8 +623,8 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 | A · Proceso | B · Resultado (baseline y latest) |
 |---|---|
-| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/f0fb7627-2643-4017-8091-0d9560c451d9" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/a73fbfc1-aa54-4875-944a-10adba74925b" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **<img width="auto" height="auto" alt="connections" src="https://github.com/user-attachments/assets/7be8b810-6c0b-483c-b7fd-f168d88beb38" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
 | **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
 
 ## HU02 — Detalle de álbum
