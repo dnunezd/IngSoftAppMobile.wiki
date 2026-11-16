@@ -4,6 +4,7 @@
 * [Inception](Inception)
 * [Sprint 1](Sprint-1)
 * [Sprint 2](Sprint-2)
+  * [Análisis del perfilamiento](Sprint-2-Perfilamiento)
 * [Sprint 3](Sprint-3)
 
 **Historias de usuario**

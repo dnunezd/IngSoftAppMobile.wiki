@@ -12,6 +12,7 @@
 | Pruebas E2E del sprint | HU04 `FN04-ESC01` a `ESC07` ([#84](https://github.com/dnunezd/IngSoftAppMobile/pull/84)) y HU07 `FN07-ESC01` a `ESC07` ([#85](https://github.com/dnunezd/IngSoftAppMobile/pull/85)), con un PDF de evidencia por escenario. Validadas en un Motorola Edge 30 (Android 14), un emulador Pixel 8 (API 34) y un emulador Nexus 5X (API 23) |
 | Evidencias Pruebas E2E | [Inventario Pruebas E2E](https://uniandes-my.sharepoint.com/:x:/g/personal/ma_morap1_uniandes_edu_co/IQCMtBNA2vLmRYdOSdQH-DiyARfhYOd75t1h_caLU00vBlE) |
 | APK de la aplicación | [Descargar aquí](https://uniandes-my.sharepoint.com/:u:/g/personal/ma_morap1_uniandes_edu_co/IQCXSbC5z9Z-Rp88nz09hh0vAQVqoCPKdppKI-yZ5mSZiuk?e=KdGPgl) · [Descargar desde el release](https://github.com/dnunezd/IngSoftAppMobile/releases/download/v2.0.0/vinilos-v2.0.0-sprint2-w5.apk) |
+| Perfilamiento (baseline vs latest) | [Análisis general del perfilamiento](Sprint-2-Perfilamiento) · 📂 **[Resultados completos (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ?e=0ZXPBX)** |
 
 ## Retrospectiva Sprint 1
 
@@ -793,6 +794,12 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 
 
+
+## Resultados y análisis del perfilamiento
+
+El análisis de los resultados de los cuatro dispositivos, con el efecto de cada micro-optimización ([#97](https://github.com/dnunezd/IngSoftAppMobile/issues/97) a [#101](https://github.com/dnunezd/IngSoftAppMobile/issues/101)), está en **[Sprint 2 · Análisis del perfilamiento](Sprint-2-Perfilamiento)**.
+
+> 📂 **[Resultados completos del perfilamiento (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ?e=0ZXPBX)**: capturas `.asdb`, `connections.json` y pantallazos de los cuatro dispositivos, en baseline y latest.
 
 ## Retrospectiva Sprint 2
 
