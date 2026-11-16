@@ -801,14 +801,6 @@ Se ejecutó **Inspect Code** de Android Studio (perfil *Project Default*) sobre 
 
 ## Qué se detectó
 
-En Baseline: 
-
-<img width="auto" height="auto" alt="lint-baseine" src="https://github.com/user-attachments/assets/98200cf8-abe4-4bc9-ba5a-3450f8119e1f" />
-
-En Lastest:
-
-<img width="auto" height="auto" alt="lint-lastest" src="https://github.com/user-attachments/assets/23275278-d230-4d2a-afbd-145044cd825f" />
-
 Inspect Code reportó **33.263 ítems**. La mayoría no eran errores reales:
 
 | Categoría | Ítems | Qué es |
@@ -820,6 +812,16 @@ Inspect Code reportó **33.263 ítems**. La mayoría no eran errores reales:
 ## Antes y después en Inspect Code
 
 Misma inspección (perfil *Project Default*) sobre `baseline` y sobre `latest`, leída del panel *Inspection Results*:
+
+En Baseline: 
+
+<img width="auto" height="auto" alt="lint-baseine" src="https://github.com/user-attachments/assets/98200cf8-abe4-4bc9-ba5a-3450f8119e1f" />
+
+En Lastest:
+
+<img width="auto" height="auto" alt="lint-lastest" src="https://github.com/user-attachments/assets/23275278-d230-4d2a-afbd-145044cd825f" />
+
+Resumen comparativo
 
 | Grupo | baseline | latest |
 |---|---|---|
