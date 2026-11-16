@@ -35,7 +35,7 @@ El proyecto se desarrolla para la materia de Aplicaciones Móviles y consume el 
 | Mediación | Acudir al docente ante desacuerdos sobre calidad o cumplimiento. |
 | Metodología | Trabajar colaborativamente durante ocho semanas utilizando Gitflow y TDD (desarrollo guiado por pruebas). |
 | Herramientas | GitHub Projects, Issues, Milestones y Wiki para gestionar tareas, sprints y documentación. |
-| **Reunión del lunes** | **9:00 p. m. — Obligatoria, mínimo una hora. Planear la semana, definir objetivos y distribuir tareas.** |
+| **Reunión del lunes** | **9:00 p. m. — Obligatoria, mínimo una hora. Planear la semana, definir objetivos y distribuir tareas. Nota: Después de la retrospectiva del sprint 1, se decidió que si el lunes es festivo la reunión será el martes** |
 | Otras reuniones | Miércoles 9:00 p. m. para seguimiento, viernes 9:00 p. m. para avances y sábado 9:00 a. m. para trabajo colaborativo. |
 | Asistencia | Avisar con al menos dos horas de anticipación si no se puede asistir. |
 
