@@ -711,9 +711,9 @@ sequenceDiagram
     deactivate VM
 ```
 
-# Perfilamiento de las HU: cómo se hizo
+## Perfilamiento de las HU: cómo se hizo
 
-## Introducción
+### Introducción
 
 Este documento explica cómo se hicieron las pruebas de rendimiento de las historias de usuario **HU01, HU02, HU03, HU04, HU07 y HU10** de la app Vinilos, y cómo se analizaron los datos de cada reporte. El mismo procedimiento se repite con cada teléfono.
 
@@ -793,13 +793,13 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 **Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
 
-# Revisión de calidad con Lint e Inspect Code
+## Revisión de calidad con Lint e Inspect Code
 
-## Qué se hizo
+### Qué se hizo
 
 Se ejecutó **Inspect Code** de Android Studio (perfil *Project Default*) sobre todo el proyecto, y **Lint** de Android (`lintDebug`) como verificación. Lint también corre en la CI en cada Pull Request.
 
-## Qué se detectó
+### Qué se detectó
 
 Inspect Code reportó **33.263 ítems**. La mayoría no eran errores reales:
 
@@ -809,7 +809,7 @@ Inspect Code reportó **33.263 ítems**. La mayoría no eran errores reales:
 | Llamadas a funciones Compose | 1.349 | Falso positivo: el perfil usado no reconoce el plugin de Compose del proyecto. |
 | **Ítems accionables** | **271** | Mejoras reales, recogidas en `docs/calidad/informe-inspecciones.md`. |
 
-## Antes y después en Inspect Code
+### Antes y después en Inspect Code
 
 Misma inspección (perfil *Project Default*) sobre `baseline` y sobre `latest`, leída del panel *Inspection Results*:
 
@@ -848,8 +848,7 @@ Resumen comparativo
 - Dentro de Java, *Unused declaration* baja de 40 a 33 y *Method parameter always has the same value* de 10 a 1.
 
 
-
-## Qué se cambió
+### Qué se cambió
 
 Con los 271 ítems accionables se hicieron correcciones pequeñas de código y documentación:
 
@@ -860,7 +859,7 @@ Con los 271 ítems accionables se hicieron correcciones pequeñas de código y d
 - 66 tablas Markdown, enlaces a carpetas y gramática en la documentación.
 - Actualización de versiones: Gradle 9.9.1, AGP 9.5.1, Kotlin 2.4.21, Java 17 y las librerías.
 
-## Hallazgos que no eran errores
+### Hallazgos que no eran errores
 
 Algunos ítems accionables tampoco se corrigieron, porque el aviso no aplica:
 
@@ -871,18 +870,18 @@ Algunos ítems accionables tampoco se corrigieron, porque el aviso no aplica:
 | Gramática y estilo | 47 | Están en archivos de OpenSpec que no forman parte del repositorio. |
 | Navigation 2.10 | 1 aviso | Se queda en 2.9.8 a propósito: la 2.10 exige minSdk 24 y la app soporta API 23. |
 
-## Resultado después de las microoptimizaciones
+### Resultado después de las microoptimizaciones
 
 Las inspecciones se **redujeron**: las advertencias bajaron de 119 a 35 y las débiles de 81 a 1. Los errores que quedan en Inspect Code corresponden al falso positivo de Compose. Las pruebas unitarias pasan sin fallos (404 tras traer `develop`).
 
 
-# Resultados y análisis del perfilamiento
+## Resultados y análisis del perfilamiento
 
 El análisis de los resultados de los cuatro dispositivos, con el efecto de cada micro-optimización ([#97](https://github.com/dnunezd/IngSoftAppMobile/issues/97) a [#101](https://github.com/dnunezd/IngSoftAppMobile/issues/101)), está en **[Sprint 2 · Análisis del perfilamiento](Sprint-2-Perfilamiento)**.
 
 > 📂 **[Resultados completos del perfilamiento (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ?e=0ZXPBX)**: capturas `.asdb`, `connections.json` y pantallazos de los cuatro dispositivos, en baseline y latest.
 
-# Retrospectiva Sprint 2
+## Retrospectiva Sprint 2
 
 | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
 |---|---|---|
