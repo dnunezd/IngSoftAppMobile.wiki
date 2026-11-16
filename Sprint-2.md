@@ -733,12 +733,12 @@ sequenceDiagram
 Este documento explica cómo se hicieron las pruebas de rendimiento de las historias de usuario **HU01, HU02, HU03, HU04, HU07 y HU10** de la app Vinilos, y cómo se analizaron los datos de cada reporte. El mismo procedimiento se repite con cada teléfono, se utilizaron tres dispositivos físicos y un emulador de Android Studio. Esto permitió evaluar el comportamiento de la aplicación en diferentes configuraciones de hardware y versiones de Android, facilitando la comparación de los resultados.
 
 **Dispositivos físicos:**
-- **Samsung Galaxy A35 5G (SM-A356E):** utilizado para ejecutar los escenarios de prueba y realizar las capturas de rendimiento.
-- **Dispositivo físico 2:** [Modelo del dispositivo].
-- **Dispositivo físico 3:** [Modelo del dispositivo].
+- Samsung A35 5G (SM-A356E)
+- Samsung S5 Ultra
+- Motorola Edge 30
 
 **Dispositivo virtual:**
-- **AVD Perfil_prueba_23:** emulador configurado en Android Studio, utilizado como entorno complementario para las pruebas.
+- Emulador Pixel 8
 
 Los dispositivos físicos permitieron evaluar el comportamiento de la aplicación en condiciones reales de uso, mientras que el emulador facilitó pruebas complementarias en un entorno controlado.
 
