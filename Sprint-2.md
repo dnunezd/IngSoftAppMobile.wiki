@@ -53,6 +53,20 @@ Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan lo
 | T07-6 | Pruebas de regresión visual y funcional de HU07. **No se hará** (decisión del equipo) | Prueba | Michael Mora | [#40](https://github.com/dnunezd/IngSoftAppMobile/issues/40) |
 | T07-7 | Actualizar la wiki y los mockups de HU07 | Documentación | Jeffrey Díaz | [#41](https://github.com/dnunezd/IngSoftAppMobile/issues/41) |
 
+Adicionlamente para el Sprint 2 se definieron tres issues orientados a identificar oportunidades de mejora en la aplicación Android, aplicar microoptimizaciones y evaluar su impacto en la calidad del código y el rendimiento.
+
+1. **Análisis estático de código con Android Lint:** ejecutar Android Lint sobre el proyecto para identificar, clasificar y documentar posibles problemas de calidad, rendimiento, uso de recursos y buenas prácticas, estableciendo una línea base inicial.
+
+   - [Issue 1 – Análisis estático con Android Lint](https://github.com/dnunezd/IngSoftAppMobile/issues/105)
+
+2. **Análisis de rendimiento con CPU Profiler:** analizar el consumo de CPU, la actividad de los hilos y los tiempos de ejecución de las cinco historias de usuario seleccionadas, utilizando tres dispositivos físicos para identificar posibles cuellos de botella.
+
+   - [Issue 2 – Análisis de rendimiento con CPU Profiler](https://github.com/dnunezd/IngSoftAppMobile/issues/106)
+
+3. **Aplicación de microoptimizaciones y análisis comparativo:** utilizar los hallazgos de los dos análisis anteriores para implementar mejoras, repetir las pruebas y comparar los resultados iniciales y finales, determinando si hubo mejoras y justificando las conclusiones.
+
+   - [Issue 3 – Aplicación de microoptimizaciones y análisis comparativo de resultados](https://github.com/dnunezd/IngSoftAppMobile/issues/107)
+
 ## Reuniones del sprint 2
 
 Se mantienen las reuniones acordadas por el equipo: planeación (lunes 9:00 p. m., obligatoria), seguimiento (miércoles 9:00 p. m.), avances (viernes 9:00 p. m.) y trabajo colaborativo (sábado 9:00 a. m.). Las actas están en [Actas de reunión](Actas-de-reunión).
