@@ -594,7 +594,7 @@ sequenceDiagram
 
 ## Introducción
 
-Esta sección explica cómo se hicieron las pruebas de perfilameinto de las historias de usuario **HU01, HU02, HU03, HU04, HU07 y HU10** de la app Vinilos, y cómo se analizaron los datos de cada reporte. El mismo procedimiento se repite con cada teléfono.
+Este documento explica cómo se hicieron las pruebas de rendimiento de las historias de usuario **HU01, HU02, HU03, HU04, HU07 y HU10** de la app Vinilos, y cómo se analizaron los datos de cada reporte. El mismo procedimiento se repite con cada teléfono.
 
 **Qué se compara.** Cada HU se perfila dos veces: `baseline` es la ejecución antes del cambio y `latest` es la ejecución con el cambio ya instalado. Las dos usan el mismo guion de pasos, los mismos tiempos de espera y la app con los datos en el mismo estado inicial, para que la comparación sea justa.
 
@@ -611,72 +611,65 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Cómo se organiza por teléfono.** Cada equipo tiene su carpeta `<persona--dispositivo>/HUxx/baseline` y `latest`, con su ficha del dispositivo. Los teléfonos se analizan por separado y solo después se comparan entre sí.
 
-**Cómo leer las tablas.** En cada HU, la columna A es el proceso y la columna B es el resultado: la captura de `baseline` y, debajo, la de `latest` (el espacio está en blanco para pegar las imágenes).
+**Cómo leer la tabla.** Se muestra una sola tabla, la de HU01, como ejemplo de lo que se captura. La columna A es el proceso y la columna B es el resultado: la captura de `baseline` y, debajo, la de `latest` (el espacio está en blanco para pegar las imágenes). Las demás HU se tomaron igual, y de ellas se describe el escenario.
+
 
 
 ## HU01 — Catálogo de álbumes
 
-**Guion:** 1. Abrir la app y entrar al catálogo → 2. Esperar 5 s → 3. Desplazarse a la mitad de la lista; esperar 3 s → 4. Desplazarse al final y regresar al inicio → 5. Esperar 5 s y detener
+**Escenario.** El usuario abre la app y entra al catálogo de álbumes. Se espera a que cargue la lista y luego se recorre: primero hasta la mitad, después hasta el final y de vuelta al inicio. Sirve para ver cómo se comporta la carga inicial de la lista y el desplazamiento por ella.
+
+**Pasos.** 1. Abrir la app y entrar al catálogo → 2. Esperar 5 s → 3. Desplazarse a la mitad de la lista; esperar 3 s → 4. Desplazarse al final y regresar al inicio → 5. Esperar 5 s y detener la grabación.
 
 | A · Proceso | B · Resultado (baseline y latest) |
 |---|---|
-| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/b5260890-4789-44ab-aa3f-5e3e3f0dc1bc" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/afcfbb1d-b083-4ffa-8279-5ee65d953242" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **<img width="1729" height="530" alt="connections" src="https://github.com/user-attachments/assets/dbfe8673-ce14-4094-8a97-401f0b137416" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="connections" src="https://github.com/user-attachments/assets/05d946ef-6043-4314-848c-2a187008b5d7" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **<img width="auto" height="auto" alt="track-memory" src="https://github.com/user-attachments/assets/379e0b84-b613-4fc3-958c-8204940620ae" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="track-memory" src="https://github.com/user-attachments/assets/627e36ea-2d6e-4ec0-ba95-0b25187fbc0a" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
 
 ## HU02 — Detalle de álbum
 
-**Guion:** 1. Abrir un álbum desde el catálogo → 2. Esperar 5 s → 3. Desplazarse por el contenido; esperar 3 s → 4. Volver al catálogo y abrir el mismo álbum → 5. Esperar 5 s y detener
+**Escenario.** El usuario elige un álbum que tenga artistas, canciones y comentarios, y se abre su detalle. Se espera a que cargue, se recorre el contenido, se vuelve al catálogo y se abre el mismo álbum otra vez. Sirve para ver el costo de cargar un detalle y de volver a pedir uno ya consultado.
 
-| A · Proceso | B · Resultado (baseline y latest) |
-|---|---|
-| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+**Pasos.** 1. Abrir un álbum desde el catálogo → 2. Esperar 5 s → 3. Desplazarse por el contenido; esperar 3 s → 4. Volver al catálogo y abrir el mismo álbum → 5. Esperar 5 s y detener.
+
+**Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
 ## HU03 — Listado y búsqueda de artistas
 
-**Guion:** 1. Entrar al listado; esperar 5 s → 2. Buscar `Juan`; esperar 3 s → 3. Borrar y buscar `Rock`; esperar 3 s → 4. Borrar y desplazarse por la lista → 5. Esperar 3 s y detener
+**Escenario.** El usuario entra al listado de artistas y usa el buscador: escribe un nombre, lo borra, escribe otro término y vuelve a borrar antes de recorrer la lista. Sirve para ver cómo responde la búsqueda al escribir y borrar.
 
-> No rotar la pantalla en este escenario.
+**Pasos.** 1. Entrar al listado; esperar 5 s → 2. Buscar `Juan`; esperar 3 s → 3. Borrar y buscar `Rock`; esperar 3 s → 4. Borrar y desplazarse por la lista → 5. Esperar 3 s y detener.
 
-| A · Proceso | B · Resultado (baseline y latest) |
-|---|---|
-| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+> **Atención:** No rotar la pantalla en este escenario (bug conocido del buscador en emuladores API 23).
+
+**Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
 ## HU04 — Detalle de artista
 
-**Guion:** 1. Abrir un artista con discografía; esperar 5 s → 2. Desplazarse por biografía y estadísticas → 3. Abrir un álbum de la discografía; esperar 5 s → 4. Regresar al artista; esperar 3 s → 5. Volver al listado y detener
+**Escenario.** El usuario abre un artista con discografía, recorre su biografía y estadísticas, abre uno de sus álbumes y regresa al artista y al listado. Sirve para ver la navegación entre el artista y sus álbumes.
 
-| A · Proceso | B · Resultado (baseline y latest) |
-|---|---|
-| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+**Pasos.** 1. Abrir un artista con discografía; esperar 5 s → 2. Desplazarse por biografía y estadísticas → 3. Abrir un álbum de la discografía; esperar 5 s → 4. Regresar al artista; esperar 3 s → 5. Volver al listado y detener.
+
+**Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
 ## HU07 — Crear un álbum
 
-**Guion:** 1. Entrar como Coleccionista y abrir creación; esperar 3 s → 2. Llenar campos válidos; esperar 2 s → 3. Enviar y observar hasta la respuesta (máx. 10 s) → 4. Verificar resultado y detener
+**Escenario.** El usuario entra como Coleccionista, abre la creación de álbum, llena los campos con datos válidos y lo envía, esperando la respuesta (máximo 10 s). Sirve para ver el costo de enviar el formulario y de mostrar el resultado.
 
-> Usar datos únicos en cada corrida (por ejemplo, otro título de álbum).
+**Pasos.** 1. Entrar como Coleccionista y abrir creación; esperar 3 s → 2. Llenar campos válidos; esperar 2 s → 3. Enviar y observar hasta la respuesta → 4. Verificar el resultado y detener.
 
-| A · Proceso | B · Resultado (baseline y latest) |
-|---|---|
-| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+> **Atención:** Usar datos únicos en cada corrida (por ejemplo, otro título de álbum) y no repetir envíos solo para generar actividad.
+
+**Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
 ## HU10 — Favoritos de artistas
 
-**Guion:** 1. Entrar como Coleccionista y abrir un artista no favorito → 2. Esperar 3 s y marcar favorito → 3. Esperar 3 s y verificar el estado → 4. Quitar favorito; esperar 3 s → 5. Marcarlo de nuevo, salir y volver a abrir → 6. Comprobar persistencia y detener
+**Escenario.** El usuario entra como Coleccionista, abre un artista que no es favorito, lo marca, lo quita y lo marca de nuevo; luego sale y vuelve a abrir el artista para comprobar que el estado se conservó. Sirve para ver el costo de marcar favoritos y de guardar el estado.
 
-| A · Proceso | B · Resultado (baseline y latest) |
-|---|---|
-| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/ea5601aa-985b-40de-809e-0c98e8239775" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/f69739ed-5f18-41fd-a824-9fd142a7b4b2" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
-| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+**Pasos.** 1. Abrir un artista no favorito → 2. Esperar 3 s y marcar favorito → 3. Esperar 3 s y verificar el estado → 4. Quitar favorito; esperar 3 s → 5. Marcarlo de nuevo, salir y volver a abrir → 6. Comprobar la persistencia y detener.
+
+**Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
 
 
