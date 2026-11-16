@@ -757,9 +757,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Cómo se organiza por teléfono.** Cada equipo tiene su carpeta `<persona--dispositivo>/HUxx/baseline` y `latest`, con su ficha del dispositivo. Los teléfonos se analizan por separado y solo después se comparan entre sí.
 
-**Cómo leer la tabla.** Se muestra una sola tabla, la de HU01, como ejemplo de lo que se captura. La columna A es el proceso y la columna B es el resultado: la captura de `baseline` y, debajo, la de `latest` (el espacio está en blanco para pegar las imágenes). Las demás HU se tomaron igual, y de ellas se describe el escenario.
-
-Todas las evidencias se encuentran en este [folder](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ)
+**Cómo leer la tabla.** Se muestra una sola tabla, la de HU01, como ejemplo de lo que se captura. La columna A es el proceso y la columna B es el resultado: la captura de `baseline` y, debajo, la de `latest`. Las demás HU se tomaron igual, y de ellas se describe el escenario. Todas las evidencias se encuentran en este [folder](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ)
 
 ### HU01 — Catálogo de álbumes
 
