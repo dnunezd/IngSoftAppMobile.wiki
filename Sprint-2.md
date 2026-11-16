@@ -10,10 +10,10 @@
 | APK de la aplicación | 📦 **[Descargar `vinilos-v2.2.0.apk`](https://github.com/dnunezd/IngSoftAppMobile/releases/download/v2.2.0/vinilos-v2.2.0.apk)** (adjunto al release v2.2.0)<br>• **Backend:** BackVynils local (`http://localhost:3000/`), porque el desplegado de los tutores responde `500` (verificado el 15/11/2026).<br>• **Para usarlo:** levantar BackVynils con Docker ([README, opción B](https://github.com/dnunezd/IngSoftAppMobile#opción-b-backend-local-con-docker)) y ejecutar `adb reverse tcp:3000 tcp:3000` con el teléfono o el emulador conectado. |
 | Arquitectura | [Decisiones de diseño y diagramas](#arquitectura): componentes, paquetes, clases y secuencia |
 | Estrategia de pruebas | [Estrategia de pruebas del Sprint 2 (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=a8DJSb) |
-| Pruebas E2E del sprint | Un PDF de evidencia por escenario.<br>• **HU04:** `FN04-ESC01` a `ESC07` ([#84](https://github.com/dnunezd/IngSoftAppMobile/pull/84)) · Motorola Edge 30 (Android 14), emulador Pixel 8 (API 34) y emulador Nexus 5X (API 23)<br>• **HU07:** `FN07-ESC01` a `ESC07` ([#85](https://github.com/dnunezd/IngSoftAppMobile/pull/85)) · los mismos tres dispositivos<br>• **HU10:** `FN10-ESC01` a `ESC08` ([#90](https://github.com/dnunezd/IngSoftAppMobile/pull/90)) · emulador Pixel 8 (API 34)<br>• **Evidencias:** [Inventario de pruebas E2E](https://uniandes-my.sharepoint.com/:x:/g/personal/ma_morap1_uniandes_edu_co/IQCMtBNA2vLmRYdOSdQH-DiyARfhYOd75t1h_caLU00vBlE?e=t9Uj2j) |
+| Pruebas E2E del sprint | Un PDF de evidencia por escenario.<br>• **HU04:** `FN04-ESC01` a `ESC07` ([#84](https://github.com/dnunezd/IngSoftAppMobile/pull/84)) · Motorola Edge 30 (Android 14), emulador Pixel 8 (API 34) y emulador Nexus 5X (API 23)<br>• **HU07:** `FN07-ESC01` a `ESC07` ([#85](https://github.com/dnunezd/IngSoftAppMobile/pull/85)) · los mismos tres dispositivos<br>• **HU10:** `FN10-ESC01` a `ESC08` ([#90](https://github.com/dnunezd/IngSoftAppMobile/pull/90)) · emulador Pixel 8 (API 34)<br>• **Pruebas unitarias:** [resultado de la CI en cada PR](#evidencias-de-pruebas-unitarias-en-github-actions-por-pr)<br>• **Evidencias:** [Inventario de pruebas E2E](https://uniandes-my.sharepoint.com/:x:/g/personal/ma_morap1_uniandes_edu_co/IQCMtBNA2vLmRYdOSdQH-DiyARfhYOd75t1h_caLU00vBlE?e=t9Uj2j) |
 | Calidad: Lint e Inspect Code | [Revisión de calidad con Lint e Inspect Code](#revisión-de-calidad-con-lint-e-inspect-code) |
-| Perfilamiento y micro-optimizaciones | • **Análisis:** [Análisis general del perfilamiento](Sprint-2-Perfilamiento) (baseline vs latest)<br>• **Micro-optimizaciones:** [cuáles se aplicaron](Sprint-2-Perfilamiento#12-micro-optimizaciones-aplicadas) y [efecto medido de cada una](Sprint-2-Perfilamiento#4-efecto-de-cada-micro-optimización) (PR [#95](https://github.com/dnunezd/IngSoftAppMobile/pull/95))<br>• 📂 **[Resultados completos (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ?e=0ZXPBX)** |
-| Retrospectivas | • **Sprint 1:** [Retrospectiva](#retrospectiva-sprint-1) y [Burndown Chart](#burndown-chart-sprint-1)<br>• **Sprint 2:** [Retrospectiva](#retrospectiva-sprint-2) |
+| Perfilamiento y micro-optimizaciones | • **Análisis:** [Análisis general del perfilamiento](Sprint-2-Perfilamiento) (baseline vs latest)<br>• **Micro-optimizaciones:** [cuáles se aplicaron](Sprint-2-Perfilamiento#12-micro-optimizaciones-aplicadas) y [efecto medido de cada una](Sprint-2-Perfilamiento#4-efecto-de-cada-micro-optimización) (PR [#95](https://github.com/dnunezd/IngSoftAppMobile/pull/95))<br>• **Buenas prácticas:** [memoria y hilo principal (ANR)](#buenas-prácticas-de-memoria-y-para-evitar-anr)<br>• 📂 **[Resultados completos (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ?e=0ZXPBX)** |
+| Retrospectivas | • **Sprint 1:** [Retrospectiva](#retrospectiva-sprint-1), [Burndown Chart](#burndown-chart-sprint-1) y [reflexión sobre la estimación](Sprint-1#reflexión-sobre-la-estimación-del-sprint-1)<br>• **Sprint 2:** [Retrospectiva](#retrospectiva-sprint-2) |
 
 ## Retrospectiva Sprint 1
 
@@ -22,6 +22,8 @@ Haciendo [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1
 ## Burndown Chart Sprint 1
 
 Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan los resultados obtenidos, las situaciones que afectaron su comportamiento y las oportunidades de mejora identificadas para el siguiente sprint, pueden hacer [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#an%C3%A1lisis-del-burndown-chart--sprint-1)
+
+La reflexión sobre la estimación del Sprint 1 (puntos planeados frente a entregados, velocidad y ajustes para el Sprint 2) está en [Sprint 1 → Reflexión sobre la estimación](Sprint-1#reflexión-sobre-la-estimación-del-sprint-1).
 
 ## Historias de usuario del sprint 2
 
@@ -734,6 +736,57 @@ sequenceDiagram
     deactivate VM
 ```
 
+## Evidencias de pruebas unitarias en GitHub Actions por PR
+
+Igual que en el Sprint 1, cada Pull Request hacia `develop` ejecuta el flujo de integración continua ([`ci.yml`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/.github/workflows/ci.yml)): Android Lint y las pruebas unitarias con JDK 17. Un PR solo se integra con el flujo en verde y la revisión de dos integrantes.
+
+| PR | Alcance | Autor | Resultado de la CI |
+|---|---|---|---|
+| [#82](https://github.com/dnunezd/IngSoftAppMobile/pull/82) feat(HU04): consultar el detalle de un artista | HU04 | Daniel Nuñez | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/42155398964) |
+| [#83](https://github.com/dnunezd/IngSoftAppMobile/pull/83) feat(crear-album): crear un álbum desde el catálogo | HU07 | Jeffrey Díaz | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/42325513576) |
+| [#86](https://github.com/dnunezd/IngSoftAppMobile/pull/86) Agregar artistas favoritos | HU10 | Lorena Nossa | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/42740812940) |
+| [#89](https://github.com/dnunezd/IngSoftAppMobile/pull/89) feat(room): guardar el catálogo de álbumes en el dispositivo | HU01 | Daniel Nuñez | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/42762000552) |
+| [#84](https://github.com/dnunezd/IngSoftAppMobile/pull/84) test(HU04): pruebas E2E del detalle del artista | HU04 | Michael Mora | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/42744181736) |
+| [#85](https://github.com/dnunezd/IngSoftAppMobile/pull/85) test(HU07): pruebas E2E de crear un álbum | HU07 | Michael Mora | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/43138515260) |
+| [#90](https://github.com/dnunezd/IngSoftAppMobile/pull/90) test(HU10): pruebas E2E de artistas favoritos | HU10 | Michael Mora | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/43139166282) |
+| [#92](https://github.com/dnunezd/IngSoftAppMobile/pull/92) refactor(capa-de-datos): interfaces, dispatcher inyectado y 404 | Capa de datos | Daniel Nuñez | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/43430232411) |
+| [#93](https://github.com/dnunezd/IngSoftAppMobile/pull/93) feat(cache): consultas guardadas para usar la app sin conexión | HU00 a HU04 y HU10 | Daniel Nuñez | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/43537050122) |
+| [#95](https://github.com/dnunezd/IngSoftAppMobile/pull/95) perf(cache): escribir en Room solo lo que cambió, caché HTTP e imagen liviana | Micro-optimizaciones | Daniel Nuñez | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/43679228803) |
+| [#96](https://github.com/dnunezd/IngSoftAppMobile/pull/96) chore(calidad): inspecciones de Inspect Code y dependencias | Calidad | Michael Mora | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/43682425114) |
+
+Las pruebas unitarias pasaron de 341 a 404 con el PR [#95](https://github.com/dnunezd/IngSoftAppMobile/pull/95), que agregó las de la caché HTTP y de la escritura en Room. Las pruebas instrumentadas y E2E necesitan un dispositivo, así que se corren a mano antes de integrar; su evidencia es un PDF por escenario (ver [Pruebas E2E del sprint](#información-sprint-2)).
+
+
+## Buenas prácticas de memoria y para evitar ANR
+
+Estas son las prácticas que la app aplica para cuidar la memoria y no bloquear el hilo principal. Las cifras vienen del [análisis del perfilamiento](Sprint-2-Perfilamiento), que compara v2.1.0 (baseline) con v2.2.0 (latest) en cuatro dispositivos.
+
+### Memoria
+
+| Práctica | Dónde | Efecto medido |
+|---|---|---|
+| **Imagen de espera vectorial.** Cada portada es un solo `AsyncImage` con un ícono vectorial como `placeholder`, `error` y `fallback`, en lugar de decodificar una ilustración de 852×480 px por portada. | `PortadaAlbum` ([#97](https://github.com/dnunezd/IngSoftAppMobile/issues/97), PR [#95](https://github.com/dnunezd/IngSoftAppMobile/pull/95)) | Los `BitmapPainter` bajan un **74 %**; Compose asigna un **32 %** menos de KB. |
+| **Un solo cargador de imágenes para toda la app**, con caché en memoria y caché en disco (2 % del almacenamiento). Una portada ya vista no se descarga ni se decodifica de nuevo. | `VinilosApplication.newImageLoader()` (Coil) | Las portadas se muestran sin conexión desde la caché. |
+| **Listas perezosas con clave estable.** Catálogo, artistas, coleccionistas y detalles usan `LazyColumn` o `LazyVerticalGrid` con `key` (y `contentType` en el catálogo), así que solo se componen las filas visibles y se reutilizan al desplazarse. | `ui/catalogo`, `ui/artistas`, `ui/ingreso` | La memoria crece igual al recorrer las listas en ambas fases, sin fugas. |
+| **Escribir en Room solo lo que cambió.** Cada repositorio recuerda lo último que escribió y la `ETag` de cada consulta; si nada cambió, no escribe. | Repositorios y DAO ([#98](https://github.com/dnunezd/IngSoftAppMobile/issues/98)) | Menos objetos temporales por consulta repetida. |
+| **Tipos de Gson creados una sola vez** para leer las listas guardadas en Room. | `Conversores` ([#101](https://github.com/dnunezd/IngSoftAppMobile/issues/101)) | Ya no se crea un `TypeToken` en cada lectura. |
+| **Caché HTTP revalidada.** Una consulta repetida recibe 304 sin cuerpo si nada cambió. | `ServiceAdapter` ([#99](https://github.com/dnunezd/IngSoftAppMobile/issues/99)) | **−12 %** de KB descargados de la API (**−17 %** y **−23 %** al volver a abrir un detalle). |
+| **ViewModels sin referencias a vistas ni a `Context`**, con el estado en `StateFlow`. La interfaz lo recolecta con `collectAsStateWithLifecycle`, que deja de escuchar cuando la pantalla no está visible. | `viewmodel/`, `VinilosNavHost` | El estado sobrevive a la rotación sin retener la `Activity`. |
+
+**Resultado:** el código de la app crea un **53 % menos de objetos**; en total se asignan un **12 % menos de MB**; la memoria crece igual durante el uso (sin fugas) y hay de 0 a 8 recolecciones de basura por grabación. La app arranca con 6 a 12 MB más por las librerías nuevas y Room, un costo fijo aceptado a cambio de usar la app sin conexión.
+
+### Hilo principal (ANR)
+
+| Práctica | Dónde | Efecto |
+|---|---|---|
+| **El trabajo de CPU de los repositorios corre en `Dispatchers.Default`.** Convertir DTO, ordenar listas y validar fechas pasa en `withContext(dispatcher)`, y el dispatcher se inyecta para poder reemplazarlo en pruebas. | `*RepositoryImpl`, `AppContainer` (PR [#92](https://github.com/dnunezd/IngSoftAppMobile/pull/92)) | Los ViewModel pueden llamar a los repositorios desde el hilo principal sin bloquearlo. |
+| **Red y base de datos asíncronas.** Las interfaces de Retrofit y los DAO de Room son funciones `suspend`, así que su I/O nunca corre en el hilo principal. | `data/remote/*Api`, `data/local/*Dao` | |
+| **Corrutinas atadas al ciclo de vida.** Cada carga se lanza en `viewModelScope` y se cancela al cerrar la pantalla; el `ServiceAdapter` relanza la `CancellationException` en lugar de tragársela. | ViewModels, `ServiceAdapter.llamar` | No queda trabajo corriendo para pantallas que ya no existen. |
+| **Tiempos límite de 10 s** en la conexión y la lectura, con estados de carga, error y «Reintentar» en cada pantalla. | `ServiceAdapter` | Una red lenta o un backend caído no deja la pantalla esperando sin respuesta. |
+| **Imágenes decodificadas fuera del hilo principal** por Coil. | `AsyncImage` | |
+
+**Resultado:** la CPU promedio de la app es menor al 3 % en todas las HU y los picos (22 % a 70 %) coinciden con abrir pantallas y decodificar portadas. El hilo principal no se saturó en ninguna grabación y no hubo ANR en ninguna fase. El punto más exigente sigue siendo el formulario de HU07, con el 21 % de cuadros lentos en el Edge 30; su mejora está en [#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108).
+
 ## Perfilamiento de las HU: cómo se hizo
 
 ### Introducción
@@ -742,7 +795,7 @@ Este documento explica cómo se hicieron las pruebas de rendimiento de las histo
 
 **Dispositivos físicos:**
 - Samsung A35 5G (SM-A356E)
-- Samsung S5 Ultra
+- Samsung Galaxy S25 Ultra
 - Motorola Edge 30
 
 **Dispositivo virtual:**
@@ -769,9 +822,9 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 ### HU01 — Catálogo de álbumes
 
-**Escenario.** El usuario abre la app y entra al catálogo de álbumes. Se espera a que cargue la lista y luego se recorre: primero hasta la mitad, después hasta el final y de vuelta al inicio. Sirve para ver cómo se comporta la carga inicial de la lista y el desplazamiento por ella.
+**Escenario.** El usuario entra como Visitante y abre el catálogo de álbumes. Se espera a que cargue la lista, se baja hasta el final y se vuelve al inicio sin arrastrar más allá del tope, porque eso dispara «deslizar para actualizar» y agrega otra consulta. Sirve para ver cómo se comporta la carga inicial de la lista y el desplazamiento por ella.
 
-**Pasos.** 1. Abrir la app y entrar al catálogo → 2. Esperar 5 s → 3. Desplazarse a la mitad de la lista; esperar 3 s → 4. Desplazarse al final y regresar al inicio → 5. Esperar 5 s y detener la grabación.
+**Pasos** (cada paso es una acción seguida de 5 s de espera). 1. Tarjeta **Visitante** > **Entrar** → 2. **Ver álbumes** → 3. Bajar hasta el final de la lista → 4. Subir hasta el inicio, sin arrastrar más allá del tope.
 
 | A · Proceso | B · Resultado (baseline y latest) |
 |---|---|
@@ -789,9 +842,9 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 ### HU03 — Listado y búsqueda de artistas
 
-**Escenario.** El usuario entra al listado de artistas y usa el buscador: escribe un nombre, lo borra, escribe otro término y vuelve a borrar antes de recorrer la lista. Sirve para ver cómo responde la búsqueda al escribir y borrar.
+**Escenario.** El usuario entra como Visitante al listado de artistas y usa el buscador: busca un artista que existe, luego uno sin coincidencias y borra la búsqueda. Sirve para ver cómo responde la búsqueda al escribir y borrar.
 
-**Pasos.** 1. Entrar al listado; esperar 5 s → 2. Buscar `Juan`; esperar 3 s → 3. Borrar y buscar `Rock`; esperar 3 s → 4. Borrar y desplazarse por la lista → 5. Esperar 3 s y detener.
+**Pasos** (cada paso es una acción seguida de 5 s de espera). 1. Tarjeta **Visitante** > **Entrar** → 2. **Ver artistas** → 3. Tocar el buscador y escribir `Queen` → 4. Borrar y escribir `Juan`, que no tiene coincidencias («No se encontraron artistas») → 5. Borrar el texto y cerrar el teclado.
 
 > **Atención:** No rotar la pantalla en este escenario (bug conocido del buscador en emuladores API 23).
 
@@ -817,9 +870,9 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 ### HU10 — Favoritos de artistas
 
-**Escenario.** El usuario entra como Coleccionista, abre un artista que no es favorito, lo marca. Sirve para ver el costo de marcar favoritos y de guardar el estado.
+**Escenario.** El usuario entra como Coleccionista (Manolo Bellon), abre un artista que no es favorito, lo agrega a favoritos, vuelve al listado y abre el artista otra vez para comprobar que sigue como favorito. Sirve para ver el costo de agregar un favorito y de volver a consultar un detalle ya visto. Antes de cada grabación se quitan los favoritos del coleccionista 100 en la base de datos local, porque la API no permite quitarlos.
 
-**Pasos.** 1. Abrir un artista no favorito → 2. Esperar 3 s y marcar favorito → 3. Esperar 3 s y verificar el estado  →  4. Comprobar la persistencia y detener.
+**Pasos** (cada paso es una acción seguida de 5 s de espera). 1. Tarjeta **Coleccionista** > **Entrar** > **Manolo Bellon** → 2. **Ver artistas** → 3. Abrir **Queen** → 4. **Agregar Favorito**; el botón cambia a **Favorito** → 5. **Atrás**, al listado → 6. Abrir **Queen** otra vez; sigue en **Favorito**.
 
 **Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 

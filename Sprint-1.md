@@ -507,6 +507,37 @@ En general, consideramos que las actividades del Sprint 1 permitieron cubrir las
 Aunque el Burndown Chart no representa con total precisión el avance diario del equipo, nos permitió identificar oportunidades de mejora en el seguimiento de las actividades y en el proceso de integración. Para el Sprint 2 buscamos tener un tablero más actualizado y una representación más fiel del progreso del equipo.
 
 
+## Reflexión sobre la estimación del Sprint 1
+
+En el Inception estimamos las historias en puntos (3 o 5) por complejidad relativa, sin datos de velocidad del equipo. Al cierre del Sprint 1 comparamos esa estimación con lo que pasó.
+
+### Lo planeado frente a lo entregado
+
+| Historia | Puntos | Tareas | Estimación de las tareas (tablero) | Integrada en `develop` |
+|---|:---:|:---:|:---:|---|
+| [HU00](HU00) Ingreso a la plataforma | 3 | 5 | 10 | 22/10 ([#64](https://github.com/dnunezd/IngSoftAppMobile/pull/64)) |
+| [HU03](HU03) Listado de artistas | 3 | 5 | 10 | 27/10 ([#66](https://github.com/dnunezd/IngSoftAppMobile/pull/66)) |
+| [HU02](HU02) Detalle de un álbum | 5 | 5 | 15 | 29/10 ([#71](https://github.com/dnunezd/IngSoftAppMobile/pull/71)) |
+| [HU01](HU01) Catálogo de álbumes | 5 | 5 | 15 | 31/10 ([#72](https://github.com/dnunezd/IngSoftAppMobile/pull/72)) |
+| **Total** | **16** | **20** | **50** | Release [v1.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v1.1.0) el 01/11 |
+
+- **Se entregaron los 16 puntos planeados.** Las cuatro historias quedaron integradas, con sus pruebas E2E, dentro del sprint. La **velocidad del Sprint 1 es de 16 puntos**.
+- **La escala de puntos fue coherente.** Las historias de 3 puntos sumaron 10 en la estimación de sus tareas y las de 5 sumaron 15. Además, las dos historias de 5 puntos fueron las últimas en integrarse.
+- **El trabajo se concentró al final.** HU02 y HU01, que suman 10 de los 16 puntos, se integraron en los últimos tres días, y las pruebas E2E entre el 30 y el 31 de octubre.
+- **Hubo trabajo que no estaba estimado.** El `ServiceAdapter` como único acceso al backend (PR [#67](https://github.com/dnunezd/IngSoftAppMobile/pull/67) y [#68](https://github.com/dnunezd/IngSoftAppMobile/pull/68)), los releases v1.0.0 y v1.1.0 y la verificación del backend para el APK: 6 de los 15 PR del sprint no correspondían a una tarea estimada.
+- **El tablero no reflejó el avance real.** Al cierre, 12 de las 20 tareas estaban cerradas; las otras 8 se cerraron entre el 4 y el 6 de noviembre, aunque su código ya estaba integrado (ver el [análisis del Burndown Chart](#análisis-del-burndown-chart--sprint-1)).
+
+### Qué ajustamos para el Sprint 2
+
+| Aprendizaje | Ajuste |
+|---|---|
+| Con 16 puntos el sprint se completó, pero con trabajo extra sin estimar y concentrado al final. | El Sprint 2 se planeó con **13 puntos** (HU04, HU07 y HU10), por debajo de la velocidad del Sprint 1. Ese margen absorbió el trabajo transversal del sprint: Room, micro-optimizaciones y perfilamiento. |
+| El trabajo transversal no aparecía en el tablero. | Se registró como issues propios: [#97](https://github.com/dnunezd/IngSoftAppMobile/issues/97) a [#101](https://github.com/dnunezd/IngSoftAppMobile/issues/101) y [#105](https://github.com/dnunezd/IngSoftAppMobile/issues/105) a [#107](https://github.com/dnunezd/IngSoftAppMobile/issues/107). |
+| Las integraciones llegaron todas al final. | En el Sprint 2 las tareas se cerraron a lo largo del sprint, entre el 7 y el 15 de noviembre, con PR más pequeños por historia y por tipo de trabajo. |
+| El tablero cerraba tareas en *Pruebas*. | Se corrigió el flujo para que una tarea solo se cierre al pasar a *Done*. |
+
+Con una velocidad de 16 puntos, los 11 puntos del Sprint 3 (HU08, HU09 y HU15) dejan margen para atender los hallazgos del perfilamiento ([#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108) a [#111](https://github.com/dnunezd/IngSoftAppMobile/issues/111)) y las pruebas finales.
+
 ## Retrospectiva Sprint 1
 
 La retrospectiva del Sprint 1 se entrega al inicio del Sprint 2, como pide el curso. La del Inception está en [Inception → Retrospectiva](Inception#retrospectiva).
