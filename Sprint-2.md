@@ -121,46 +121,52 @@ flowchart TB
         direction TB
         subgraph V["«layer» View"]
             NAV["«component»<br/>Navegación"]
-            V_COL["«component»<br/>Pantallas de coleccionistas<br/>HU00"]
             V_ALB["«component»<br/>Pantallas de álbumes<br/>HU01 · HU02 · HU07"]
+            V_COL["«component»<br/>Pantallas de coleccionistas<br/>HU00"]
             V_ART["«component»<br/>Pantallas de artistas<br/>HU03 · HU04 · HU10"]
         end
         subgraph VMS["«layer» ViewModel"]
             SES["«component»<br/>Sesión"]
-            VM_COL["«component»<br/>ViewModels de coleccionistas<br/>HU00 · HU10"]
             VM_ALB["«component»<br/>ViewModels de álbumes"]
+            VM_COL["«component»<br/>ViewModels de coleccionistas<br/>HU00 · HU10"]
             VM_ART["«component»<br/>ViewModels de artistas"]
         end
         subgraph M["«layer» Model"]
+            R_ALB["«component»<br/>AlbumRepository"]
             R_COL["«component»<br/>CollectorRepository"]
             R_FAV["«component»<br/>FavoriteRepository"]
-            R_ALB["«component»<br/>AlbumRepository"]
             R_ART["«component»<br/>ArtistRepository"]
             I_SA(("Acceso al backend"))
+            D_ALB["«component»<br/>AlbumDao"]
+            D_COL["«component»<br/>ColeccionistaDao"]
+            D_FAV["«component»<br/>FavoritoDao"]
+            D_ART["«component»<br/>ArtistaDao"]
             SA["«component»<br/>ServiceAdapter"]
-            CACHE_HTTP[("«database»<br/>Caché HTTP")]
-            DAOS["«component»<br/>AlbumDao · ColeccionistaDao<br/>ArtistaDao · FavoritoDao"]
             DB_LOCAL[("«database»<br/>VinilosDb (Room)")]
+            CACHE_HTTP[("«database»<br/>Caché HTTP")]
         end
         NAV -.->|«use»| SES
-        V_COL -.->|«use»| VM_COL
         V_ALB -.->|«use»| VM_ALB
-        V_ART -.->|«use»| VM_ART
+        V_COL -.->|«use»| VM_COL
         V_ART -.->|«use»| VM_COL
+        V_ART -.->|«use»| VM_ART
+        VM_ALB -.->|«use»| R_ALB
         VM_COL -.->|«use»| R_COL
         VM_COL -.->|«use»| R_FAV
-        VM_ALB -.->|«use»| R_ALB
         VM_ART -.->|«use»| R_ART
+        R_ALB -.->|/albums| I_SA
         R_COL -.->|/collectors| I_SA
         R_FAV -.->|favoritos| I_SA
-        R_ALB -.->|/albums| I_SA
-        R_ART -.->|/musicians · /bands · /performerprizes| I_SA
-        R_COL -.->|caché| DAOS
-        R_FAV -.->|caché| DAOS
-        R_ALB -.->|caché| DAOS
-        R_ART -.->|caché| DAOS
-        DAOS -.->|«use»| DB_LOCAL
+        R_ART -.->|/musicians#nbsp;·#nbsp;/bands<br/>/performerprizes| I_SA
+        R_ALB -..->|caché| D_ALB
+        R_COL -..->|caché| D_COL
+        R_FAV -..->|caché| D_FAV
+        R_ART -..->|caché| D_ART
         I_SA --- SA
+        D_ALB -.->|«use»| DB_LOCAL
+        D_COL -.->|«use»| DB_LOCAL
+        D_FAV -.->|«use»| DB_LOCAL
+        D_ART -.->|«use»| DB_LOCAL
         SA -.->|«use»| CACHE_HTTP
     end
     I_REST(("API REST"))
@@ -172,6 +178,8 @@ flowchart TB
     end
     SA -.->|«use»| I_REST
     I_REST --- API
+    CACHE_HTTP ~~~ I_REST
+    DB_LOCAL ~~~ I_REST
 ```
 
 | Entidad | Historias | View | ViewModel | Model | Estado |
