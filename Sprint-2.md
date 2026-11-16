@@ -730,7 +730,17 @@ sequenceDiagram
 
 ### Introducción
 
-Este documento explica cómo se hicieron las pruebas de rendimiento de las historias de usuario **HU01, HU02, HU03, HU04, HU07 y HU10** de la app Vinilos, y cómo se analizaron los datos de cada reporte. El mismo procedimiento se repite con cada teléfono.
+Este documento explica cómo se hicieron las pruebas de rendimiento de las historias de usuario **HU01, HU02, HU03, HU04, HU07 y HU10** de la app Vinilos, y cómo se analizaron los datos de cada reporte. El mismo procedimiento se repite con cada teléfono, se utilizaron tres dispositivos físicos y un emulador de Android Studio. Esto permitió evaluar el comportamiento de la aplicación en diferentes configuraciones de hardware y versiones de Android, facilitando la comparación de los resultados.
+
+**Dispositivos físicos:**
+- **Samsung Galaxy A35 5G (SM-A356E):** utilizado para ejecutar los escenarios de prueba y realizar las capturas de rendimiento.
+- **Dispositivo físico 2:** [Modelo del dispositivo].
+- **Dispositivo físico 3:** [Modelo del dispositivo].
+
+**Dispositivo virtual:**
+- **AVD Perfil_prueba_23:** emulador configurado en Android Studio, utilizado como entorno complementario para las pruebas.
+
+Los dispositivos físicos permitieron evaluar el comportamiento de la aplicación en condiciones reales de uso, mientras que el emulador facilitó pruebas complementarias en un entorno controlado.
 
 **Qué se compara.** Cada HU se perfila dos veces: `baseline` es la ejecución antes del cambio y `latest` es la ejecución con el cambio ya instalado. Las dos usan el mismo guion de pasos, los mismos tiempos de espera y la app con los datos en el mismo estado inicial, para que la comparación sea justa.
 
@@ -749,7 +759,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Cómo leer la tabla.** Se muestra una sola tabla, la de HU01, como ejemplo de lo que se captura. La columna A es el proceso y la columna B es el resultado: la captura de `baseline` y, debajo, la de `latest` (el espacio está en blanco para pegar las imágenes). Las demás HU se tomaron igual, y de ellas se describe el escenario.
 
-
+Todas las evidencias se encuentran en este [folder](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ)
 
 ### HU01 — Catálogo de álbumes
 
