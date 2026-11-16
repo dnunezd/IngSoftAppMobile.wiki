@@ -876,13 +876,13 @@ Algunos ítems accionables tampoco se corrigieron, porque el aviso no aplica:
 Las inspecciones se **redujeron**: las advertencias bajaron de 119 a 35 y las débiles de 81 a 1. Los errores que quedan en Inspect Code corresponden al falso positivo de Compose. Las pruebas unitarias pasan sin fallos (404 tras traer `develop`).
 
 
-## Resultados y análisis del perfilamiento
+# Resultados y análisis del perfilamiento
 
 El análisis de los resultados de los cuatro dispositivos, con el efecto de cada micro-optimización ([#97](https://github.com/dnunezd/IngSoftAppMobile/issues/97) a [#101](https://github.com/dnunezd/IngSoftAppMobile/issues/101)), está en **[Sprint 2 · Análisis del perfilamiento](Sprint-2-Perfilamiento)**.
 
 > 📂 **[Resultados completos del perfilamiento (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ?e=0ZXPBX)**: capturas `.asdb`, `connections.json` y pantallazos de los cuatro dispositivos, en baseline y latest.
 
-## Retrospectiva Sprint 2
+# Retrospectiva Sprint 2
 
 | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
 |---|---|---|
