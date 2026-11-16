@@ -53,7 +53,7 @@ Para consultar el análisis del Burndown Chart del Sprint 1, donde se revisan lo
 | T07-6 | Pruebas de regresión visual y funcional de HU07. **No se hará** (decisión del equipo) | Prueba | Michael Mora | [#40](https://github.com/dnunezd/IngSoftAppMobile/issues/40) |
 | T07-7 | Actualizar la wiki y los mockups de HU07 | Documentación | Jeffrey Díaz | [#41](https://github.com/dnunezd/IngSoftAppMobile/issues/41) |
 
-Adicionlamente para el Sprint 2 se definieron tres issues orientados a identificar oportunidades de mejora en la aplicación Android, aplicar microoptimizaciones y evaluar su impacto en la calidad del código y el rendimiento.
+Adicionalmente para el Sprint 2 se definieron tres issues orientados a identificar oportunidades de mejora en la aplicación Android, aplicar microoptimizaciones y evaluar su impacto en la calidad del código y el rendimiento.
 
 1. **Análisis estático de código con Android Lint:** ejecutar Android Lint sobre el proyecto para identificar, clasificar y documentar posibles problemas de calidad, rendimiento, uso de recursos y buenas prácticas, estableciendo una línea base inicial.
 
