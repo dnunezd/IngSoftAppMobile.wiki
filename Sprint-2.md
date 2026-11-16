@@ -736,7 +736,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 
 
-## HU01 — Catálogo de álbumes
+### HU01 — Catálogo de álbumes
 
 **Escenario.** El usuario abre la app y entra al catálogo de álbumes. Se espera a que cargue la lista y luego se recorre: primero hasta la mitad, después hasta el final y de vuelta al inicio. Sirve para ver cómo se comporta la carga inicial de la lista y el desplazamiento por ella.
 
@@ -748,7 +748,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 | **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **<img width="auto" height="auto" alt="connections" src="https://github.com/user-attachments/assets/7be8b810-6c0b-483c-b7fd-f168d88beb38" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="connections" src="https://github.com/user-attachments/assets/8c07f0d6-846e-420d-b251-65c7c1fa98b1" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
 | **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **<img width="auto" height="auto" alt="track-memory" src="https://github.com/user-attachments/assets/6c517954-83bb-476f-85d5-4a976ec45aff" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="track-memory" src="https://github.com/user-attachments/assets/5757f0d3-1ea6-42ec-915d-d8f8d0131594" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
 
-## HU02 — Detalle de álbum
+### HU02 — Detalle de álbum
 
 **Escenario.** El usuario elige un álbum que tenga artistas, canciones y comentarios, y se abre su detalle. Se espera a que cargue, se recorre el contenido, se vuelve al catálogo y se abre el mismo álbum otra vez. Sirve para ver el costo de cargar un detalle y de volver a pedir uno ya consultado.
 
@@ -756,7 +756,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
-## HU03 — Listado y búsqueda de artistas
+### HU03 — Listado y búsqueda de artistas
 
 **Escenario.** El usuario entra al listado de artistas y usa el buscador: escribe un nombre, lo borra, escribe otro término y vuelve a borrar antes de recorrer la lista. Sirve para ver cómo responde la búsqueda al escribir y borrar.
 
@@ -766,7 +766,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
-## HU04 — Detalle de artista
+### HU04 — Detalle de artista
 
 **Escenario.** El usuario abre un artista con discografía, recorre su biografía y estadísticas, abre uno de sus álbumes y regresa al artista y al listado. Sirve para ver la navegación entre el artista y sus álbumes.
 
@@ -774,7 +774,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
-## HU07 — Crear un álbum
+### HU07 — Crear un álbum
 
 **Escenario.** El usuario entra como Coleccionista, abre la creación de álbum, llena los campos con datos válidos y lo envía, esperando la respuesta (máximo 10 s). Sirve para ver el costo de enviar el formulario y de mostrar el resultado.
 
@@ -784,7 +784,7 @@ De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb
 
 **Se tomó igual que HU01:** Live Telemetry con Network Inspector y Allocations, en `baseline` y en `latest`.
 
-## HU10 — Favoritos de artistas
+### HU10 — Favoritos de artistas
 
 **Escenario.** El usuario entra como Coleccionista, abre un artista que no es favorito, lo marca, lo quita y lo marca de nuevo; luego sale y vuelve a abrir el artista para comprobar que el estado se conservó. Sirve para ver el costo de marcar favoritos y de guardar el estado.
 
