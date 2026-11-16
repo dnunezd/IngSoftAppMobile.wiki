@@ -590,6 +590,96 @@ sequenceDiagram
     deactivate VM
 ```
 
+# Perfilamiento de las HU: cómo se hizo
+
+## Introducción
+
+Esta sección explica cómo se hicieron las pruebas de perfilameinto de las historias de usuario **HU01, HU02, HU03, HU04, HU07 y HU10** de la app Vinilos, y cómo se analizaron los datos de cada reporte. El mismo procedimiento se repite con cada teléfono.
+
+**Qué se compara.** Cada HU se perfila dos veces: `baseline` es la ejecución antes del cambio y `latest` es la ejecución con el cambio ya instalado. Las dos usan el mismo guion de pasos, los mismos tiempos de espera y la app con los datos en el mismo estado inicial, para que la comparación sea justa.
+
+**Antes de grabar.** Se deja listo el backend con datos conocidos, el APK de perfilamiento instalado, el teléfono conectado por ADB y la app abierta desde cero. También se verifica que `latest` realmente incluya el cambio y no sea el APK anterior.
+
+**Qué se graba.** Con Android Studio Profiler se hacen dos grabaciones por ejecución:
+
+1. *Live Telemetry con Network Inspector:* se ejecuta el guion de la HU mientras se registran la CPU, la memoria, los hilos y las peticiones de red.
+2. *Allocations (Java/Kotlin):* se repite el mismo guion desde cero y se mide cuántos objetos se crean en cada paso.
+
+De cada grabación se exporta una captura (`.png`) y el archivo de datos (`.asdb`, y `connections.json` para la red). Son 6 archivos por ejecución.
+
+**Cómo se analiza.** Primero se ubica cada paso del guion en el tiempo, usando los toques registrados y los picos de actividad. Luego se comparan `baseline` y `latest` paso a paso: CPU, memoria, peticiones de red (código y bytes) y objetos creados. Antes de concluir se revisan las condiciones de cada grabación (hora, estado inicial de la memoria, versiones de librerías) para no atribuir al cambio una diferencia que viene de otro lado.
+
+**Cómo se organiza por teléfono.** Cada equipo tiene su carpeta `<persona--dispositivo>/HUxx/baseline` y `latest`, con su ficha del dispositivo. Los teléfonos se analizan por separado y solo después se comparan entre sí.
+
+**Cómo leer las tablas.** En cada HU, la columna A es el proceso y la columna B es el resultado: la captura de `baseline` y, debajo, la de `latest` (el espacio está en blanco para pegar las imágenes).
+
+
+## HU01 — Catálogo de álbumes
+
+**Guion:** 1. Abrir la app y entrar al catálogo → 2. Esperar 5 s → 3. Desplazarse a la mitad de la lista; esperar 3 s → 4. Desplazarse al final y regresar al inicio → 5. Esperar 5 s y detener
+
+| A · Proceso | B · Resultado (baseline y latest) |
+|---|---|
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+
+## HU02 — Detalle de álbum
+
+**Guion:** 1. Abrir un álbum desde el catálogo → 2. Esperar 5 s → 3. Desplazarse por el contenido; esperar 3 s → 4. Volver al catálogo y abrir el mismo álbum → 5. Esperar 5 s y detener
+
+| A · Proceso | B · Resultado (baseline y latest) |
+|---|---|
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+
+## HU03 — Listado y búsqueda de artistas
+
+**Guion:** 1. Entrar al listado; esperar 5 s → 2. Buscar `Juan`; esperar 3 s → 3. Borrar y buscar `Rock`; esperar 3 s → 4. Borrar y desplazarse por la lista → 5. Esperar 3 s y detener
+
+> No rotar la pantalla en este escenario.
+
+| A · Proceso | B · Resultado (baseline y latest) |
+|---|---|
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+
+## HU04 — Detalle de artista
+
+**Guion:** 1. Abrir un artista con discografía; esperar 5 s → 2. Desplazarse por biografía y estadísticas → 3. Abrir un álbum de la discografía; esperar 5 s → 4. Regresar al artista; esperar 3 s → 5. Volver al listado y detener
+
+| A · Proceso | B · Resultado (baseline y latest) |
+|---|---|
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+
+## HU07 — Crear un álbum
+
+**Guion:** 1. Entrar como Coleccionista y abrir creación; esperar 3 s → 2. Llenar campos válidos; esperar 2 s → 3. Enviar y observar hasta la respuesta (máx. 10 s) → 4. Verificar resultado y detener
+
+> Usar datos únicos en cada corrida (por ejemplo, otro título de álbum).
+
+| A · Proceso | B · Resultado (baseline y latest) |
+|---|---|
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+
+## HU10 — Favoritos de artistas
+
+**Guion:** 1. Entrar como Coleccionista y abrir un artista no favorito → 2. Esperar 3 s y marcar favorito → 3. Esperar 3 s y verificar el estado → 4. Quitar favorito; esperar 3 s → 5. Marcarlo de nuevo, salir y volver a abrir → 6. Comprobar persistencia y detener
+
+| A · Proceso | B · Resultado (baseline y latest) |
+|---|---|
+| **Grabación 1 · Live Telemetry**<br>Se ejecuta el guion y se mira CPU, memoria e hilos. | **<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/ea5601aa-985b-40de-809e-0c98e8239775" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**<img width="auto" height="auto" alt="live-telemetry" src="https://github.com/user-attachments/assets/f69739ed-5f18-41fd-a824-9fd142a7b4b2" />**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 1 · Network Inspector**<br>En la misma corrida se registran las peticiones de red. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+| **Grabación 2 · Allocations**<br>Se repite el guion desde cero y se miden los objetos creados. | **baseline**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>**latest**<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp; |
+
+
+
 
 ## Retrospectiva Sprint 2
 
