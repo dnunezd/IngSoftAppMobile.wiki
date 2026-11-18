@@ -12,6 +12,7 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Semana 4 | 2026-10-26 | Planeación (lunes) | [Ver acta](#semana-4) |
 | Semana 5 | 2026-11-03 | Planeación (martes) | [Ver acta](#semana-5) |
 | Semana 6 | 2026-11-09 | Planeación (lunes) | [Ver acta](#semana-6) |
+| Semana 7 | 2026-11-17 | Planeación (martes) | [Ver acta](#semana-7) |
 
 ## Semana 1
 
@@ -96,3 +97,17 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 5](#semana-5).<br>• Con la HU10 aprobada e integrada, se inician sus pruebas E2E.<br>• Se definen tres temas prioritarios para la semana:<br>&nbsp;&nbsp;1. Pruebas E2E de la HU10.<br>&nbsp;&nbsp;2. Revisión de cómo implementar Room para la persistencia de datos de la app.<br>&nbsp;&nbsp;3. Revisión del documento de las cuatro micro optimizaciones y su aplicación, con la medición del consumo de memoria antes y después de las mejoras. |
 | Tareas asignadas | Detalle e issues en [Sprint 2](Sprint-2#tareas-del-sprint-2):<br>• **Michael Mora:** pruebas E2E de [HU10](HU10) ([T10-5](https://github.com/dnunezd/IngSoftAppMobile/issues/33)).<br>• **Todos los integrantes:** revisar cómo implementar Room para la persistencia de datos de la app.<br>• **Todos los integrantes:** revisar el documento de las cuatro micro optimizaciones y su aplicación, y medir el consumo de memoria antes y después de las mejoras. |
 | Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 6](images/acta-semana-6-asistencia.webp) |
+
+## Semana 7
+
+### Reunión de planeación — 2026-11-17
+
+| Campo | Detalle |
+|---|---|
+| Fecha y hora | 2026-11-17 (martes), 9:00 p. m. |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
+| Temas tratados | Inicio del [Sprint 3](Sprint-3):<br>1. **Historias de usuario del sprint:** revisión del [listado de historias](Listado-de-historias-de-usuario) y del avance en el desarrollo de [HU08](HU08) Asociar tracks con un álbum, [HU09](HU09) Comentar un álbum y [HU15](HU15) Agregar un álbum a un artista, con sus pruebas E2E.<br>2. **Internacionalización** de la app.<br>3. **Cierre del Sprint 2:** retrospectiva y gráfico de burndown.<br>4. **Estrategia de pruebas:** actualización para el Sprint 3.<br>5. **Planeación de la siguiente semana:** pruebas de reconocimiento, perfilamiento y actualización de la wiki. |
+| Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 6](#semana-6).<br>• Esta semana se avanza en el desarrollo de las tres historias del sprint y sus pruebas E2E, en la internacionalización, en la retrospectiva y el burndown, y en la actualización de la estrategia de pruebas.<br>• Para la siguiente semana quedan:<br>&nbsp;&nbsp;1. Pruebas de reconocimiento: aleatorias y de exploración sistemática.<br>&nbsp;&nbsp;2. Perfilamiento.<br>&nbsp;&nbsp;3. Actualización de la wiki. |
+| Tareas asignadas | Detalle e issues en [Sprint 3](Sprint-3#tareas-del-sprint):<br>• **Todos los integrantes:** avanzar en el desarrollo de [HU08](HU08), [HU09](HU09) y [HU15](HU15) y en sus pruebas E2E, según el reparto del sprint (Lorena Nossa: HU08; Michael Mora: HU09; Jeffrey Díaz: HU15; Daniel Nuñez: pruebas E2E de las tres).<br>• **Daniel Nuñez:** internacionalización de la app.<br>• **Lorena Nossa:** retrospectiva y gráfico de burndown.<br>• **Jeffrey Díaz:** actualización de la estrategia de pruebas. |
+| Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 7](images/acta-semana-7-asistencia.webp) |
