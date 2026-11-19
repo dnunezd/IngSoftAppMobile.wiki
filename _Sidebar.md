@@ -6,6 +6,7 @@
 * [Sprint 2](Sprint-2)
   * [Análisis del perfilamiento](Sprint-2-Perfilamiento)
 * [Sprint 3](Sprint-3)
+  * [Adopción de accesibilidad](Sprint-3-Accesibilidad)
 
 **Historias de usuario**
 * [Listado de historias](Listado-de-historias-de-usuario)

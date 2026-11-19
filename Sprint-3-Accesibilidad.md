@@ -1,0 +1,115 @@
+# Adopción de accesibilidad · Vinilos (Sprint 3)
+
+Esta página registra cómo se revisó y mejoró la accesibilidad de las ocho pantallas de la app: qué se encontró con el Accessibility Scanner de Google, qué se cambió y cómo se comprobó. Las revisiones se hicieron en un emulador Pixel API 35 (`Medium_Phone_API_35`) con el backend local, y la de TalkBack también en un Samsung SM-S938B.
+
+## Contenido
+
+- [PR de correcciones de pantallas](#pr-de-correcciones-de-pantallas)
+- [Qué cambios realizamos para mejorar la accesibilidad](#qué-cambios-realizamos-para-mejorar-la-accesibilidad)
+- [Reporte por HU](#reporte-por-hu)
+- [Revisión con fuente ampliada, modo oscuro y TalkBack](#revisión-con-fuente-ampliada-modo-oscuro-y-talkback)
+- [Linter](#linter)
+- [Pruebas](#pruebas)
+- [Pendiente: internacionalización](#pendiente-internacionalización)
+
+## PR de correcciones de pantallas
+
+| Campo | Detalle |
+|---|---|
+| Pull Request | [#113 · Corregir hallazgos del Accessibility Scanner, fuente ampliada y TalkBack](https://github.com/dnunezd/IngSoftAppMobile/pull/113) |
+| Rama | `feature/accesibilidad-scanner` hacia `develop` |
+| Cambio de OpenSpec | `corregir-accesibilidad-scanner` (propuesta, diseño, spec `accesibilidad` y tareas) |
+| Pantallas | Ingreso, Coleccionistas, Inicio, Catálogo, Detalle de álbum, Artistas, Detalle de artista y Crear álbum |
+
+## Qué cambios realizamos para mejorar la accesibilidad
+
+**Contraste de texto (4,5:1; 3:1 en texto grande)**
+
+- El naranja de marca `#FF4D26` daba 3,3:1 con texto blanco. El tema usa ahora `NaranjaContraste` `#D13A12` (4,9:1 con blanco y 4,6:1 sobre el fondo) en botones, chips y textos naranja. El naranja original queda solo en elementos que no son texto.
+- Se oscurecieron `ChipTexto` (`#C2411E` a `#A32F10`), `TitularGris` y `TextoTenue` (`#8A8A93` y `#71717A` a `#63636B`) y los colores de los avatares de Coleccionistas.
+- Los botones quedan algo más oscuros que en el Figma; es la única desviación visual.
+
+**Lectores de pantalla (TalkBack)**
+
+- Los iconos decorativos (flecha de "Entrar", iconos del encabezado de Coleccionistas) se ocultan al lector.
+- Los dos botones "Entrar" tenían la misma descripción. Ahora cada uno es un solo elemento: "Entrar como Visitante" y "Entrar como Coleccionista".
+- El encabezado del listado de artistas se anuncia como "Lista de artistas".
+- Los campos de "Crear álbum" solo anunciaban su texto de ejemplo. Ahora anuncian su etiqueta ("Nombre del álbum", "Portada (URL)", "Descripción"); la fecha y las listas anuncian la etiqueta y el valor actual ("Género, Rock").
+- El promedio del detalle de álbum se leía como cinco estrellas negras. Ahora se anuncia "5,0 de 5 estrellas".
+- En el detalle de álbum, la portada se anuncia como "Portada del álbum, " seguido del nombre del álbum.
+- Los textos de ambientación se ocultan al lector sin cambiar su aspecto: "Make Endless Beats, Sound Amazing", "Beats & Sound", "AUDIO WAVE" con "94 BPM", "AUDIO FEED", "CURATED VINYLS" y "Explore Sounds".
+
+**Fuente del sistema al 200 %**
+
+- Las barras superiores, los campos y los botones tenían altura fija y recortaban el texto. Ahora tienen una altura mínima y crecen con su contenido.
+- El titular de Ingreso, la cabecera de Coleccionistas y la fila nombre/etiqueta/botón de cada perfil pasan a un flujo que se acomoda en varias líneas. Con la fuente normal el diseño es el mismo.
+
+| Antes (fuente al 200 %) | Después (fuente al 200 %) |
+|---|---|
+| ![Ingreso antes](images/accesibilidad-fuente200-ingreso-antes.webp) | ![Ingreso después](images/accesibilidad-fuente200-ingreso-despues.webp) |
+| ![Coleccionistas antes](images/accesibilidad-fuente200-coleccionistas-antes.webp) | ![Coleccionistas después](images/accesibilidad-fuente200-coleccionistas-despues.webp) |
+
+**Contraste en Ingreso con la fuente normal**
+
+| Antes | Después |
+|---|---|
+| ![Ingreso antes](images/accesibilidad-ingreso-antes.webp) | ![Ingreso después](images/accesibilidad-ingreso-despues.webp) |
+
+## Reporte por HU
+
+El Scanner se ejecutó pantalla por pantalla, desplazando la pantalla cuando era más larga que la ventana. Cuando una pantalla necesitó dos pasadas, la columna de sugerencias muestra cada una (`5 + 7`).
+
+| HU | Pantalla | Sugerencias reportadas | Comentarios |
+|---|---|---|---|
+| [HU00](HU00) | Ingreso | Antes: 5 + 7 (contraste y descripciones). Después: 0 | Titular, sticker, chip "Acceso Libre" y botones "Entrar" sin contraste; flecha del botón y dos botones con la misma descripción. |
+| [HU00](HU00) | Coleccionistas | Antes: 10 (contraste y descripciones). Después: 0 | Chips, "eres?" e iniciales de los avatares sin contraste; dos iconos decorativos del encabezado sin descripción. |
+| [HU00](HU00) | Inicio | Antes: 2 + 2 (contraste). Después: 0 | "VINILO CLUB" y los botones "Ver álbumes" y "Ver artistas". |
+| [HU01](HU01) | Catálogo | Antes: 4 (contraste y texto de la portada). Después: 2, "Unexposed Text" | Los chips quedaron corregidos. Las 2 restantes vienen de texto impreso dentro de la portada de "Buscando América" ("Rubén Blades y Seis del Solar", "AMERICA"), que sirve el backend. La portada ya tiene su descripción; no hay nada que corregir en la app. |
+| [HU02](HU02) | Detalle de álbum | Antes: 4 + 5 + 7 (contraste). Después: 0 | Género, encabezados de sección, número de pista, calificación y estrellas. |
+| [HU03](HU03) | Artistas | Antes: 3 (contraste y descripciones). Después: 0 | Chips naranja y encabezado "Artistas" del listado. |
+| [HU04](HU04) y [HU10](HU10) | Detalle de artista | Antes: 0. Después: 0 | Sin hallazgos. El botón de favorito de HU10 vive en esta pantalla. |
+| [HU07](HU07) | Crear álbum | Antes: 2 + 1 (contraste). Después: 0 | Chip "álbum" y botón "Crear álbum". |
+
+## Revisión con fuente ampliada, modo oscuro y TalkBack
+
+El Scanner no cubre estos tres casos, así que se revisaron las ocho pantallas aparte.
+
+| Revisión | HU / pantalla | Hallazgo | Corrección |
+|---|---|---|---|
+| Fuente al 200 % | HU00 Ingreso | El titular se solapaba con "Sound", el subtítulo quedaba bajo la franja "AUDIO WAVE" y el chip "Acceso Libre" se partía letra por letra | Flujo vertical del titular y de la fila de perfil |
+| Fuente al 200 % | HU00 Coleccionistas | "¿Quién eres?" quedaba bajo la franja "AUDIO FEED" | La franja va debajo del texto |
+| Fuente al 200 % | HU01 Catálogo y HU07 Crear álbum | La barra superior recortaba el título y la etiqueta del rol | Altura mínima |
+| Fuente al 200 % | HU03 Artistas y HU07 Crear álbum | Los textos de ejemplo de los campos ("Buscar artista por nombre…", "Selecciona un género") quedaban cortados | Los campos crecen con su contenido |
+| Fuente al 200 % | HU00 Inicio, HU02 Detalle de álbum y HU04 Detalle de artista | Sin hallazgos | — |
+| Modo oscuro | Las 8 pantallas | Sin hallazgos: la app mantiene su tema claro de marca y se lee igual | — |
+| TalkBack | HU00 Ingreso | Cada botón "Entrar" tenía dos elementos; los textos de ambientación se leían como contenido | Botón de un solo elemento; textos de ambientación ocultos al lector |
+| TalkBack | HU07 Crear álbum | Los campos no anunciaban su etiqueta | Etiqueta en cada campo; valor en fecha y listas |
+| TalkBack | HU02 Detalle de álbum | El promedio se leía como símbolos de estrella; la portada no decía el álbum | "5,0 de 5 estrellas" y "Portada del álbum, " con el nombre |
+
+Las tarjetas del catálogo se anuncian con "Ver detalle de …", la portada, el año, el título, el artista y el género; es largo pero completo, y no se cambió.
+
+## Linter
+
+`lintDebug` terminó con 0 errores y 2 avisos de dependencias (`GradleDependency`). No hubo ningún hallazgo relacionado con accesibilidad en el análisis del linter de Android, antes ni después de los cambios. Lint casi no revisa Compose, por eso las pantallas se revisaron además con el Scanner y con las pruebas de la sección siguiente.
+
+## Pruebas
+
+| Prueba | Qué cubre | Resultado |
+|---|---|---|
+| `ContrasteDePaletaTest` (unitaria) | La razón de contraste de cada par texto/fondo de la paleta | Pasa |
+| `AccesibilidadPantallasTest` (instrumentada) | Las 8 pantallas con la fuente normal y al 200 % con las comprobaciones de accesibilidad de Compose; el botón "Entrar" como un solo elemento; las etiquetas de los campos de "Crear álbum" | 20 de 20 en API 35 |
+| Unitarias del proyecto | Todas | 409, 0 fallos |
+| Instrumentadas del proyecto | Todas | Pasan en API 35, 0 fallos |
+
+Dos precisiones sobre estas pruebas:
+
+- Las comprobaciones de Compose no miden contraste sobre imágenes ni degradados; para eso se usó el Scanner a mano.
+- La suite instrumentada completa se corrió en dos tandas, porque el emulador se cayó a mitad de la primera ("System has crashed"). Las clases que no alcanzaron a correr se repitieron con el emulador reiniciado.
+
+## Pendiente: internacionalización
+
+- Los textos de la app están solo en español: hay un único `values/strings.xml` con 162 cadenas, sin carpetas por idioma. Las descripciones de accesibilidad nuevas ("Entrar como Visitante", "Portada del álbum, …", "5,0 de 5 estrellas") están en esa misma carpeta y solo existen en español.
+- Las fechas se muestran en español ("1 de agosto de 1984") y el selector de fecha se fuerza a español.
+- Varios textos de ambientación están en inglés dentro de ese archivo ("VINILO CATALOG", "Explore Sounds", "AUDIO WAVE").
+- El ajuste de la fuente al 200 % se comprobó solo con los textos en español; con otro idioma habrá que repetir esa revisión.
+- Una traducción exige repetir el Scanner, la fuente ampliada y TalkBack en el idioma nuevo.
