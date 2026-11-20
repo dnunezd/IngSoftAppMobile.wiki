@@ -34,8 +34,9 @@ Esta página registra cómo se revisó y mejoró la accesibilidad de las ocho pa
 - Los iconos decorativos (flecha de "Entrar", iconos del encabezado de Coleccionistas) se ocultan al lector.
 - Los dos botones "Entrar" tenían la misma descripción. Ahora cada uno es un solo elemento: "Entrar como Visitante" y "Entrar como Coleccionista".
 - El encabezado del listado de artistas se anuncia como "Lista de artistas".
-- Los campos de "Crear álbum" solo anunciaban su texto de ejemplo. Ahora anuncian su etiqueta ("Nombre del álbum", "Portada (URL)", "Descripción"); la fecha y las listas anuncian la etiqueta y el valor actual ("Género, Rock").
-- El promedio del detalle de álbum se leía como cinco estrellas negras. Ahora se anuncia "5,0 de 5 estrellas".
+- Los campos de "Crear álbum" solo anunciaban su texto de ejemplo. Ahora anuncian su etiqueta ("Nombre del álbum", "Portada (URL)", "Descripción"). La fecha y las listas son un solo elemento, con rol y acción, que anuncia la etiqueta y el valor actual ("Género, Rock"); antes TalkBack se detenía en el texto de adentro y solo decía "Rock".
+- Los títulos de pantalla y de sección se marcan como encabezados, y un titular partido en varios textos ("Nuevo" y "álbum") se anuncia como uno solo.
+- El promedio del detalle de álbum se leía como cinco estrellas negras y repetía el número. Ahora es un solo elemento: "5,0 de 5 estrellas".
 - En el detalle de álbum, la portada se anuncia como "Portada del álbum, " seguido del nombre del álbum.
 - Los textos de ambientación se ocultan al lector sin cambiar su aspecto: "Make Endless Beats, Sound Amazing", "Beats & Sound", "AUDIO WAVE" con "94 BPM", "AUDIO FEED", "CURATED VINYLS" y "Explore Sounds".
 
@@ -83,8 +84,9 @@ El Scanner no cubre estos tres casos, así que se revisaron las ocho pantallas a
 | Fuente al 200 % | HU00 Inicio, HU02 Detalle de álbum y HU04 Detalle de artista | Sin hallazgos | — |
 | Modo oscuro | Las 8 pantallas | Sin hallazgos: la app mantiene su tema claro de marca y se lee igual | — |
 | TalkBack | HU00 Ingreso | Cada botón "Entrar" tenía dos elementos; los textos de ambientación se leían como contenido | Botón de un solo elemento; textos de ambientación ocultos al lector |
-| TalkBack | HU07 Crear álbum | Los campos no anunciaban su etiqueta | Etiqueta en cada campo; valor en fecha y listas |
-| TalkBack | HU02 Detalle de álbum | El promedio se leía como símbolos de estrella; la portada no decía el álbum | "5,0 de 5 estrellas" y "Portada del álbum, " con el nombre |
+| TalkBack | HU07 Crear álbum | Los campos no anunciaban su etiqueta; Género y Disquera solo decían el valor ("Rock") y la fecha se leía dos veces | Etiqueta en cada campo; fecha y listas como un solo elemento con rol y acción |
+| TalkBack | Todas las pantallas | Casi no había encabezados marcados; el del listado de artistas se anunciaba "Lista de artistas" | `heading()` en los títulos de pantalla y de sección; el del listado empieza con su texto visible ("Artistas, lista") |
+| TalkBack | HU02 Detalle de álbum | El promedio se leía como símbolos de estrella y repetía el número; la portada no decía el álbum | "5,0 de 5 estrellas" y "Portada del álbum, " con el nombre |
 
 Las tarjetas del catálogo se anuncian con "Ver detalle de …", la portada, el año, el título, el artista y el género; es largo pero completo, y no se cambió.
 
@@ -97,7 +99,7 @@ Las tarjetas del catálogo se anuncian con "Ver detalle de …", la portada, el 
 | Prueba | Qué cubre | Resultado |
 |---|---|---|
 | `ContrasteDePaletaTest` (unitaria) | La razón de contraste de cada par texto/fondo de la paleta | Pasa |
-| `AccesibilidadPantallasTest` (instrumentada) | Las 8 pantallas con la fuente normal y al 200 % con las comprobaciones de accesibilidad de Compose; el botón "Entrar" como un solo elemento; las etiquetas de los campos de "Crear álbum" | 20 de 20 en API 35 |
+| `AccesibilidadPantallasTest` (instrumentada) | Las 8 pantallas con la fuente normal y al 200 % con las comprobaciones de accesibilidad de Compose; el botón "Entrar" como un solo elemento; las etiquetas de los campos de "Crear álbum" y que fecha y listas sean un nodo accionable; los encabezados de cada pantalla | 22 de 22 en API 35 |
 | Unitarias del proyecto | Todas | 409, 0 fallos |
 | Instrumentadas del proyecto | Todas | Pasan en API 35, 0 fallos |
 
