@@ -35,7 +35,7 @@ Esta página registra cómo se revisó y mejoró la accesibilidad de las ocho pa
 - Los iconos decorativos (flecha de "Entrar", iconos del encabezado de Coleccionistas) se ocultan al lector.
 - Los dos botones "Entrar" tenían la misma descripción. Ahora cada uno es un solo elemento: "Entrar como Visitante" y "Entrar como Coleccionista".
 - El encabezado del listado de artistas se anuncia "Artistas, lista": empieza con el texto visible y se distingue del título de la barra, que el Scanner marcaba como descripción duplicada.
-- Los campos de "Crear álbum" solo anunciaban su texto de ejemplo. Ahora anuncian su etiqueta ("Nombre del álbum", "Portada (URL)", "Descripción"). La fecha y las listas son un solo elemento, con rol y acción, que anuncia la etiqueta y el valor actual ("Género, Rock"); antes TalkBack se detenía en el texto de adentro y solo decía "Rock".
+- Los campos de "Crear álbum" solo anunciaban su texto de ejemplo. Ahora anuncian su etiqueta y que son obligatorios ("Nombre del álbum, obligatorio", "Portada (URL), obligatorio", "Descripción, obligatorio"), y la etiqueta visible con su asterisco se oculta al lector para que no se lea dos veces. La fecha y las listas son un solo elemento, con rol y acción, que anuncia la etiqueta, que es obligatorio y el valor actual ("Género, obligatorio, Rock"); antes TalkBack se detenía en el texto de adentro y solo decía "Rock".
 - Los títulos de pantalla y de sección se marcan como encabezados, y un titular partido en varios textos ("Nuevo" y "álbum") se anuncia como uno solo.
 - El promedio del detalle de álbum se leía como cinco estrellas negras y repetía el número. Ahora es un solo elemento: "5,0 de 5 estrellas".
 - En el detalle de álbum, la portada se anuncia como "Portada del álbum, " seguido del nombre del álbum.
@@ -85,7 +85,7 @@ El Scanner no cubre estos tres casos, así que se revisaron las ocho pantallas a
 | Fuente al 200 % | HU00 Inicio, HU02 Detalle de álbum y HU04 Detalle de artista | Sin hallazgos | — |
 | Modo oscuro | Las 8 pantallas | Sin hallazgos: la app mantiene su tema claro de marca y se lee igual | — |
 | TalkBack | HU00 Ingreso | Cada botón "Entrar" tenía dos elementos; los textos de ambientación se leían como contenido | Botón de un solo elemento; textos de ambientación ocultos al lector |
-| TalkBack | HU07 Crear álbum | Los campos no anunciaban su etiqueta; Género y Disquera solo decían el valor ("Rock") y la fecha se leía dos veces | Etiqueta en cada campo; fecha y listas como un solo elemento con rol y acción |
+| TalkBack | HU07 Crear álbum | Los campos no anunciaban su etiqueta; Género y Disquera solo decían el valor ("Rock") y la fecha se leía dos veces | Etiqueta y "obligatorio" en cada campo, con la etiqueta visible oculta al lector; fecha y listas como un solo elemento con rol y acción |
 | TalkBack | Todas las pantallas | Casi no había encabezados marcados; el del listado de artistas se anunciaba "Lista de artistas" | `heading()` en los títulos de pantalla y de sección; el del listado empieza con su texto visible ("Artistas, lista") |
 | TalkBack | HU02 Detalle de álbum | El promedio se leía como símbolos de estrella y repetía el número; la portada no decía el álbum | "5,0 de 5 estrellas" y "Portada del álbum, " con el nombre |
 
@@ -133,7 +133,7 @@ La prueba de accesibilidad no se ejecutó en API 23 en nuestro equipo por la len
 
 `AccesibilidadPantallasTest` pasó a 22 pruebas: ahora comprueba que cada pantalla marque sus encabezados y que fecha y listas sean un nodo accionable sin el texto interno como segundo elemento, que era lo que dejaba pasar el fallo de "Rock". `ContenidoAlbumTest` se ajustó porque buscaba el promedio y las estrellas por texto.
 
-**No se hizo** una sugerencia menor de la revisión: ocultar al lector la etiqueta visible de cada campo ("Nombre del álbum \*"). El asterisco es hoy lo único que indica que el campo es obligatorio y los campos no lo anuncian; si se oculta la etiqueta se pierde esa información. Queda como posible mejora: que el campo diga "obligatorio" y ocultar la etiqueta.
+**Sugerencia menor de la revisión, también aplicada** (commit `0f8857d`): la etiqueta visible de cada campo ("Nombre del álbum \*") se leía aparte y luego el campo la repetía. Ahora cada campo anuncia su etiqueta y que es obligatorio, y la etiqueta visible se oculta al lector. Así el asterisco deja de ser la única señal de que el campo es obligatorio.
 
 ## Pendiente: internacionalización
 
