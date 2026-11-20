@@ -10,6 +10,7 @@ Esta página registra cómo se revisó y mejoró la accesibilidad de las ocho pa
 - [Revisión con fuente ampliada, modo oscuro y TalkBack](#revisión-con-fuente-ampliada-modo-oscuro-y-talkback)
 - [Linter](#linter)
 - [Pruebas](#pruebas)
+- [Revisión del PR](#revisión-del-pr)
 - [Pendiente: internacionalización](#pendiente-internacionalización)
 
 ## PR de correcciones de pantallas
@@ -33,7 +34,7 @@ Esta página registra cómo se revisó y mejoró la accesibilidad de las ocho pa
 
 - Los iconos decorativos (flecha de "Entrar", iconos del encabezado de Coleccionistas) se ocultan al lector.
 - Los dos botones "Entrar" tenían la misma descripción. Ahora cada uno es un solo elemento: "Entrar como Visitante" y "Entrar como Coleccionista".
-- El encabezado del listado de artistas se anuncia como "Lista de artistas".
+- El encabezado del listado de artistas se anuncia "Artistas, lista": empieza con el texto visible y se distingue del título de la barra, que el Scanner marcaba como descripción duplicada.
 - Los campos de "Crear álbum" solo anunciaban su texto de ejemplo. Ahora anuncian su etiqueta ("Nombre del álbum", "Portada (URL)", "Descripción"). La fecha y las listas son un solo elemento, con rol y acción, que anuncia la etiqueta y el valor actual ("Género, Rock"); antes TalkBack se detenía en el texto de adentro y solo decía "Rock".
 - Los títulos de pantalla y de sección se marcan como encabezados, y un titular partido en varios textos ("Nuevo" y "álbum") se anuncia como uno solo.
 - El promedio del detalle de álbum se leía como cinco estrellas negras y repetía el número. Ahora es un solo elemento: "5,0 de 5 estrellas".
@@ -107,6 +108,32 @@ Dos precisiones sobre estas pruebas:
 
 - Las comprobaciones de Compose no miden contraste sobre imágenes ni degradados; para eso se usó el Scanner a mano.
 - La suite instrumentada completa se corrió en dos tandas, porque el emulador se cayó a mitad de la primera ("System has crashed"). Las clases que no alcanzaron a correr se repitieron con el emulador reiniciado.
+
+## Revisión del PR
+
+El PR [#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113) fue revisado por Jeffrey Díaz, que corrió las pruebas en tres dispositivos, cada uno con su propio backend local, y recorrió la app con TalkBack en un Motorola Edge 30 (Android 14, TalkBack 17), con el texto que anunció TalkBack sacado de su log de voz.
+
+| Dispositivo | Resultado informado en la revisión |
+|---|---|
+| Pixel 8 (API 34) | Instrumentadas completas 244 de 244 |
+| Nexus 5X (API 23) | 242 de 242 (las 2 de `PortadaAlbumTest` exigen API 26); `AccesibilidadPantallasTest` 20 de 20 |
+| Motorola Edge 30 (Android 14) | 243 de 244; falla `ExampleInstrumentedTest.useAppContext`, por instalarla con otro `applicationId`, sin relación con el PR |
+
+La prueba de accesibilidad no se ejecutó en API 23 en nuestro equipo por la lentitud del emulador; la revisión la corrió ahí y pasó.
+
+**Hallazgos de TalkBack y su corrección** (commit `923ecee`):
+
+| Hallazgo | Corrección |
+|---|---|
+| Género y Disquera solo anunciaban el valor ("Rock"): TalkBack se detenía en el texto de adentro, no en el ancla del menú | El ancla es un solo elemento con rol de lista, la descripción "Género, Rock" y la acción de abrir |
+| Casi no había encabezados marcados (la tarea 3.2 estaba dada por hecha con un solo `heading()`); el del listado de artistas decía "Lista de artistas" | `heading()` en los títulos de pantalla y de sección de las 8 pantallas; el del listado dice "Artistas, lista" |
+| La fecha se leía dos veces ("Fecha de lanzamiento, DD/MM/AAAA. DD/MM/AAAA. Botón") | Un solo elemento con rol de botón y acción |
+| El promedio repetía el número ("5,0. 5,0 de 5 estrellas") | Un solo elemento: "5,0 de 5 estrellas" |
+| La spec decía que la prueba instrumentada fallaría por contraste insuficiente, y esa prueba no mide contraste | El requisito dice que el contraste se verifica con `ContrasteDePaletaTest` y con el Scanner a mano; la prueba instrumentada cubre etiquetas, destinos táctiles, elementos duplicados y encabezados |
+
+`AccesibilidadPantallasTest` pasó a 22 pruebas: ahora comprueba que cada pantalla marque sus encabezados y que fecha y listas sean un nodo accionable sin el texto interno como segundo elemento, que era lo que dejaba pasar el fallo de "Rock". `ContenidoAlbumTest` se ajustó porque buscaba el promedio y las estrellas por texto.
+
+**No se hizo** una sugerencia menor de la revisión: ocultar al lector la etiqueta visible de cada campo ("Nombre del álbum \*"). El asterisco es hoy lo único que indica que el campo es obligatorio y los campos no lo anuncian; si se oculta la etiqueta se pierde esa información. Queda como posible mejora: que el campo diga "obligatorio" y ocultar la etiqueta.
 
 ## Pendiente: internacionalización
 
