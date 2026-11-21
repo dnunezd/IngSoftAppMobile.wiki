@@ -7,6 +7,14 @@
 | Puntos de historia | 11 |
 | Tablero | [GitHub Projects](https://github.com/users/dnunezd/projects/1/views/1) |
 
+## Retrospectiva Sprint 2
+
+Haciendo [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#retrospectiva-del-sprint-2), podrán consultar la retrospectiva del Sprint 2, en la que recopilamos los principales puntos conversados durante la reunión, las situaciones que identificamos como equipo y las oportunidades de mejora que propusimos para seguir fortaleciendo nuestra forma de trabajo en el próximo sprint.
+
+## Burndown Chart Sprint 2
+
+Para consultar el análisis del Burndown Chart del Sprint 2, donde se revisan los resultados obtenidos, las situaciones que afectaron su comportamiento y las oportunidades de mejora identificadas para el siguiente sprint, pueden hacer [click aquí](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#burndownchart-sprint-2)
+
 ## Historias de usuario del sprint
 
 | Historia | Nombre | Puntos |
