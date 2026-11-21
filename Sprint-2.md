@@ -969,11 +969,28 @@ El análisis de los resultados de los cuatro dispositivos, con el efecto de cada
 
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/ec0748b1-4aab-4462-b0fe-1f9c66de46e9" />
 
-Durante el Sprint 2 se evidenció una mejora en la dinámica de ejecución y cierre de las actividades del equipo. Aunque durante los primeros días el trabajo pendiente se mantuvo relativamente estable, a partir del 7 de noviembre se observa una reducción más progresiva de las tareas abiertas, reflejando una mayor continuidad en el avance y cierre de las actividades comprometidas.
+Al revisar el Burndown Chart del Sprint 2, se observa que inicialmente las 17 actividades permanecieron abiertas y que, a partir del 7 de noviembre, comenzó una reducción progresiva del trabajo pendiente. Para el cierre del sprint se registraron **15 actividades completadas y 2 actividades que permanecieron abiertas**, lo que evidencia una mejora en la distribución de los cierres frente al Sprint 1.
 
-Si bien al finalizar el sprint quedaron dos actividades sin cerrar dentro del tiempo establecido, se destaca una mejora en el ritmo de ejecución frente a la dinámica inicial. Esto representa un avance en la gestión y seguimiento del trabajo, aunque todavía existe una oportunidad de mejora en la distribución de los cierres a lo largo de la iteración.
+A diferencia de la iteración anterior, en esta ocasión el cierre de las tareas fue más fluido y se distribuyó durante varios días, en lugar de concentrarse principalmente al final. Esto refleja una mejora en el seguimiento del tablero y en la gestión de las actividades por parte del equipo.
 
-Como objetivo para el Sprint 3, se propone mantener esta tendencia, fortalecer el seguimiento periódico de las actividades y procurar que los cierres se realicen oportunamente, evitando que las tareas pendientes se concentren hacia el final del sprint.
+Sin embargo, todavía identificamos algunos aspectos por mejorar:
+
+- **Cierre oportuno de actividades:** Aunque se logró una dinámica más progresiva, dos actividades no alcanzaron a cerrarse dentro del tiempo establecido para el sprint.
+- **Seguimiento del tablero:** Es importante continuar actualizando los estados de las tareas conforme avanza su desarrollo, para que el Burndown Chart represente fielmente el trabajo realizado.
+- **Distribución del trabajo:** Aunque mejoramos respecto al Sprint 1, buscamos evitar que las actividades pendientes se acumulen hacia los últimos días de la iteración.
+
+### Oportunidades de mejora para el Sprint 3
+
+A partir de esta experiencia, proponemos:
+
+1. Mantener actualizado el tablero diariamente, reflejando el estado real de cada actividad.
+2. Procurar cerrar las tareas tan pronto como finalicen, evitando dejar actividades terminadas pendientes de actualización.
+3. Distribuir el trabajo y los cierres de manera más uniforme durante todo el sprint.
+4. Identificar oportunamente los bloqueos que puedan retrasar la finalización de las actividades.
+
+### Conclusión
+
+En general, el Sprint 2 refleja una mejora en la dinámica de seguimiento y cierre de actividades respecto al Sprint 1. Aunque quedaron dos actividades pendientes al finalizar la iteración, logramos distribuir mejor los cierres durante el sprint. Para el Sprint 3, nuestro objetivo será consolidar esta mejora y avanzar hacia un cumplimiento más oportuno de las actividades planeadas, procurando que todas se completen dentro del tiempo establecido.
 
 ## Retrospectiva del Sprint 2
 
