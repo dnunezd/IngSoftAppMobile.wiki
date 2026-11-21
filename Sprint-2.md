@@ -954,6 +954,10 @@ Algunos ítems accionables tampoco se corrigieron, porque el aviso no aplica:
 | Gramática y estilo | 47 | Están en archivos de OpenSpec que no forman parte del repositorio. |
 | Navigation 2.10 | 1 aviso | Se queda en 2.9.8 a propósito: la 2.10 exige minSdk 24 y la app soporta API 23. |
 
+### Burndownchart Sprint 2
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/ec0748b1-4aab-4462-b0fe-1f9c66de46e9" />
+ 
 ### Resultado después de las microoptimizaciones
 
 Las inspecciones se **redujeron**: las advertencias bajaron de 119 a 35 y las débiles de 81 a 1. Los errores que quedan en Inspect Code corresponden al falso positivo de Compose. Las pruebas unitarias pasan sin fallos (404 tras traer `develop`).
