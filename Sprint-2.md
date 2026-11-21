@@ -965,8 +965,15 @@ El análisis de los resultados de los cuatro dispositivos, con el efecto de cada
 
 > 📂 **[Resultados completos del perfilamiento (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgDWd6d1zDehTbhiFewDNDv8Aak9sX0i7pBva4-fLI0ytKQ?e=0ZXPBX)**: capturas `.asdb`, `connections.json` y pantallazos de los cuatro dispositivos, en baseline y latest.
 
-## Retrospectiva Sprint 2
+### Retrospectiva del Sprint 2
 
-| Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
-|---|---|---|
-| *Por completar al cierre del sprint* | *Por completar al cierre del sprint* | *Por completar al cierre del sprint* |
+| N.º | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint (Sprint 3) |
+| :---: | :--- | :--- | :--- |
+| **1** | Se mantuvo la comunicación oportuna sobre cambios de arquitectura y bloqueos técnicos. | Falta de visibilidad sobre los Pull Requests que están abiertos para su revisión. | **Fijar un tiempo máximo para revisión de PRs** e implementar una forma clara de saber de inmediato qué PRs están pendientes. |
+| **2** | Se ejecutaron refactorizaciones continuas aplicando aprendizajes del proyecto. | Las pruebas de rendimiento (performance) suelen dejarse para última hora en el sprint. | **Planificar e iniciar las pruebas de performance desde temprano** en la planeación del Sprint 3. |
+| **3** | Se mantuvieron las pruebas en múltiples dispositivos, elevando la cobertura y calidad. | Tendencia a postergar la redacción y actualización de la documentación para el final del sprint. | **Evitar acumular la documentación**; actualizar los acuerdos, diagramas y wiki de forma continua durante el sprint. |
+| **4** | El flujo de Integración Continua (CI/CD) y Linter detectó y corrigió errores a tiempo. | El tablero Kanban no siempre se actualizaba diariamente, acumulando cambios hacia el cierre. | **Mantener un movimiento fluido de tareas diario** en el tablero Kanban en lugar de moverlas únicamente al final. |
+| **5** | El equipo realizó sincronizaciones breves cada vez que fue necesario destrabar tareas. | Mover tareas únicamente al final del sprint genera distorsiones severas en el Burndown Chart. | **Parar el movimiento extemporáneo de tareas** para que el Burndown Chart refleje el progreso verdadero día a día. |
+| **6** | Se mejoró el seguimiento diario del avance respecto a sprints anteriores. | Algunas tareas o cambios en la arquitectura pasaban días sin registrarse en la wiki. | **No dejar la documentación desactualizada**; registrar decisiones clave en la wiki en el momento en que ocurren. |
+
+---
