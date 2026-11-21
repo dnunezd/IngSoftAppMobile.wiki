@@ -954,14 +954,20 @@ Algunos ítems accionables tampoco se corrigieron, porque el aviso no aplica:
 | Gramática y estilo | 47 | Están en archivos de OpenSpec que no forman parte del repositorio. |
 | Navigation 2.10 | 1 aviso | Se queda en 2.9.8 a propósito: la 2.10 exige minSdk 24 y la app soporta API 23. |
 
-### Burndownchart Sprint 2
-
-<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/ec0748b1-4aab-4462-b0fe-1f9c66de46e9" />
  
 ### Resultado después de las microoptimizaciones
 
 Las inspecciones se **redujeron**: las advertencias bajaron de 119 a 35 y las débiles de 81 a 1. Los errores que quedan en Inspect Code corresponden al falso positivo de Compose. Las pruebas unitarias pasan sin fallos (404 tras traer `develop`).
 
+### Burndownchart Sprint 2
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/ec0748b1-4aab-4462-b0fe-1f9c66de46e9" />
+
+Durante el Sprint 2 se evidenció una mejora en la dinámica de ejecución y cierre de las actividades del equipo. Aunque durante los primeros días el trabajo pendiente se mantuvo relativamente estable, a partir del 7 de noviembre se observa una reducción más progresiva de las tareas abiertas, reflejando una mayor continuidad en el avance y cierre de las actividades comprometidas.
+
+Si bien al finalizar el sprint quedaron dos actividades sin cerrar dentro del tiempo establecido, se destaca una mejora en el ritmo de ejecución frente a la dinámica inicial. Esto representa un avance en la gestión y seguimiento del trabajo, aunque todavía existe una oportunidad de mejora en la distribución de los cierres a lo largo de la iteración.
+
+Como objetivo para el Sprint 3, se propone mantener esta tendencia, fortalecer el seguimiento periódico de las actividades y procurar que los cierres se realicen oportunamente, evitando que las tareas pendientes se concentren hacia el final del sprint.
 
 ## Resultados y análisis del perfilamiento
 
@@ -971,6 +977,8 @@ El análisis de los resultados de los cuatro dispositivos, con el efecto de cada
 
 ### Retrospectiva del Sprint 2
 
+<img width="auto" height="auto" alt="Retrospectiva Estrella de Mar — Sprint 2" src="https://github.com/user-attachments/assets/75979982-fcf3-4dc8-8565-9849af5e35de" />
+
 | N.º | Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint (Sprint 3) |
 | :---: | :--- | :--- | :--- |
 | **1** | Se mantuvo la comunicación oportuna sobre cambios de arquitectura y bloqueos técnicos. | Falta de visibilidad sobre los Pull Requests que están abiertos para su revisión. | **Fijar un tiempo máximo para revisión de PRs** e implementar una forma clara de saber de inmediato qué PRs están pendientes. |
@@ -979,5 +987,7 @@ El análisis de los resultados de los cuatro dispositivos, con el efecto de cada
 | **4** | El flujo de Integración Continua (CI/CD) y Linter detectó y corrigió errores a tiempo. | El tablero Kanban no siempre se actualizaba diariamente, acumulando cambios hacia el cierre. | **Mantener un movimiento fluido de tareas diario** en el tablero Kanban en lugar de moverlas únicamente al final. |
 | **5** | El equipo realizó sincronizaciones breves cada vez que fue necesario destrabar tareas. | Mover tareas únicamente al final del sprint genera distorsiones severas en el Burndown Chart. | **Parar el movimiento extemporáneo de tareas** para que el Burndown Chart refleje el progreso verdadero día a día. |
 | **6** | Se mejoró el seguimiento diario del avance respecto a sprints anteriores. | Algunas tareas o cambios en la arquitectura pasaban días sin registrarse en la wiki. | **No dejar la documentación desactualizada**; registrar decisiones clave en la wiki en el momento en que ocurren. |
-
 ---
+
+
+
