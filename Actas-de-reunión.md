@@ -13,6 +13,7 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Semana 5 | 2026-11-03 | Planeación (martes) | [Ver acta](#semana-5) |
 | Semana 6 | 2026-11-09 | Planeación (lunes) | [Ver acta](#semana-6) |
 | Semana 7 | 2026-11-17 | Planeación (martes) | [Ver acta](#semana-7) |
+| Semana 8 | 2026-11-23 | Planeación (lunes) | [Ver acta](#semana-8) |
 
 ## Semana 1
 
@@ -111,3 +112,17 @@ En esta página se registran las reuniones del equipo como evidencia del trabajo
 | Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 6](#semana-6).<br>• Esta semana se avanza en el desarrollo de las tres historias del sprint y sus pruebas E2E, en la internacionalización, en la retrospectiva y el burndown, y en la actualización de la estrategia de pruebas.<br>• Para la siguiente semana quedan:<br>&nbsp;&nbsp;1. Pruebas de reconocimiento: aleatorias y de exploración sistemática.<br>&nbsp;&nbsp;2. Perfilamiento.<br>&nbsp;&nbsp;3. Actualización de la wiki. |
 | Tareas asignadas | Detalle e issues en [Sprint 3](Sprint-3#tareas-del-sprint):<br>• **Todos los integrantes:** avanzar en el desarrollo de [HU08](HU08), [HU09](HU09) y [HU15](HU15) y en sus pruebas E2E, según el reparto del sprint (Lorena Nossa: HU08; Michael Mora: HU09; Jeffrey Díaz: HU15; Daniel Nuñez: pruebas E2E de las tres).<br>• **Daniel Nuñez:** internacionalización de la app.<br>• **Lorena Nossa:** retrospectiva y gráfico de burndown.<br>• **Jeffrey Díaz:** actualización de la estrategia de pruebas. |
 | Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 7](images/acta-semana-7-asistencia.webp) |
+
+## Semana 8
+
+### Reunión de planeación — 2026-11-23
+
+| Campo | Detalle |
+|---|---|
+| Fecha y hora | 2026-11-23 (lunes), 9:00 p. m. |
+| Asistentes | Daniel Nuñez, Jeffrey Díaz, Michael Mora, Lorena Nossa |
+| Ausentes (y aviso previo) | Ninguno |
+| Temas tratados | Cierre del [Sprint 3](Sprint-3) y del proyecto, con plazo de entrega el sábado 28/11. Plan de trabajo de la semana:<br>1. Terminar la revisión de la historia de usuario de Lorena ([HU08](HU08)).<br>2. Llenar el formulario de autoevaluación.<br>3. Ejecutar las pruebas E2E y registrar sus evidencias.<br>4. Revisar el PR de internacionalización y ajustes de accesibilidad ([adopción de accesibilidad](Sprint-3-Accesibilidad)).<br>5. Ejecutar las pruebas de reconocimiento y registrar sus evidencias.<br>6. Cambiar al inglés los nombres de las clases del código.<br>7. Perfilamiento 1 de todas las historias de usuario.<br>8. Aplicar las micro optimizaciones.<br>9. Perfilamiento 2 de todas las historias de usuario.<br>10. Reporte comparativo de los dos perfilamientos.<br>11. Actualización del tablero Kanban y de la documentación de la wiki.<br>12. Entregables finales.<br>13. Parcial final. |
+| Acuerdos y decisiones | • Se mantienen los acuerdos y decisiones de la [semana 7](#semana-7).<br>• Todo se entrega a más tardar el **sábado 28/11**.<br>• Orden de trabajo:<br>&nbsp;&nbsp;1. Primero se completan los puntos 1 a 6 (revisión de HU08, autoevaluación, pruebas E2E, PR de internacionalización y accesibilidad, pruebas de reconocimiento y nombres de clases en inglés).<br>&nbsp;&nbsp;2. Con esos puntos terminados se hace el **perfilamiento 1** de todas las historias de usuario.<br>&nbsp;&nbsp;3. Después se aplican las **micro optimizaciones** y se hace el **perfilamiento 2** de todas las historias.<br>&nbsp;&nbsp;4. Con los dos perfilamientos se genera el **reporte comparativo**.<br>&nbsp;&nbsp;5. Por último, se actualizan el tablero Kanban y la wiki, y se preparan los entregables finales. |
+| Tareas asignadas | Detalle e issues en [Sprint 3](Sprint-3#tareas-del-sprint):<br>• **Daniel Nuñez:** ejecución de las pruebas E2E y sus evidencias; revisión del PR de internacionalización y ajustes de accesibilidad.<br>• **Jeffrey Díaz:** ejecución de las pruebas de reconocimiento y sus evidencias.<br>• **Lorena Nossa:** cambio al inglés de los nombres de las clases del código.<br>• **Todos los integrantes:** terminar la revisión de [HU08](HU08); llenar el formulario de autoevaluación; perfilamientos 1 y 2, micro optimizaciones y reporte comparativo; actualización del tablero Kanban y de la wiki; entregables finales y parcial final. |
+| Evidencia | Reunión realizada en una junta de Slack, sin grabación. Captura de asistencia de los cuatro integrantes:<br>![Asistencia reunión semana 8](images/acta-semana-8-asistencia.webp) |
