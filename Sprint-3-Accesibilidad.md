@@ -11,6 +11,7 @@ Esta página registra cómo se revisó y mejoró la accesibilidad de las ocho pa
 - [Linter](#linter)
 - [Pruebas](#pruebas)
 - [Revisión del PR](#revisión-del-pr)
+- [Segunda revisión: cobertura total (HU08, HU09 y HU15)](#segunda-revisión-cobertura-total-hu08-hu09-y-hu15)
 - [Pendiente: internacionalización](#pendiente-internacionalización)
 
 ## PR de correcciones de pantallas
@@ -135,10 +136,60 @@ La prueba de accesibilidad no se ejecutó en API 23 en nuestro equipo por la len
 
 **Sugerencia menor de la revisión, también aplicada** (commit `0f8857d`): la etiqueta visible de cada campo ("Nombre del álbum \*") se leía aparte y luego el campo la repetía. Ahora cada campo anuncia su etiqueta y que es obligatorio, y la etiqueta visible se oculta al lector. Así el asterisco deja de ser la única señal de que el campo es obligatorio.
 
+## Segunda revisión: cobertura total (HU08, HU09 y HU15)
+
+Con HU08, HU09 y HU15 ya en `develop`, el 24 de noviembre de 2026 se repitió el ejercicio sobre toda la app, en el emulador API 35 con el backend local:
+- 26 escaneos del Accessibility Scanner, incluidos los estados con datos: formulario lleno, diálogo de descarte, comentario publicado y álbum elegido.
+- La fuente al 200 %, el modo oscuro y el árbol de accesibilidad para TalkBack.
+
+Las correcciones están en el PR [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120), cambio de OpenSpec `completar-accesibilidad-hu08-hu09-hu15`.
+
+| HU | Pantalla | Sugerencias reportadas | Comentarios |
+|---|---|---|---|
+| [HU00](HU00) | Ingreso, Coleccionistas, Inicio | 0 | Sin hallazgos nuevos. |
+| [HU01](HU01) | Catálogo | 2, "Unexposed Text" | Las mismas de la portada de "Buscando América", que trae texto impreso desde el backend. |
+| [HU02](HU02) | Detalle de álbum | Antes: 1 (promedio) + 2 (pistas) + 1 (comentarios). Después: 0 | El promedio "5,0 ★★★★★" no exponía su número, por la corrección anterior. Pistas y comentarios repetidos en los datos ("Prueba" × 2, "1:11" × 3, dos comentarios de 4 estrellas) quedaban como descripciones duplicadas. Ahora cada pista y cada comentario es un solo elemento. |
+| [HU03](HU03), [HU04](HU04), [HU10](HU10) | Artistas, Detalle de artista (favorito y "Agregar álbum") | 0 | Sin hallazgos. |
+| [HU07](HU07) | Crear álbum | 0 | Sin hallazgos. |
+| [HU09](HU09) | Comentar álbum | Antes: 1 (vacío) + 1 (descartar) + 6 (publicado). Después: 0 | Tenían poco contraste "Publicar comentario" deshabilitado, "Descartar y salir" sobre el fondo lila por defecto del diálogo, y el chip y las iniciales del comentario publicado. Las estrellas del resumen eran botones de 32 dp aunque solo muestran la nota; ahora son de solo lectura. |
+| [HU08](HU08) | Agregar canción | Antes: 1. Después: 0 | Poco contraste de "Guardar" deshabilitado. |
+| [HU15](HU15) | Ventana para asociar un álbum | Antes: 6. Después: 2, "Unexposed Text" | Se corrigieron el contraste de "Asociar" deshabilitado y el asa de arrastre de 32 dp, que ahora mide 48 dp. Quedan el fondo oscurecido de la hoja de Material y las portadas con texto impreso del backend. |
+
+Al repetir el Scanner después de las correcciones, algunas capturas incluyen el propio menú flotante del Scanner ("Record", "Snapshot", "Turn off", "Collapse"). El Scanner marca esas etiquetas como "Unexposed Text" sobre la pantalla. No son de la app, y no se cuentan en la tabla.
+
+**Fuente al 200 %**
+- El número de pista se partía en dos líneas.
+- El contador "0 / 400" de Comentar quedaba apilado en vertical.
+- En la ventana de asociar, la etiqueta "Ya asociado" truncaba los títulos; ahora va debajo del año.
+
+Con la fuente normal el diseño no cambia.
+
+**Modo oscuro:** sin hallazgos. La app mantiene su tema claro.
+
+**TalkBack:**
+- "¿Qué te pareció este vinilo?", "¡Comentario publicado exitosamente!" y "Datos de la canción" pasan a ser encabezados. "Asociar álbum a …" ya lo era desde el PR #114.
+- Las portadas de Comentar y Agregar canción dicen "Portada del álbum, " seguido del nombre.
+- El promedio se anuncia "Promedio de calificaciones, 5,0, de 5 estrellas".
+
+**Tema:** los diálogos, menús y hojas usan ahora los colores de superficie de la paleta en vez del lila por defecto de Material 3. Los botones principales deshabilitados usan un par de la paleta con 5,1:1.
+
+**Linter:** 0 errores. Los avisos son de versiones de dependencias. Se corrigió el único aviso de texto: "Guardando..." pasó a "Guardando…".
+
+**Pruebas:** 
+
+| Prueba | Resultado |
+|---|---|
+| Unitarias, con `ContrasteDePaletaTest` y los pares nuevos | Sin fallos |
+| `AccesibilidadPantallasTest` | 46 casos (antes 22): Comentar (formulario, descarte y publicado), Agregar canción y la ventana de asociar, con la fuente normal y al 200 %, más comprobaciones de encabezados, pistas y comentarios combinados, promedio y estrellas de solo lectura |
+| Suite instrumentada completa en API 35 | 329 de 329, sin fallos |
+
+La suite se corrió por lotes porque el emulador se congelaba en corridas largas. Los lotes que cayeron con el emulador se repitieron con el emulador reiniciado, y ninguna prueba falló por el código.
+
 ## Pendiente: internacionalización
 
 - Los textos de la app están solo en español: hay un único `values/strings.xml` con 162 cadenas, sin carpetas por idioma. Las descripciones de accesibilidad nuevas ("Entrar como Visitante", "Portada del álbum, …", "5,0 de 5 estrellas") están en esa misma carpeta y solo existen en español.
 - Las fechas se muestran en español ("1 de agosto de 1984") y el selector de fecha se fuerza a español.
 - Varios textos de ambientación están en inglés dentro de ese archivo ("VINILO CATALOG", "Explore Sounds", "AUDIO WAVE").
 - El ajuste de la fuente al 200 % se comprobó solo con los textos en español; con otro idioma habrá que repetir esa revisión.
+- Algunos textos vienen de Material y siguen el idioma del dispositivo, no el de la app. En un emulador en inglés salen en inglés: "Selected date" en el selector de fecha, y "Close sheet" y "Drag handle" en la hoja inferior de asociar.
 - Una traducción exige repetir el Scanner, la fuente ampliada y TalkBack en el idioma nuevo.
