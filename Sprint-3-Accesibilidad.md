@@ -205,7 +205,9 @@ Desde el PR [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120) (cambio
 | Promedio | 4,5 | 4.5 |
 | Selector de fecha | Fecha seleccionada, semana desde el lunes | Selected date, semana desde el domingo |
 
-El idioma se toma de los recursos que Android eligió, no del dispositivo. Así no se mezclan fechas en un idioma con textos en otro. Antes, el selector mostraba "Selected date" aunque la app estuviera en español; ese error quedó corregido.
+El idioma se toma de los recursos que Android eligió, no del dispositivo. Así no se mezclan fechas en un idioma con textos en otro. Antes, el selector mostraba "Selected date" aunque la app estuviera en español; ese error quedó corregido, también dentro de la ventana del selector (ver "Revisión del PR #120").
+
+Las fechas del detalle de artista se guardan en ISO, también sin conexión, y la pantalla las muestra en el idioma de la app.
 
 **Qué no se traduce, a propósito**
 - Los datos del backend: nombres, descripciones, géneros, disqueras y comentarios.
@@ -228,6 +230,18 @@ El idioma se toma de los recursos que Android eligió, no del dispositivo. Así 
 | `PantallasEnInglesTest` | 5 de 5 |
 | Revisión manual en el emulador | Ingreso, Coleccionistas, Inicio, Detalle de álbum ("August 1, 1984", "4.3"), Crear álbum y su selector de fecha, y Detalle de artista en inglés; también con la fuente al 200 % |
 | Ajustes del sistema | "Idioma de la app" ofrece español e inglés |
+
+**Revisión del PR #120**
+
+jeffrey-uandes validó el PR en tres dispositivos y encontró cinco oportunidades. Así se atendieron:
+
+| Hallazgo | Corrección | Prueba |
+|---|---|---|
+| La fecha del artista quedaba guardada en español y salía así sin conexión tras cambiar a inglés | El repositorio y Room guardan la fecha en ISO, y `PantallaDetalleArtista` la formatea en el idioma de la app. Room pasa a la versión 3 para borrar lo guardado en español | Detalle de artista guardado en español y en inglés, y prueba unitaria del formato |
+| El botón principal mientras se envía quedaba en 3,08:1 | Naranja pleno con texto blanco (4,86:1); el indicador de Asociar en blanco; Crear álbum usa el mismo helper | `ContrasteDePaletaTest` |
+| Con el teléfono en un tercer idioma, los textos de Material del selector de fecha salían en ese idioma | `Dialog` abre otra composición con el contexto del dispositivo; su contenido también se envuelve en el idioma de la app | `SelectorFechaEnOtroIdiomaTest` (app en francés), que falla sin la corrección |
+| `FN08_ESC03` del PR #116 busca "Guardando..." | Se corrige en el PR que se integre segundo: la búsqueda pasa a "Guardando…" | — |
+| El comando de `am instrument` del README fallaba | README y `docs/pruebas` usan `VinilosTestRunner`; por debajo de API 33 el dispositivo debe estar en español | — |
 
 **Pendiente**
 - Otros idiomas.
