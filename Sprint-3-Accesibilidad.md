@@ -12,7 +12,7 @@ Esta página registra cómo se revisó y mejoró la accesibilidad de las ocho pa
 - [Pruebas](#pruebas)
 - [Revisión del PR](#revisión-del-pr)
 - [Segunda revisión: cobertura total (HU08, HU09 y HU15)](#segunda-revisión-cobertura-total-hu08-hu09-y-hu15)
-- [Pendiente: internacionalización](#pendiente-internacionalización)
+- [Internacionalización: inglés](#internacionalización-inglés)
 
 ## PR de correcciones de pantallas
 
@@ -185,11 +185,52 @@ Con la fuente normal el diseño no cambia.
 
 La suite se corrió por lotes porque el emulador se congelaba en corridas largas. Los lotes que cayeron con el emulador se repitieron con el emulador reiniciado, y ninguna prueba falló por el código.
 
-## Pendiente: internacionalización
+## Internacionalización: inglés
 
-- Los textos de la app están solo en español: hay un único `values/strings.xml` con 162 cadenas, sin carpetas por idioma. Las descripciones de accesibilidad nuevas ("Entrar como Visitante", "Portada del álbum, …", "5,0 de 5 estrellas") están en esa misma carpeta y solo existen en español.
-- Las fechas se muestran en español ("1 de agosto de 1984") y el selector de fecha se fuerza a español.
-- Varios textos de ambientación están en inglés dentro de ese archivo ("VINILO CATALOG", "Explore Sounds", "AUDIO WAVE").
-- El ajuste de la fuente al 200 % se comprobó solo con los textos en español; con otro idioma habrá que repetir esa revisión.
-- Algunos textos vienen de Material y siguen el idioma del dispositivo, no el de la app. En un emulador en inglés salen en inglés: "Selected date" en el selector de fecha, y "Close sheet" y "Drag handle" en la hoja inferior de asociar.
-- Una traducción exige repetir el Scanner, la fuente ampliada y TalkBack en el idioma nuevo.
+Desde el PR [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120) (cambio de OpenSpec `internacionalizar-ingles`), la app está en español y en inglés. El español sigue siendo el idioma por defecto.
+
+**Cómo se elige el idioma**
+- La app sigue el idioma del dispositivo: español o inglés. Con cualquier otro idioma se muestra en español.
+- En Android 13 o superior también se puede elegir por aplicación, desde Ajustes → Apps → Vinilos → Idioma, gracias a `localeConfig`.
+
+**Qué se tradujo**
+- Los 233 textos y los 5 plurales de `values/strings.xml`, en `values-en/strings.xml`.
+- Las descripciones para TalkBack: "Enter as Visitor", "Album cover, …", "Album name, required", "4 out of 5 stars".
+
+**Formatos que siguen el idioma de la app**
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fecha larga (detalle de álbum y de artista) | 1 de agosto de 1984 | August 1, 1984 |
+| Promedio | 4,5 | 4.5 |
+| Selector de fecha | Fecha seleccionada, semana desde el lunes | Selected date, semana desde el domingo |
+
+El idioma se toma de los recursos que Android eligió, no del dispositivo. Así no se mezclan fechas en un idioma con textos en otro. Antes, el selector mostraba "Selected date" aunque la app estuviera en español; ese error quedó corregido.
+
+**Qué no se traduce, a propósito**
+- Los datos del backend: nombres, descripciones, géneros, disqueras y comentarios.
+- Los valores que se envían al crear un álbum.
+- Los textos de ambientación que el diseño ya tiene en inglés ("Beats & Sound", "AUDIO WAVE", "VINILO CATALOG").
+
+**Pruebas**
+- `ParidadDeTraduccionesTest` (unitaria) exige que el inglés tenga las mismas claves y los mismos marcadores que el español. Falla si se agrega un texto sin traducir.
+- `PantallasEnInglesTest` (instrumentada) muestra en inglés Ingreso, Inicio, Detalle de álbum, Crear álbum y Comentar. Comprueba textos, fechas y promedios en inglés y repite las comprobaciones de accesibilidad de Compose.
+- `VinilosTestRunner` fija la app en español durante las pruebas instrumentadas en Android 13 o superior, para que las que buscan textos en español pasen en un emulador en inglés.
+- Pruebas unitarias de fecha y promedio en ambos idiomas.
+
+**Resultados**
+
+| Verificación | Resultado |
+|---|---|
+| Unitarias, incluye `ParidadDeTraduccionesTest` | Sin fallos |
+| `lintDebug` | 0 errores; avisos solo de versiones de Gradle y dependencias |
+| Instrumentadas en API 35, emulador en inglés | 314 de 314 (la app queda en español por `VinilosTestRunner`) |
+| `PantallasEnInglesTest` | 5 de 5 |
+| Revisión manual en el emulador | Ingreso, Coleccionistas, Inicio, Detalle de álbum ("August 1, 1984", "4.3"), Crear álbum y su selector de fecha, y Detalle de artista en inglés; también con la fuente al 200 % |
+| Ajustes del sistema | "Idioma de la app" ofrece español e inglés |
+
+**Pendiente**
+- Otros idiomas.
+- Probar en inglés en API 23: allí no hay idioma por aplicación, y las instrumentadas siguen el idioma del dispositivo.
+- Repetir el Accessibility Scanner y TalkBack en inglés. En inglés se revisaron las capturas, la fuente al 200 % y las comprobaciones de accesibilidad de Compose.
+- Algunos textos de componentes de Material ("Close sheet" y "Drag handle" en la hoja inferior de asociar) siguen el idioma del dispositivo.
