@@ -3,9 +3,9 @@
 Resultado de la regresión del Sprint 3 (OBJ06 y T08-6, [#46](https://github.com/dnunezd/IngSoftAppMobile/issues/46)), corrida con las herramientas de [`herramientas/regresion-visual`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/herramientas/regresion-visual) (PR [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). Compara cada entrega con la anterior. Una regresión solo puede medirse sobre lo que ya existía, así que hay dos comparaciones:
 
 - **v1.1.0 → v2.2.0 (iteración 1 → 2):** lo que había en la v1.1.0 (HU00 a HU03).
-- **v2.2.0 → v3.0.0 (iteración 2 → 3):** lo que había en la v2.2.0 (suma HU04, HU07 y HU10). Lo nuevo de la v3.0.0 (HU08, HU09 y HU15) no tiene con qué compararse.
+- **v2.2.0 → develop (iteración 2 → 3):** lo que había en la v2.2.0 (suma HU04, HU07 y HU10). Lo nuevo de `develop` (HU08, HU09 y HU15) no tiene con qué compararse.
 
-La v3.0.0 es la versión que se genera desde la rama `develop` en el commit `827d420` (25/11/2026), que incluye la HU08 (#115), la accesibilidad completa e inglés (#120) y las E2E de #116.
+`develop` es el commit `827d420` (25/11/2026), que incluye la HU08 (#115), la accesibilidad completa e inglés (#120) y las E2E de #116. No es un release: es el candidato a la v3.1.0.
 
 Se usaron dos métodos que se complementan:
 
@@ -30,13 +30,13 @@ Se usaron dos métodos que se complementan:
 
 ### Cómo se hizo
 
-1. Se compilaron la app y sus pruebas desde cada etiqueta (`v1.1.0`, `v2.2.0`) y la v3.0.0 desde `develop` (`827d420`), con `-PbaseUrl=http://localhost:3000/`.
+1. Se compilaron la app y sus pruebas desde cada etiqueta (`v1.1.0`, `v2.2.0`) y desde `develop`, con `-PbaseUrl=http://localhost:3000/`.
 2. [`correr_e2e.py`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/herramientas/regresion-visual) instala cada versión y corre sus E2E en el mismo Samsung, contra el mismo BackVynils local, guarda el resultado de cada prueba y trae las capturas de `EvidenciaE2E`.
 3. **Cada versión corre su propia copia de las pruebas.** Las de una versión no compilan contra el código de la siguiente (desde la v2.2.0 los repositorios son interfaces, #92), pero los escenarios y los nombres de los pasos con captura son idénticos en las tres versiones, así que cada captura tiene su pareja exacta (`FN01_ESC03/02_backend_caido.png`). Entre versiones, las pruebas solo cambiaron en dos verificaciones, por cambios intencionales: `ArtistasE2ETest` ya no busca "Detalle del artista" (la pantalla provisional pasó a ser el detalle real, HU04) y `ArtistaDetalleE2ETest` verifica la fecha con su nuevo formato.
 4. Cada versión se corrió **dos veces**. Un paso que cambia entre dos corridas de la misma versión es **inestable** y no se usa para comparar versiones.
 5. [`comparar_e2e.py`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/herramientas/regresion-visual) compara paso por paso (con la alineación vertical de `comparar.py`) y cruza el estado de cada prueba en las dos versiones. Cada paso que cambió se revisó a mano.
 
-Clases: `IngresoE2ETest`, `CatalogoE2ETest`, `AlbumDetalleE2ETest`, `ArtistasE2ETest` y `AlbumDetalleBackendRealTest` (v1.1.0), más `ArtistaDetalleE2ETest`, `ArtistasFavoritosE2ETest`, `CrearAlbumE2ETest` y las cinco `*SinConexionE2ETest` (v2.2.0 y v3.0.0).
+Clases: `IngresoE2ETest`, `CatalogoE2ETest`, `AlbumDetalleE2ETest`, `ArtistasE2ETest` y `AlbumDetalleBackendRealTest` (v1.1.0), más `ArtistaDetalleE2ETest`, `ArtistasFavoritosE2ETest`, `CrearAlbumE2ETest` y las cinco `*SinConexionE2ETest` (v2.2.0 y develop).
 
 ### Resultado de las pruebas
 
@@ -44,7 +44,7 @@ Clases: `IngresoE2ETest`, `CatalogoE2ETest`, `AlbumDetalleE2ETest`, `ArtistasE2E
 |---|---|---|
 | v1.1.0 | 19 | 19 OK |
 | v2.2.0 | 51 | 50 OK, 1 omitida |
-| v3.0.0 | 51 | 50 OK, 1 omitida |
+| develop | 51 | 50 OK, 1 omitida |
 
 La omitida es `FN04-ESC04` ("artista sin álbumes ni premios"): se salta sola porque el backend no tiene un artista así. **Ninguna prueba que pasaba en una versión deja de pasar en la siguiente** .
 
@@ -54,7 +54,7 @@ La omitida es `FN04-ESC04` ("artista sin álbumes ni premios"): se salta sola po
 |---|---|---|---|
 | v1.1.0 | 58 | 56 | 2: el catálogo capturado a veces mientras aún dice "Cargando catálogo de vinilos..." (`FN00_ESC02/04`, `FN02_ESC01/02`) |
 | v2.2.0 | 143 | 139 | 4: lo mismo en `FN02_ESC01/02`; en `FN07_ESC02` y `ESC07` el álbum creado lleva la hora en el nombre y el catálogo queda en otra posición |
-| v3.0.0 | 143 | 143 | 0 |
+| develop | 143 | 143 | 0 |
 
 ### v1.1.0 → v2.2.0
 
@@ -68,7 +68,7 @@ La omitida es `FN04-ESC04` ("artista sin álbumes ni premios"): se salta sola po
 
 **Regresiones: ninguna.**
 
-### v2.2.0 → v3.0.0
+### v2.2.0 → develop
 
 143 pasos: **122 iguales, 4 inestables, 17 con cambios**. [Imágenes de los cambios](#galeria-e2e-v2-v3)
 
@@ -84,11 +84,11 @@ Quedaron idénticos todos los pasos de HU00 a HU04 que recorre el Visitante y lo
 
 ### Cómo se hizo
 
-[`capturar.py`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/herramientas/regresion-visual) recorre la app desde afuera con adb: lee la pantalla con `uiautomator dump`, toca por texto y captura con `screencap`. No usa el código de ninguna versión, así que el mismo recorrido sirve para las tres. Las tres versiones se capturaron seguidas en el emulador (API 35, 1080×2400), sin animaciones, con la barra de estado en modo demo y con la app en español (`cmd locale set-app-locales`, porque la v3.0.0 también tiene inglés). `comparar.py` quita las barras del sistema y alinea las capturas antes de comparar.
+[`capturar.py`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/herramientas/regresion-visual) recorre la app desde afuera con adb: lee la pantalla con `uiautomator dump`, toca por texto y captura con `screencap`. No usa el código de ninguna versión, así que el mismo recorrido sirve para las tres. Las tres versiones se capturaron seguidas en el emulador (API 35, 1080×2400), sin animaciones, con la barra de estado en modo demo y con la app en español (`cmd locale set-app-locales`, porque `develop` también tiene inglés). `comparar.py` quita las barras del sistema y alinea las capturas antes de comparar.
 
 ### Ruido
 
-0 % en 45 de 46 pantallas repetidas; 0,65 % en `09_detalle_album_canciones` de la v3.0.0, donde el botón flotante "Comentar álbum" no se mueve con la lista. La primera versión del recorrido deslizaba rápido y daba hasta 9,5 % por la inercia; se cambió a un gesto lento.
+0 % en 45 de 46 pantallas repetidas; 0,65 % en `09_detalle_album_canciones` de `develop`, donde el botón flotante "Comentar álbum" no se mueve con la lista. La primera versión del recorrido deslizaba rápido y daba hasta 9,5 % por la inercia; se cambió a un gesto lento.
 
 ### v1.1.0 → v2.2.0
 
@@ -103,7 +103,7 @@ Quedaron idénticos todos los pasos de HU00 a HU04 que recorre el Visitante y lo
 
 **Las portadas recortadas dependen del dispositivo, no de la versión.** En el emulador, la v1.1.0 mostraba las portadas del catálogo ampliadas y recortadas; en el Samsung (método 1), la misma v1.1.0 las muestra completas, igual que la v2.2.0. Así que no es un cambio visual de la v2.2.0: lo más probable es que la v1.1.0 calculara mal el tamaño de la portada en algunas pantallas y que eso dejara de pasar al reescribirse `PortadaAlbum` en #95. Ninguna versión pierde información.
 
-### v2.2.0 → v3.0.0
+### v2.2.0 → develop
 
 16 pantallas: 10 iguales y 6 con cambios. [Imágenes](#galeria-adb-v2-v3)
 
@@ -118,7 +118,7 @@ Las dos pantallas que el método 1 no ve (porque las E2E no las capturan con el 
 
 ## Conclusión
 
-**No hay regresiones de la v1.1.0 a la v2.2.0 ni de la v2.2.0 a la v3.0.0.** Todas las pruebas que pasaban siguen pasando y cada diferencia visual corresponde a algo planeado: las historias nuevas (HU04, HU07, HU08, HU09, HU10 y HU15), la "imagen genérica liviana" (#95) y las correcciones de contraste (#113).
+**No hay regresiones de la v1.1.0 a la v2.2.0 ni de la v2.2.0 a `develop`.** Todas las pruebas que pasaban siguen pasando y cada diferencia visual corresponde a algo planeado: las historias nuevas (HU04, HU07, HU08, HU09, HU10 y HU15), la "imagen genérica liviana" (#95) y las correcciones de contraste (#113).
 
 ## Qué tan confiable es
 
@@ -134,7 +134,7 @@ Las dos pantallas que el método 1 no ve (porque las E2E no las capturan con el 
 
 1. **Detecta cambios, no regresiones.** Entre releases casi todo cambio es intencional. El porcentaje solo dice dónde mirar; la clasificación se hace a mano contra lo que planeaba cada entrega.
 2. **"La misma prueba" es la copia de cada versión.** Las pruebas viejas no compilan contra el código nuevo. Aquí las copias son equivalentes (mismos escenarios y pasos, y solo dos verificaciones adaptadas a cambios intencionales), pero hay que revisarlo en cada corrida.
-3. **La v3.0.0 se generó desde `develop`.** La comparación 2 → 3 vale para el commit `827d420`; si `develop` cambia antes de publicar la versión, hay que repetirla sobre la etiqueta del release.
+3. **`develop` no es un release.** La comparación 2 → 3 vale para `827d420`; lo ideal es repetirla sobre la etiqueta `v3.1.0`.
 4. **Datos dinámicos.** Los escenarios que crean datos ponen la hora en los nombres; esos pasos salen como inestables o con diferencias mínimas que hay que reconocer como tales.
 5. **Cobertura.** Solo se compara lo que las E2E capturan (las pruebas sin conexión no capturan nada) y lo que recorre `capturar.py`. No se compara la app en inglés, en modo oscuro o con la fuente ampliada.
 6. **Dispositivo.** Cada método corrió en un solo dispositivo, y las portadas muestran que el resultado puede depender de él. Para la entrega conviene correr el método 1 también en la API 23.
@@ -211,7 +211,7 @@ Cada imagen muestra la versión anterior, la nueva y las diferencias en rojo. So
 
 <a id="galeria-e2e-v2-v3"></a>
 
-### E2E · v2.2.0 → v3.0.0
+### E2E · v2.2.0 → develop
 
 <details>
 <summary>17 imágenes</summary>
@@ -317,7 +317,7 @@ Cada imagen muestra la versión anterior, la nueva y las diferencias en rojo. So
 
 <a id="galeria-adb-v2-v3"></a>
 
-### Recorrido por adb · v2.2.0 → v3.0.0
+### Recorrido por adb · v2.2.0 → develop
 
 <details>
 <summary>6 imágenes</summary>
