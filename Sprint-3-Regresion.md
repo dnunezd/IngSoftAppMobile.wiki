@@ -46,7 +46,7 @@ Clases: `IngresoE2ETest`, `CatalogoE2ETest`, `AlbumDetalleE2ETest`, `ArtistasE2E
 | v2.2.0 | 51 | 50 OK, 1 omitida |
 | develop | 51 | 50 OK, 1 omitida |
 
-La omitida es `FN04-ESC04` ("artista sin álbumes ni premios"): se salta sola porque el backend no tiene un artista así. **Ninguna prueba que pasaba en una versión deja de pasar en la siguiente** .
+La omitida es `FN04-ESC04` ("artista sin álbumes ni premios"): se salta sola porque el backend no tiene un artista así. **Ninguna prueba que pasaba en una versión deja de pasar en la siguiente**.
 
 ### Ruido
 

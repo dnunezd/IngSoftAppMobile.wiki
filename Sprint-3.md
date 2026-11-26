@@ -14,7 +14,7 @@
 | Pruebas E2E del sprint | Un PDF de evidencia por escenario, en [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) (en revisión).<br>• **HU08:** `FN08-ESC01` a `ESC03` · **HU09:** `FN09-ESC01` a `ESC03` · **HU15:** `FN15-ESC01` a `ESC03`<br>• **Pruebas unitarias:** [resultado de la CI en cada PR](#evidencias-de-pruebas-unitarias-en-github-actions-por-pr) |
 | Pruebas de reconocimiento | • **Exploración sistemática:** DroidBot · **Aleatorias:** Monkey de Android<br>• [Resultados y herramientas evaluadas](#pruebas-de-reconocimiento)<br>• 📂 **[Evidencias (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBYwe_EYlK7Q4jvhFK9CDLhAUHs2XRQaEXLKksf2ddsiPU?e=NYb04v)** (se sugiere descargar la carpeta para ver los reportes HTML) |
 | Accesibilidad | [Adopción de accesibilidad](Sprint-3-Accesibilidad): Accessibility Scanner, fuente ampliada y TalkBack ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)) |
-| Regresión | [Regresión entre versiones](Sprint-3-Regresion): v1.1.0 → v2.2.0 → `develop` con las E2E de cada versión y un recorrido por adb ([#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)) |
+| Regresión | [Regresión entre versiones](Sprint-3-Regresion): v1.1.0 → v2.2.0 → develop (`827d420`) con las E2E de cada versión y un recorrido por adb ([#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)) |
 | Perfilamiento | Se perfilan HU08, HU09 y HU15 en la semana 8 con el mismo procedimiento del [Sprint 2](Sprint-2-Perfilamiento). |
 | Retrospectivas | • **Sprint 2:** [Retrospectiva](Sprint-2#retrospectiva-del-sprint-2), [Burndown Chart](Sprint-2#burndownchart-sprint-2) y [reflexión sobre la estimación](#reflexión-sobre-la-estimación-del-sprint-2)<br>• **Sprint 3:** [Retrospectiva](#retrospectiva-sprint-3), al cierre del sprint |
 
@@ -70,7 +70,7 @@ El Sprint 2 se planeó con **13 puntos**, por debajo de la velocidad del Sprint 
 | T08-3 | Implementar el formulario de agregar canción y su lógica | Desarrollo | Lorena Nossa | [#43](https://github.com/dnunezd/IngSoftAppMobile/issues/43) | En revisión ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)) |
 | T08-4 | Integrar el acceso desde el detalle del álbum | Desarrollo | Lorena Nossa | [#44](https://github.com/dnunezd/IngSoftAppMobile/issues/44) | En revisión ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)) |
 | T08-5 | Pruebas E2E de agregar canción | Prueba | Daniel Nuñez | [#45](https://github.com/dnunezd/IngSoftAppMobile/issues/45) | En revisión ([#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116)) |
-| T08-6 | Pruebas de regresión visual y funcional de HU08 | Prueba | Daniel Nuñez | [#46](https://github.com/dnunezd/IngSoftAppMobile/issues/46) | Por hacer |
+| T08-6 | Pruebas de regresión visual y funcional de HU08 | Prueba | Daniel Nuñez | [#46](https://github.com/dnunezd/IngSoftAppMobile/issues/46) | En revisión ([#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)) |
 | T08-7 | Actualizar la wiki y los mockups de HU08 | Documentación | Lorena Nossa | [#47](https://github.com/dnunezd/IngSoftAppMobile/issues/47) | Por hacer |
 | T09-2 | Implementar consumo de `POST /albums/{id}/comments` | Desarrollo | Michael Mora | [#48](https://github.com/dnunezd/IngSoftAppMobile/issues/48) | ✅ Cerrada el 20/11 |
 | T09-3 | Implementar la pantalla de comentar un álbum y su lógica | Desarrollo | Michael Mora | [#49](https://github.com/dnunezd/IngSoftAppMobile/issues/49) | ✅ Cerrada el 20/11 |
@@ -520,7 +520,7 @@ La estrategia completa de los tres sprints está en el documento [Estrategia de 
 | OBJ03 · E2E contra el backend real | Al menos 2 escenarios por historia, con evidencia en PDF | 3 escenarios por historia en [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) (en revisión) |
 | OBJ04 · Compatibilidad en versiones de Android | Suite instrumentada y verificación manual en al menos dos entornos, incluida la API 23 | HU15 y HU08 en el Nexus 5X (API 23), el Pixel 8 (API 34) y el Motorola Edge 30; HU09 falta en API 23 |
 | OBJ05 · Reporte de resultados y defectos | Resultados en el repositorio y defectos como issues | Resultados por historia en `docs/pruebas/sprint-3/` |
-| OBJ06 · Regresión funcional de las iteraciones 1 a 3 | E2E de HU00 a HU15 en verde al cierre | Corrida el 25/11 sobre `develop` (v1.1.0 → v2.2.0 → develop): sin regresiones ([página](Sprint-3-Regresion), [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)); falta repetirla sobre la v3.1.0 |
+| OBJ06 · Regresión funcional de las iteraciones 1 a 3 | E2E de HU00 a HU15 en verde al cierre | Corrida el 25/11 (v1.1.0 → v2.2.0 → develop (`827d420`)): sin regresiones ([página](Sprint-3-Regresion), [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)); falta repetirla sobre la v3.1.0 |
 | OBJ07 · Pruebas de reconocimiento | Aleatorias con Monkey y exploración sistemática con DroidBot, sin cierres ni ANR sin issue | ✅ Ejecutadas en el Motorola Edge 30 ([resultados](#pruebas-de-reconocimiento)) |
 | OBJ08 · Revisión de accesibilidad | Accessibility Scanner en el 100 % de las pantallas, con TalkBack y fuente ampliada | Ocho pantallas revisadas y corregidas ([página](Sprint-3-Accesibilidad)); faltan las pantallas de HU08, HU09 y HU15 |
 | OBJ09 · Análisis de desempeño | Memoria y CPU de todas las historias en tres dispositivos físicos | Semana 8, para HU08, HU09 y HU15 |
@@ -543,7 +543,7 @@ Las pruebas E2E del PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/1
 
 ### Regresión entre versiones
 
-La regresión de la v1.1.0 a la v2.2.0 y de la v2.2.0 a `develop`, con las E2E de cada versión y con un recorrido por adb, está en **[Regresión entre versiones](Sprint-3-Regresion)** (PR [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). Resultado al 25/11: ninguna prueba que pasaba deja de pasar y cada diferencia visual corresponde a algo planeado. Falta repetirla sobre la v3.1.0.
+La regresión de la v1.1.0 a la v2.2.0 y de la v2.2.0 a develop (`827d420`), con las E2E de cada versión y con un recorrido por adb, está en **[Regresión entre versiones](Sprint-3-Regresion)** (PR [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). Resultado al 25/11: ninguna prueba que pasaba deja de pasar y cada diferencia visual corresponde a algo planeado. Falta repetirla sobre la v3.1.0.
 
 ### Pruebas de reconocimiento
 
