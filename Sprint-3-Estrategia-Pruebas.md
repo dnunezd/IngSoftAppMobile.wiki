@@ -177,7 +177,7 @@ Pantallas que alcanzó DroidBot el 27/11: ingreso, selector de coleccionista e i
 | Monkey no pasa del Visitante: llegó a HU00 a HU04, y el 75 % de sus capturas (330 de 443) quedó en el listado de artistas. En 30 minutos no llegó a entrar como Coleccionista | Las funciones del Coleccionista las recorre DroidBot con su guion |
 | Las dos herramientas corren en un solo dispositivo (Android 14) | La compatibilidad con otras versiones la cubre la suite instrumentada en API 23 y 34 (OBJ04) |
 
-📂 **[Evidencias de las pruebas de reconocimiento (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBfLLiZWErdR5fnQxU0xjs3AQ3vRuiBB17hDohT9Cwek1I?e=Mrv8AC)**: mapa de pantallas de DroidBot, reporte de Monkey con sus capturas, los resúmenes por HU, el guion, los scripts y el respaldo de los ajustes del dispositivo. Se sugiere descargar la carpeta para ver los reportes HTML con normalidad.
+📂 **[Evidencias de las pruebas de reconocimiento (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBfLLiZWErdR5fnQxU0xjs3AQ3vRuiBB17hDohT9Cwek1I?e=9nZv0I)**: mapa de pantallas de DroidBot, reporte de Monkey con sus capturas, los resúmenes por HU, el guion, los scripts y el respaldo de los ajustes del dispositivo. Se sugiere descargar la carpeta para ver los reportes HTML con normalidad.
 
 ### Análisis de desempeño
 
