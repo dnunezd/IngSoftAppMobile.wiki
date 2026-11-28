@@ -201,15 +201,15 @@ flowchart TB
 
 | Entidad | Historias | View | ViewModel | Model | Estado |
 |---|---|---|---|---|---|
-| Coleccionistas | HU00 | `EntryScreen`, `CollectorsScreen`, `HomeScreen` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` |
-| Coleccionistas | HU10 | Botón de favorito en `ArtistDetailScreen` | `FavoriteViewModel` | `FavoriteRepository` → `GET /collectors/{id}/performers`, `POST /collectors/{id}/musicians/{musicianId}` y `/bands/{bandId}` | En `develop` |
-| Álbumes | HU01, HU02 | `CatalogScreen`, `AlbumDetailScreen` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}` | En `develop` |
-| Álbumes | HU07 | `CreateAlbumScreen` | `CreateAlbumViewModel` | `AlbumRepository` → `POST /albums` | En `develop` |
-| Álbumes | HU08 | `AddTrackScreen`, desde el detalle del álbum | `AddTrackViewModel` | `AlbumRepository.addTrack` → `POST /albums/{albumId}/tracks` | En revisión ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)) |
-| Álbumes | HU09 | `AddCommentScreen`, desde el detalle del álbum | `AddCommentViewModel` | `CommentRepository.postComment` → `POST /albums/{id}/comments`; `AlbumRepository` para mostrar el álbum | En `develop` |
-| Artistas | HU03, HU04 | `ArtistsScreen`, `ArtistDetailScreen` | `ArtistsViewModel`, `ArtistDetailViewModel` | `ArtistRepository` → `GET /musicians`, `/bands`, `/musicians/{id}`, `/bands/{id}`, `/performerprizes` | En `develop` |
-| Artistas | HU15 | `AssociateAlbumDialog`, en el detalle del artista | `AssociateAlbumViewModel` | `ArtistRepository.associateAlbum` → `POST /musicians/{id}/albums/{albumId}` o `PUT /bands/{id}/albums`; `AlbumRepository` → `GET /albums` | En `develop` |
-| Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost` | `SessionViewModel` | `ServiceAdapter` | En `develop` |
+| Collectors | HU00 | `EntryScreen`, `CollectorsScreen`, `HomeScreen` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` |
+| Collectors | HU10 | Botón de favorito en `ArtistDetailScreen` | `FavoriteViewModel` | `FavoriteRepository` → `GET /collectors/{id}/performers`, `POST /collectors/{id}/musicians/{musicianId}` y `/bands/{bandId}` | En `develop` |
+| Albums | HU01, HU02 | `CatalogScreen`, `AlbumDetailScreen` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}` | En `develop` |
+| Albums | HU07 | `CreateAlbumScreen` | `CreateAlbumViewModel` | `AlbumRepository` → `POST /albums` | En `develop` |
+| Albums | HU08 | `AddTrackScreen`, desde el detalle del álbum | `AddTrackViewModel` | `AlbumRepository.addTrack` → `POST /albums/{albumId}/tracks` | En `develop` |
+| Albums | HU09 | `AddCommentScreen`, desde el detalle del álbum | `AddCommentViewModel` | `CommentRepository.postComment` → `POST /albums/{id}/comments`; `AlbumRepository` para mostrar el álbum | En `develop` |
+| Artists | HU03, HU04 | `ArtistsScreen`, `ArtistDetailScreen` | `ArtistsViewModel`, `ArtistDetailViewModel` | `ArtistRepository` → `GET /musicians`, `/bands`, `/musicians/{id}`, `/bands/{id}`, `/performerprizes` | En `develop` |
+| Artists | HU15 | `AssociateAlbumDialog`, en el detalle del artista | `AssociateAlbumViewModel` | `ArtistRepository.associateAlbum` → `POST /musicians/{id}/albums/{albumId}` o `PUT /bands/{id}/albums`; `AlbumRepository` → `GET /albums` | En `develop` |
+| Shared | — | Navegación: `MainActivity`, `VinilosNavHost` | `SessionViewModel` | `ServiceAdapter` | En `develop` |
 
 ### Diagrama de paquetes
 
