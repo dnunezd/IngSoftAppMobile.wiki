@@ -136,7 +136,7 @@ A partir de esta experiencia, proponemos:
 En general, consideramos que hubo una mejora en el seguimiento y actualización del tablero durante el Sprint 3. Además, se logró completar las 16 actividades registradas, sin dejar tareas abiertas al finalizar el sprint. Esto permitió tener una mejor visibilidad del trabajo realizado y de las diferentes etapas que hicieron parte de la entrega.
 
 
-## Retrospectiva Final del Proyecto (Modelo 4 Ls)
+## Retrospectiva Sprint 3 + Final del Proyecto (Modelo 4 Ls)
 
 **Metodología:** Las 4 Ls (*Liked, Learned, Lacked, Longed for*)
 
