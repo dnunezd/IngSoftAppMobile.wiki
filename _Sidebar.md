@@ -2,7 +2,11 @@
 
 **Iteraciones**
 * [Inception](Inception)
+  * [Product Backlog](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#producto-backlog)
+  * [Wireframe prototipo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#wireframe-prototipo)
+  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#retrospectiva)
 * [Sprint 1](Sprint-1)
+
 * [Sprint 2](Sprint-2)
   * [Análisis del perfilamiento](Sprint-2-Perfilamiento)
 * [Sprint 3](Sprint-3)
