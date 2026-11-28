@@ -197,94 +197,19 @@ flowchart TB
     I_REST --- API
     CACHE_HTTP ~~~ I_REST
     DB_LOCAL ~~~ I_REST
-
-
-### Diagrama de componentes
-
-Se mantiene la agrupación por **entidad del dominio**, no por historia: HU08 y HU09 se agregan a la entidad de álbumes y HU15 a la de artistas. `ComentarioRepository` es el único componente nuevo de la capa Model. La ventana de HU15 necesita el listado de álbumes, por eso los `ViewModel` de artistas también usan `AlbumRepository`. Las convenciones UML son las del [Sprint 1](Sprint-1#convenciones-uml-de-los-diagramas).
-
-```mermaid
-flowchart TB
-    subgraph APP["«component» App Vinilos"]
-        direction TB
-        subgraph V["«layer» View"]
-            NAV["«component»<br/>Navegación"]
-            V_ALB["«component»<br/>Pantallas de álbumes<br/>HU01 · HU02 · HU07 · HU08 · HU09"]
-            V_ART["«component»<br/>Pantallas de artistas<br/>HU03 · HU04 · HU10 · HU15"]
-            V_COL["«component»<br/>Pantallas de coleccionistas<br/>HU00"]
-        end
-        subgraph VMS["«layer» ViewModel"]
-            SES["«component»<br/>Sesión"]
-            VM_ALB["«component»<br/>ViewModels de álbumes<br/>HU01 · HU02 · HU07 · HU08 · HU09"]
-            VM_ART["«component»<br/>ViewModels de artistas<br/>HU03 · HU04 · HU15"]
-            VM_COL["«component»<br/>ViewModels de coleccionistas<br/>HU00 · HU10"]
-        end
-        subgraph M["«layer» Model"]
-            R_COM["«component»<br/>ComentarioRepository"]
-            R_ALB["«component»<br/>AlbumRepository"]
-            R_ART["«component»<br/>ArtistRepository"]
-            R_COL["«component»<br/>CollectorRepository"]
-            R_FAV["«component»<br/>FavoriteRepository"]
-            I_SA(("Acceso al backend"))
-            D_ALB["«component»<br/>AlbumDao"]
-            D_ART["«component»<br/>ArtistaDao"]
-            D_COL["«component»<br/>ColeccionistaDao"]
-            D_FAV["«component»<br/>FavoritoDao"]
-            SA["«component»<br/>ServiceAdapter"]
-            DB_LOCAL[("«database»<br/>VinilosDb (Room)")]
-            CACHE_HTTP[("«database»<br/>Caché HTTP")]
-        end
-        NAV -.->|«use»| SES
-        V_ALB -.->|«use»| VM_ALB
-        V_ART -.->|«use»| VM_ART
-        V_ART -.->|«use»| VM_COL
-        V_COL -.->|«use»| VM_COL
-        VM_ALB -.->|«use»| R_COM
-        VM_ALB -.->|«use»| R_ALB
-        VM_ART -.->|«use»<br/>HU15| R_ALB
-        VM_ART -.->|«use»| R_ART
-        VM_COL -.->|«use»| R_COL
-        VM_COL -.->|«use»| R_FAV
-        R_COM -.->|comments| I_SA
-        R_ALB -.->|/albums · tracks| I_SA
-        R_COL -.->|/collectors| I_SA
-        R_FAV -.->|favoritos| I_SA
-        R_ART -.->|/musicians#nbsp;·#nbsp;/bands<br/>/performerprizes<br/>álbumes del artista| I_SA
-        R_ALB -..->|caché| D_ALB
-        R_ART -..->|caché| D_ART
-        R_COL -..->|caché| D_COL
-        R_FAV -..->|caché| D_FAV
-        I_SA --- SA
-        D_ALB -.->|«use»| DB_LOCAL
-        D_COL -.->|«use»| DB_LOCAL
-        D_FAV -.->|«use»| DB_LOCAL
-        D_ART -.->|«use»| DB_LOCAL
-        SA -.->|«use»| CACHE_HTTP
-    end
-    I_REST(("API REST"))
-    subgraph BACK["«subsystem» BackVynils"]
-        direction TB
-        API["«component»<br/>Servicios de Vinilos"]
-        DB[("«database»<br/>Base de datos")]
-        API -.->|«use»| DB
-    end
-    SA -.->|«use»| I_REST
-    I_REST --- API
-    CACHE_HTTP ~~~ I_REST
-    DB_LOCAL ~~~ I_REST
 ```
 
 | Entidad | Historias | View | ViewModel | Model | Estado |
 |---|---|---|---|---|---|
-| Coleccionistas | HU00 | `PantallaIngreso`, `PantallaColeccionistas`, `PantallaInicio` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` |
-| Coleccionistas | HU10 | Botón de favorito en `PantallaDetalleArtista` | `FavoritoViewModel` | `FavoriteRepository` → `GET /collectors/{id}/performers`, `POST /collectors/{id}/musicians/{musicianId}` y `/bands/{bandId}` | En `develop` |
-| Álbumes | HU01, HU02 | `PantallaCatalogo`, `PantallaDetalleAlbum` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}` | En `develop` |
-| Álbumes | HU07 | `PantallaCrearAlbum` | `CrearAlbumViewModel` | `AlbumRepository` → `POST /albums` | En `develop` |
-| Álbumes | HU08 | `PantallaAgregarCancion`, desde el detalle del álbum | `AgregarCancionViewModel` | `AlbumRepository.agregarCancion` → `POST /albums/{albumId}/tracks` | En revisión ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)) |
-| Álbumes | HU09 | `PantallaComentarAlbum`, desde el detalle del álbum | `ComentarAlbumViewModel` | `ComentarioRepository.publicarComentario` → `POST /albums/{id}/comments`; `AlbumRepository` para mostrar el álbum | En `develop` |
-| Artistas | HU03, HU04 | `PantallaArtistas`, `PantallaDetalleArtista` | `ArtistsViewModel`, `ArtistaDetalleViewModel` | `ArtistRepository` → `GET /musicians`, `/bands`, `/musicians/{id}`, `/bands/{id}`, `/performerprizes` | En `develop` |
-| Artistas | HU15 | `VentanaAsociarAlbum`, en el detalle del artista | `AsociarAlbumViewModel` | `ArtistRepository.asociarAlbum` → `POST /musicians/{id}/albums/{albumId}` o `PUT /bands/{id}/albums`; `AlbumRepository` → `GET /albums` | En `develop` |
-| Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost` | Sesión | `ServiceAdapter` | En `develop` |
+| Coleccionistas | HU00 | `EntryScreen`, `CollectorsScreen`, `HomeScreen` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` |
+| Coleccionistas | HU10 | Botón de favorito en `ArtistDetailScreen` | `FavoriteViewModel` | `FavoriteRepository` → `GET /collectors/{id}/performers`, `POST /collectors/{id}/musicians/{musicianId}` y `/bands/{bandId}` | En `develop` |
+| Álbumes | HU01, HU02 | `CatalogScreen`, `AlbumDetailScreen` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}` | En `develop` |
+| Álbumes | HU07 | `CreateAlbumScreen` | `CreateAlbumViewModel` | `AlbumRepository` → `POST /albums` | En `develop` |
+| Álbumes | HU08 | `AddTrackScreen`, desde el detalle del álbum | `AddTrackViewModel` | `AlbumRepository.addTrack` → `POST /albums/{albumId}/tracks` | En revisión ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)) |
+| Álbumes | HU09 | `AddCommentScreen`, desde el detalle del álbum | `AddCommentViewModel` | `CommentRepository.postComment` → `POST /albums/{id}/comments`; `AlbumRepository` para mostrar el álbum | En `develop` |
+| Artistas | HU03, HU04 | `ArtistsScreen`, `ArtistDetailScreen` | `ArtistsViewModel`, `ArtistDetailViewModel` | `ArtistRepository` → `GET /musicians`, `/bands`, `/musicians/{id}`, `/bands/{id}`, `/performerprizes` | En `develop` |
+| Artistas | HU15 | `AssociateAlbumDialog`, en el detalle del artista | `AssociateAlbumViewModel` | `ArtistRepository.associateAlbum` → `POST /musicians/{id}/albums/{albumId}` o `PUT /bands/{id}/albums`; `AlbumRepository` → `GET /albums` | En `develop` |
+| Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost` | `SessionViewModel` | `ServiceAdapter` | En `develop` |
 
 ### Diagrama de paquetes
 
@@ -322,11 +247,11 @@ flowchart TB
 
 | Paquete | Contenido nuevo del sprint |
 |---|---|
-| `ui` | `PantallaComentarAlbum` (subpaquete `comentar`), `VentanaAsociarAlbum` (subpaquete `artistas`) y `PantallaAgregarCancion` (subpaquete `crear`, en [#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)), y los accesos desde los detalles del álbum y del artista. |
-| `viewmodel` | `ComentarAlbumViewModel`, `AsociarAlbumViewModel` y `AgregarCancionViewModel`, con su `UiState`, y la validación de la duración (`ValidacionCancion`). |
-| `data.repository` | `ComentarioRepository` y su implementación; métodos nuevos en `ArtistRepository` (`asociarAlbum`) y en `AlbumRepository` (`agregarCancion`). |
-| `data.remote` | `ComentarioApi`, `TrackApi` y los métodos nuevos de `ArtistApi` (`asociarAlbumAMusico` y `reemplazarAlbumesDeBanda`), con los DTO de las peticiones. |
-| `data.model` | `ComentarioNuevo` y la canción nueva de HU08. |
+| `ui.comentar`, `ui.artistas`, `ui.crear` | `AddCommentScreen`, `AssociateAlbumDialog` y `AddTrackScreen` ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)), y los accesos desde los detalles del álbum y del artista. |
+| `viewmodel` | `AddCommentViewModel`, `AssociateAlbumViewModel` y `AddTrackViewModel`, con su `UiState`, y la validación de la duración (`TrackValidation`). |
+| `data.repository` | `CommentRepository` y su implementación (`CommentRepositoryImpl`); métodos nuevos en `ArtistRepository` (`associateAlbum`) y en `AlbumRepository` (`addTrack`). |
+| `data.remote` | `CommentApi`, `TrackApi` y los métodos nuevos de `ArtistApi` (`associateAlbumWithPerformer` y `replaceBandAlbums`), con los DTO de las peticiones. |
+| `data.model` | `NewComment` y `Track` (modelo de la canción de HU08). |
 
 ### Diagramas de clases
 
@@ -340,42 +265,43 @@ classDiagram
     class ViewModel["androidx.lifecycle.ViewModel"] {
         <<abstract>>
     }
-    class AgregarCancionViewModel {
+    class AddTrackViewModel {
         -albumId: Int
-        +uiState: StateFlow~AgregarCancionUiState~
+        +uiState: StateFlow~AddTrackUiState~
         +cambiarNombre(valor: String) Unit
         +cambiarDuracion(valor: String) Unit
-        +guardar() Unit
+        +save() Unit
     }
-    class AgregarCancionUiState {
+    class AddTrackUiState {
         <<dataclass>>
         +nombre: String
         +duracion: String
-        +errores: Map~CampoCancion, ErrorCancion~
-        +albumInfo: InfoAlbumDestino?
+        +errores: Map~TrackField, TrackError~
+        +envio: TrackSubmission
+        +albumInfo: TargetAlbumInfo?
         +/puedeGuardar: Boolean
     }
-    class EnvioCancion {
+    class TrackSubmission {
         <<enumeration>>
         Editando
         Guardando
         Agregada
         Fallida
-        AlbumNoDisponible
+        AlbumNotAvailable
     }
     class AlbumRepository {
         <<interface>>
-        +agregarCancion(albumId: Int, cancion: Cancion) Result~Unit~
+        +addTrack(albumId: Int, cancion: Track) Result~Unit~
     }
     class TrackApi {
         <<interface>>
-        +agregarCancion(albumId: Int, cancion: CrearCancionDto) Response~Unit~
+        +addTrack(albumId: Int, cancion: CrearTrackDto) Response~Unit~
     }
 
-    ViewModel <|-- AgregarCancionViewModel
-    AgregarCancionViewModel ..> AgregarCancionUiState : «create»
-    AgregarCancionUiState --> "1" EnvioCancion : +envio
-    AgregarCancionViewModel --> "1" AlbumRepository : -repositorio
+    ViewModel <|-- AddTrackViewModel
+    AddTrackViewModel ..> AddTrackUiState : «create»
+    AddTrackUiState --> "1" TrackSubmission : +envio
+    AddTrackViewModel --> "1" AlbumRepository : -repositorio
     AlbumRepository ..> TrackApi : «use»
 ```
 
@@ -389,19 +315,19 @@ classDiagram
     class ViewModel["androidx.lifecycle.ViewModel"] {
         <<abstract>>
     }
-    class ComentarAlbumViewModel {
+    class AddCommentViewModel {
         -albumId: Int
         -coleccionistaId: Int
-        +uiState: StateFlow~ComentarAlbumUiState~
+        +uiState: StateFlow~AddCommentUiState~
         +calificar(calificacion: Int) Unit
         +cambiarOpinion(opinion: String) Unit
-        +publicar() Unit
-        +reintentar() Unit
+        +post() Unit
+        +retry() Unit
         +pedirSalir() Unit
         +continuarEscribiendo() Unit
         +descartar() Unit
     }
-    class ComentarAlbumUiState {
+    class AddCommentUiState {
         <<dataclass>>
         +calificacion: Int?
         +opinion: String
@@ -413,45 +339,45 @@ classDiagram
     class CargaAlbum {
         <<interface>>
     }
-    class EnvioComentario {
+    class EnvioComment {
         <<interface>>
     }
-    class ComentarioNuevo {
+    class NewComment {
         <<dataclass>>
         +coleccionistaId: Int
         +calificacion: Int
         +descripcion: String
     }
-    class ComentarioRepository {
+    class CommentRepository {
         <<interface>>
-        +publicarComentario(albumId: Int, comentario: ComentarioNuevo) Result~Unit~
+        +postComment(albumId: Int, comentario: NewComment) Result~Unit~
     }
-    class ComentarioRepositoryImpl {
+    class CommentRepositoryImpl {
         -dispatcher: CoroutineDispatcher
     }
     class AlbumRepository {
         <<interface>>
-        +obtenerAlbum(id: Int) Result~Album~
+        +getAlbum(id: Int) Result~Album~
     }
-    class ComentarioApi {
+    class CommentApi {
         <<interface>>
     }
     class ServiceAdapter {
-        +llamar(bloque: suspend → T) Result~T~
+        +call(bloque: suspend → T) Result~T~
     }
 
-    ViewModel <|-- ComentarAlbumViewModel
-    ComentarAlbumViewModel ..> ComentarAlbumUiState : «create»
-    ComentarAlbumUiState --> "1" CargaAlbum : +album
-    ComentarAlbumUiState --> "1" EnvioComentario : +envio
-    ComentarAlbumViewModel ..> ComentarioNuevo : «create»
-    ComentarAlbumViewModel --> "1" ComentarioRepository : -comentarioRepository
-    ComentarAlbumViewModel --> "1" AlbumRepository : -albumRepository
-    ComentarioRepository <|.. ComentarioRepositoryImpl
-    ComentarioRepositoryImpl --> "1" ServiceAdapter : -adaptador
-    ComentarioRepositoryImpl --> "1" ComentarioApi : -api
-    note for CargaAlbum "Cargando, Listo(album) y Error"
-    note for EnvioComentario "Editando, Enviando, Fallido (conserva lo escrito) y Publicado"
+    ViewModel <|-- AddCommentViewModel
+    AddCommentViewModel ..> AddCommentUiState : «create»
+    AddCommentUiState --> "1" CargaAlbum : +album
+    AddCommentUiState --> "1" EnvioComment : +envio
+    AddCommentViewModel ..> NewComment : «create»
+    AddCommentViewModel --> "1" CommentRepository : -comentarioRepository
+    AddCommentViewModel --> "1" AlbumRepository : -albumRepository
+    CommentRepository <|.. CommentRepositoryImpl
+    CommentRepositoryImpl --> "1" ServiceAdapter : -adaptador
+    CommentRepositoryImpl --> "1" CommentApi : -api
+    note for CargaAlbum "Loading, Listo(album) y Error"
+    note for EnvioComment "Editando, Enviando, Fallido (conserva lo escrito) y Publicado"
 ```
 
 #### Agregar un álbum a un artista (HU15)
@@ -464,19 +390,19 @@ classDiagram
     class ViewModel["androidx.lifecycle.ViewModel"] {
         <<abstract>>
     }
-    class AsociarAlbumViewModel {
+    class AssociateAlbumViewModel {
         -tipo: ArtistType
         -idArtista: Int
-        +uiState: StateFlow~AsociarAlbumUiState~
+        +uiState: StateFlow~AssociateAlbumUiState~
         +abrir(asociados: Set~Int~) Unit
-        +buscar(texto: String) Unit
-        +seleccionar(id: Int) Unit
-        +asociar() Unit
+        +search(texto: String) Unit
+        +select(id: Int) Unit
+        +associate() Unit
         +cancelar() Unit
-        +reintentarCarga() Unit
+        +retryLoad() Unit
         +asociadoNotificado() Unit
     }
-    class AsociarAlbumUiState {
+    class AssociateAlbumUiState {
         <<dataclass>>
         +abierta: Boolean
         +busqueda: String
@@ -484,8 +410,8 @@ classDiagram
         +asociando: Boolean
         +errorAlAsociar: Boolean
         +asociados: Set~Int~
-        +albumAsociado: AlbumResumen?
-        +/visibles: List~AlbumResumen~
+        +albumAsociado: AlbumSummary?
+        +/visibles: List~AlbumSummary~
         +/sinDisponibles: Boolean
         +/puedeAsociar: Boolean
     }
@@ -499,27 +425,27 @@ classDiagram
     }
     class ArtistRepository {
         <<interface>>
-        +obtenerDetalle(tipo: ArtistType, id: Int) Result~ArtistaDetalle~
-        +asociarAlbum(tipo: ArtistType, idArtista: Int, idAlbum: Int) Result~Unit~
+        +getDetail(tipo: ArtistType, id: Int) Result~ArtistDetail~
+        +associateAlbum(tipo: ArtistType, idArtista: Int, idAlbum: Int) Result~Unit~
     }
     class AlbumRepository {
         <<interface>>
-        +obtenerAlbumes() Result~List~AlbumResumen~~
+        +getAlbums() Result~List~AlbumSummary~~
     }
     class ArtistApi {
         <<interface>>
-        +asociarAlbumAMusico(id: Int, albumId: Int) Response~Unit~
-        +reemplazarAlbumesDeBanda(id: Int, albumes: List~IdAlbumDto~) Response~Unit~
+        +associateAlbumWithPerformer(id: Int, albumId: Int) Response~Unit~
+        +replaceBandAlbums(id: Int, albumes: List~IdAlbumDto~) Response~Unit~
     }
 
-    ViewModel <|-- AsociarAlbumViewModel
-    AsociarAlbumViewModel ..> AsociarAlbumUiState : «create»
-    AsociarAlbumUiState --> "1" ListadoAsociable : +listado
-    AsociarAlbumViewModel --> "1" ArtistType : -tipo
-    AsociarAlbumViewModel --> "1" ArtistRepository : -artistas
-    AsociarAlbumViewModel --> "1" AlbumRepository : -albumes
+    ViewModel <|-- AssociateAlbumViewModel
+    AssociateAlbumViewModel ..> AssociateAlbumUiState : «create»
+    AssociateAlbumUiState --> "1" ListadoAsociable : +listado
+    AssociateAlbumViewModel --> "1" ArtistType : -tipo
+    AssociateAlbumViewModel --> "1" ArtistRepository : -artistas
+    AssociateAlbumViewModel --> "1" AlbumRepository : -albumes
     ArtistRepository ..> ArtistApi : «use»
-    note for ListadoAsociable "Cargando, Listo(albumes) y Error"
+    note for ListadoAsociable "Loading, Listo(albumes) y Error"
     note for ArtistApi "Bandas: PUT con la lista completa más el nuevo, porque el POST reemplaza a los demás intérpretes del álbum"
 ```
 
@@ -531,23 +457,23 @@ Muestra cómo se publica un comentario (HU09). Agregar una canción (HU08) y aso
 sequenceDiagram
     autonumber
     actor U as Coleccionista
-    participant P as :PantallaComentarAlbum
-    participant VM as :ComentarAlbumViewModel
-    participant R as :ComentarioRepositoryImpl
+    participant P as :AddCommentScreen
+    participant VM as :AddCommentViewModel
+    participant R as :CommentRepositoryImpl
     participant SA as :ServiceAdapter
     participant B as :BackVynils
 
     U->>P: toca "Publicar comentario"
-    P->>VM: publicar()
+    P->>VM: post()
     activate VM
     alt sin calificación, sin opinión o ya enviando
         Note over VM: puedePublicar = false: no hace nada
     else formulario completo
         VM-)P: uiState.envio = Enviando
-        VM->>R: publicarComentario(albumId, comentario)
+        VM->>R: postComment(albumId, comentario)
         activate R
         Note over R: withContext(dispatcher)
-        R->>SA: llamar { api.publicarComentario(albumId, dto) }
+        R->>SA: call { api.postComment(albumId, dto) }
         activate SA
         SA->>B: POST /albums/{id}/comments
         alt respuesta 200
@@ -558,8 +484,8 @@ sequenceDiagram
             Note over P: muestra "Comentario publicado" y el detalle vuelve a consultarse
         else 404, 400, sin conexión o error del servidor
             B--xSA: falla
-            SA-->>R: Result.failure(ErrorDeCarga)
-            R-->>VM: Result.failure(ErrorDeCarga)
+            SA-->>R: Result.failure(LoadError)
+            R-->>VM: Result.failure(LoadError)
             VM-)P: uiState.envio = Fallido (conserva lo escrito)
         end
         deactivate SA
