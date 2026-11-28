@@ -5,15 +5,15 @@
 | Fechas | **2026-11-16 a 2026-11-28** · semanas 7 y 8 · milestone [Sprint 3](https://github.com/dnunezd/IngSoftAppMobile/milestone/4) |
 | Objetivo | Completar las acciones del coleccionista sobre el catálogo: agregar tracks, comentar álbumes y asociar álbumes a un artista, y cerrar la integración y las pruebas finales. |
 | Historias y puntos | **11 puntos**<br>• [HU08](HU08) · Asociar tracks con un álbum · 3 puntos<br>• [HU09](HU09) · Comentar un álbum · 3 puntos<br>• [HU15](HU15) · Agregar un álbum a un artista · 5 puntos |
-| Avance al cierre de la semana 7 (22/11) | • **8 de 11 puntos integrados en `develop`:** HU09 ([#112](https://github.com/dnunezd/IngSoftAppMobile/pull/112)) y HU15 ([#114](https://github.com/dnunezd/IngSoftAppMobile/pull/114))<br>• **HU08 en revisión:** [#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115), con mejoras pedidas por los revisores<br>• **Pruebas E2E de HU08, HU09 y HU15 en revisión:** [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116)<br>• **Accesibilidad:** hallazgos del Accessibility Scanner corregidos ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113))<br>• **Pruebas de reconocimiento:** ejecutadas en dispositivo físico ([resultados](#pruebas-de-reconocimiento))<br>• **Release [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0)** publicado con su APK ([#118](https://github.com/dnunezd/IngSoftAppMobile/pull/118)) |
+| Avance al cierre de la semana 7 (22/11) | • **8 de 11 puntos integrados en `develop`:** HU09 ([#112](https://github.com/dnunezd/IngSoftAppMobile/pull/112)) y HU15 ([#114](https://github.com/dnunezd/IngSoftAppMobile/pull/114))<br>• **HU08 en revisión:** [#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115), con mejoras pedidas por los revisores<br>• **Pruebas E2E de HU08, HU09 y HU15 en revisión:** [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116)<br>• **Accesibilidad:** hallazgos del Accessibility Scanner corregidos ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113))<br>• **Pruebas de reconocimiento:** ejecutadas en dispositivo físico ([resultados](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática))<br>• **Release [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0)** publicado con su APK ([#118](https://github.com/dnunezd/IngSoftAppMobile/pull/118)) |
 | Tablero e issues | • **Tablero:** [GitHub Projects](https://github.com/users/dnunezd/projects/1/views/1)<br>• **Tareas T08, T09 y T15:** [milestone Sprint 3](https://github.com/dnunezd/IngSoftAppMobile/milestone/4) (9 cerrados y 13 abiertos al 22/11)<br>• **Hallazgos del perfilamiento del Sprint 2:** [#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108) a [#111](https://github.com/dnunezd/IngSoftAppMobile/issues/111) |
 | Versión entregada | **[v3.0.0 – Sprint 3 (Week 7)](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0)** · `versionName` 3.0.0 · `versionCode` 6 · Android 6.0 o superior<br>• **Publicada** el 22/11/2026 desde `main` ([#118](https://github.com/dnunezd/IngSoftAppMobile/pull/118)), con el APK adjunto.<br>• **Incluye:** HU09 y HU15 completas y las correcciones de accesibilidad. HU08 queda para la versión final.<br>• **Versión final del sprint:** v3.1.0, al cierre (28/11), con HU08, sus mejoras y las pruebas finales. |
 | APK de la aplicación | 📦 **[Descargar `vinilos-v3.0.0.apk`](https://github.com/dnunezd/IngSoftAppMobile/releases/download/v3.0.0/vinilos-v3.0.0.apk)** (adjunto al release v3.0.0)<br>• **Backend:** BackVynils local (`http://localhost:3000/`), porque el desplegado de los tutores no responde (verificado el 22/11/2026).<br>• **Para usarlo:** levantar BackVynils con Docker ([README, opción B](https://github.com/dnunezd/IngSoftAppMobile#opción-b-backend-local-con-docker)) y ejecutar `adb reverse tcp:3000 tcp:3000` con el teléfono o el emulador conectado. |
 | Arquitectura | [Decisiones de diseño y diagramas](#arquitectura): componentes, paquetes, clases y secuencia |
-| Estrategia de pruebas | • [Estrategia de pruebas de los Sprints 1, 2 y 3 (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=FrNaP1)<br>• [Resumen del Sprint 3 en esta página](#estrategia-de-pruebas-del-sprint-3): objetivos, distribución del esfuerzo, E2E, reconocimiento, accesibilidad y desempeño |
-| Pruebas E2E del sprint | Un PDF de evidencia por escenario, en [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) (en revisión).<br>• **HU08:** `FN08-ESC01` a `ESC03` · **HU09:** `FN09-ESC01` a `ESC03` · **HU15:** `FN15-ESC01` a `ESC03`<br>• **Pruebas unitarias:** [resultado de la CI en cada PR](#evidencias-de-pruebas-unitarias-en-github-actions-por-pr) |
-| Pruebas de reconocimiento | • **Exploración sistemática:** DroidBot · **Aleatorias:** Monkey de Android<br>• [Resultados y herramientas evaluadas](#pruebas-de-reconocimiento)<br>• 📂 **[Evidencias (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBYwe_EYlK7Q4jvhFK9CDLhAUHs2XRQaEXLKksf2ddsiPU?e=NYb04v)** (se sugiere descargar la carpeta para ver los reportes HTML) |
-| Accesibilidad | [Adopción de accesibilidad](Sprint-3-Accesibilidad): Accessibility Scanner, fuente ampliada y TalkBack ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)) |
+| Estrategia de pruebas | • [Estrategia de pruebas de los Sprints 1, 2 y 3 (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=FrNaP1)<br>• [Resumen del Sprint 3 en esta página](#estrategia-de-pruebas-del-sprint-3): objetivos, técnicas por nivel, trazabilidad por HU, E2E, regresión, [pruebas de reconocimiento](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática), accesibilidad y [análisis de desempeño](#análisis-de-desempeño) |
+| Pruebas E2E del sprint | Un PDF de evidencia por escenario, en [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116).<br>• **HU08:** `FN08-ESC01` a `ESC07` · **HU09:** `FN09-ESC01` a `ESC03` · **HU15:** `FN15-ESC01` a `ESC03`<br>• **Pruebas unitarias:** [resultado de la CI en cada PR](#evidencias-de-pruebas-unitarias-en-github-actions-por-pr) |
+| Pruebas de reconocimiento | • **Exploración sistemática:** DroidBot · **Aleatorias:** Monkey de Android<br>• [Plan, herramientas evaluadas y resultados](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática): 9 de 9 HU con DroidBot y 27.392 eventos con Monkey el 27/11, sin crashes ni ANR<br>• 📂 **[Evidencias (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBfLLiZWErdR5fnQxU0xjs3AQ3vRuiBB17hDohT9Cwek1I?e=Mrv8AC)** (se sugiere descargar la carpeta para ver los reportes HTML) |
+| Accesibilidad | [Adopción de accesibilidad](Sprint-3-Accesibilidad): Accessibility Scanner, fuente ampliada y TalkBack en todas las pantallas ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113) y [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120)) |
 | Regresión | [Regresión entre versiones](Sprint-3-Regresion): v1.1.0 → v2.2.0 → develop (`827d420`) con las E2E de cada versión y un recorrido por adb ([#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)) |
 | Perfilamiento | [Análisis general del perfilamiento](Sprint-3-Perfilamiento): nueve HU, incluidas HU08, HU09 y HU15, en cuatro dispositivos, antes y después de las micro-optimizaciones del PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123) |
 | Calidad: Lint e Inspect Code | [Revisión de calidad con Lint e Inspect Code](#revisión-de-calidad-con-lint-e-inspect-code): Inspect Code, Lint con todos los checks y microoptimizaciones ([#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123)) |
@@ -454,42 +454,42 @@ classDiagram
 
 ### Diagrama de secuencia
 
-Muestra cómo se publica un comentario (HU09). Agregar una canción (HU08) y asociar un álbum (HU15) siguen la misma secuencia con su `ViewModel`, su método de repositorio y su endpoint. Las flechas continuas con punta llena son llamadas síncronas, las de punta abierta son asíncronas (cada estado que publica el `ViewModel` y que la pantalla observa) y las punteadas son respuestas.
+Muestra cómo se publica un comentario (HU09). Agregar una canción (HU08) y asociar un álbum (HU15) siguen la misma secuencia con su `ViewModel`, su método de repositorio y su endpoint. Las flechas continuas con punta llena son llamadas síncronas, las de punta abierta son asíncronas (cada estado que publica el `ViewModel` y que la pantalla observa) y las punteadas son respuestas. El diagrama está en inglés; `envio`, `Enviando`, `Publicado`, `Fallido` y `puedePublicar` aparecen tal como se llaman en el código.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor U as Coleccionista
+    actor U as Collector
     participant P as :AddCommentScreen
     participant VM as :AddCommentViewModel
     participant R as :CommentRepositoryImpl
     participant SA as :ServiceAdapter
     participant B as :BackVynils
 
-    U->>P: toca "Publicar comentario"
+    U->>P: taps "Post comment"
     P->>VM: post()
     activate VM
-    alt sin calificación, sin opinión o ya enviando
-        Note over VM: puedePublicar = false: no hace nada
-    else formulario completo
+    alt no rating, no opinion or already sending
+        Note over VM: puedePublicar = false: does nothing
+    else form complete
         VM-)P: uiState.envio = Enviando
-        VM->>R: postComment(albumId, comentario)
+        VM->>R: postComment(albumId, comment)
         activate R
         Note over R: withContext(dispatcher)
         R->>SA: call { api.postComment(albumId, dto) }
         activate SA
         SA->>B: POST /albums/{id}/comments
-        alt respuesta 200
-            B-->>SA: comentario creado
+        alt 200 response
+            B-->>SA: comment created
             SA-->>R: Result.success
             R-->>VM: Result.success(Unit)
             VM-)P: uiState.envio = Publicado
-            Note over P: muestra "Comentario publicado" y el detalle vuelve a consultarse
-        else 404, 400, sin conexión o error del servidor
-            B--xSA: falla
+            Note over P: shows "Comment posted" and the album detail is fetched again
+        else 404, 400, no connection or server error
+            B--xSA: failure
             SA-->>R: Result.failure(LoadError)
             R-->>VM: Result.failure(LoadError)
-            VM-)P: uiState.envio = Fallido (conserva lo escrito)
+            VM-)P: uiState.envio = Fallido (keeps what was written)
         end
         deactivate SA
         deactivate R
@@ -514,30 +514,84 @@ Las pruebas instrumentadas y E2E necesitan un dispositivo, así que se corren a 
 
 ## Estrategia de pruebas del Sprint 3
 
-La estrategia completa de los tres sprints está en el documento [Estrategia de pruebas de los Sprints 1, 2 y 3 (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=FrNaP1). Esta sección resume lo que agrega el Sprint 3 y el avance de su ejecución.
+La estrategia completa de los tres sprints está en el documento [Estrategia de pruebas de los Sprints 1, 2 y 3 (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=FrNaP1). Esta sección resume lo que agrega el Sprint 3: sus objetivos, las técnicas de cada nivel, cómo se hacen las **pruebas de reconocimiento** (aleatorias y de exploración sistemática) y el **análisis de desempeño**, y el estado de cada objetivo al cierre.
+
+| Sección | Contenido |
+|---|---|
+| [Objetivos](#objetivos) | OBJ01 a OBJ09 y su estado al cierre |
+| [Técnicas, niveles y tipos de prueba](#técnicas-niveles-y-tipos-de-prueba) | Qué técnica se usa en cada nivel y qué objetivo cubre |
+| [Trazabilidad por historia de usuario](#trazabilidad-por-historia-de-usuario) | Qué pruebas cubren cada HU |
+| [Distribución del esfuerzo](#distribución-del-esfuerzo) | Diagrama de Gantt del sprint |
+| [Pruebas E2E del sprint](#pruebas-e2e-del-sprint) | Escenarios de HU08, HU09 y HU15 |
+| [Regresión entre versiones](#regresión-entre-versiones) | v1.1.0 → v2.2.0 → develop |
+| [Pruebas de reconocimiento](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática) | Plan, herramientas, resultados y limitaciones de Monkey (aleatorias) y DroidBot (exploración sistemática) |
+| [Revisión de accesibilidad](#revisión-de-accesibilidad) | Accessibility Scanner, TalkBack y fuente ampliada |
+| [Análisis de desempeño](#análisis-de-desempeño) | Plan del perfilamiento, indicadores, criterios y resultados |
+
 ### Objetivos
 
-| Objetivo | Qué mide | Avance al 22/11 |
+| Objetivo | Qué mide | Estado al cierre (27/11) |
 |---|---|---|
-| OBJ01 · Cobertura de criterios con pruebas unitarias y de integración | Cada criterio de aceptación con al menos una prueba automatizada, con TDD | HU09 y HU15 con sus ciclos de TDD documentados en `docs/pruebas/sprint-3/`; HU08 en revisión |
-| OBJ02 · Interfaz y navegación con Compose Test | Todos los estados visibles y rutas de navegación de las historias del sprint | En verde: HU09 en el emulador Pixel 8 y HU15 en tres entornos; HU08 en revisión |
-| OBJ03 · E2E contra el backend real | Al menos 2 escenarios por historia, con evidencia en PDF | 3 escenarios por historia en [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) (en revisión) |
-| OBJ04 · Compatibilidad en versiones de Android | Suite instrumentada y verificación manual en al menos dos entornos, incluida la API 23 | HU15 y HU08 en el Nexus 5X (API 23), el Pixel 8 (API 34) y el Motorola Edge 30; HU09 falta en API 23 |
-| OBJ05 · Reporte de resultados y defectos | Resultados en el repositorio y defectos como issues | Resultados por historia en `docs/pruebas/sprint-3/` |
-| OBJ06 · Regresión funcional de las iteraciones 1 a 3 | E2E de HU00 a HU15 en verde al cierre | Corrida el 25/11 (v1.1.0 → v2.2.0 → develop (`827d420`)): sin regresiones ([página](Sprint-3-Regresion), [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)); falta repetirla sobre la v3.1.0 |
-| OBJ07 · Pruebas de reconocimiento | Aleatorias con Monkey y exploración sistemática con DroidBot, sin cierres ni ANR sin issue | ✅ Ejecutadas en el Motorola Edge 30 ([resultados](#pruebas-de-reconocimiento)) |
-| OBJ08 · Revisión de accesibilidad | Accessibility Scanner en el 100 % de las pantallas, con TalkBack y fuente ampliada | Ocho pantallas revisadas y corregidas ([página](Sprint-3-Accesibilidad)); faltan las pantallas de HU08, HU09 y HU15 |
-| OBJ09 · Análisis de desempeño | Memoria y CPU de todas las historias en tres dispositivos físicos | Semana 8, para HU08, HU09 y HU15 |
+| OBJ01 · Cobertura de criterios con pruebas unitarias y de integración | Cada criterio de aceptación con al menos una prueba automatizada, con TDD | ✅ HU08 ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)), HU09 ([#112](https://github.com/dnunezd/IngSoftAppMobile/pull/112)) y HU15 ([#114](https://github.com/dnunezd/IngSoftAppMobile/pull/114)) integradas con sus pruebas; lint y pruebas unitarias en la CI de cada PR |
+| OBJ02 · Interfaz y navegación con Compose Test | Todos los estados visibles y rutas de navegación de las historias del sprint | ✅ En verde en la suite instrumentada de las tres historias |
+| OBJ03 · E2E contra el backend real | Al menos 2 escenarios por historia, con evidencia en PDF | ✅ 13 escenarios: 7 de FN08, 3 de FN09 y 3 de FN15 ([#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116)), con su PDF en `docs/pruebas/sprint-3/HUxx/e2e/` |
+| OBJ04 · Compatibilidad en versiones de Android | Suite instrumentada y verificación manual en al menos dos entornos, incluida la API 23 | ✅ Suite completa en el Nexus 5X (API 23), el Pixel 8 (API 34) y el Motorola Edge 30 (Android 14), en los PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) y [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120) |
+| OBJ05 · Reporte de resultados y defectos | Resultados en el repositorio y defectos como issues | ✅ Resultados por historia en `docs/pruebas/sprint-3/`; los hallazgos del perfilamiento siguen como issues ([#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108) a [#111](https://github.com/dnunezd/IngSoftAppMobile/issues/111)) |
+| OBJ06 · Regresión funcional de las iteraciones 1 a 3 | E2E de HU00 a HU15 en verde al cierre | ✅ Corrida el 25/11 sobre develop (`827d420`), sin regresiones ([página](Sprint-3-Regresion), [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). ⏳ Se repite sobre la v3.1.0 |
+| OBJ07 · Pruebas de reconocimiento | Aleatorias con Monkey y exploración sistemática con DroidBot, sin cierres ni ANR sin issue | ✅ Dos corridas en el Motorola Edge 30 (22/11 y 27/11). La del 27/11 alcanzó las 9 HU con DroidBot y envió 27.392 eventos con Monkey, con 0 crashes y 0 ANR ([plan y resultados](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática)) |
+| OBJ08 · Revisión de accesibilidad | Accessibility Scanner en el 100 % de las pantallas, con TalkBack y fuente ampliada | ✅ Todas las pantallas: las de los Sprints 1 y 2 ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)) y las de HU08, HU09 y HU15 ([#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120)) ([página](Sprint-3-Accesibilidad)) |
+| OBJ09 · Análisis de desempeño | Memoria, CPU, red e hilos de todas las historias en tres dispositivos físicos, antes y después de las micro-optimizaciones | ✅ Nueve HU en tres dispositivos físicos y un emulador, sin ANR y sin HU que empeore ([plan](#análisis-de-desempeño) y [análisis](Sprint-3-Perfilamiento)) |
+
+### Técnicas, niveles y tipos de prueba
+
+| Nivel | Tipo | Técnica | Herramienta | Objetivo |
+|---|---|---|---|---|
+| Unitario | Caja blanca, funcional, positivas y negativas | TDD sobre cada criterio de aceptación, con partición de equivalencia por respuesta del backend (datos, vacío, 404, 5xx, sin conexión) | JUnit 4, coroutines-test | OBJ01 |
+| Integración | Caja negra, funcional | Repositorio y `ServiceAdapter` contra un servidor simulado | MockWebServer | OBJ01 |
+| Integración | Caja negra, funcional | Estados visibles, navegación y rotación con repositorios falsos | Compose Test | OBJ02 |
+| Sistema | Caja negra, funcional, positivas | E2E contra BackVynils real en dispositivo físico, con evidencia en PDF | Compose Test, `EvidenciaE2E` | OBJ03 |
+| Sistema | Caja negra, funcional, negativas | E2E de fallas que el backend real no provoca (caído, error del servidor) | Compose Test, MockWebServer | OBJ01 |
+| Sistema | Caja negra, funcional | Suite instrumentada en tres entornos, incluida la API 23 | Nexus 5X, Pixel 8, Motorola Edge 30 | OBJ04 |
+| Sistema | Caja negra, funcional y visual | Regresión: las E2E de cada versión, comparando su resultado y sus capturas paso a paso | Scripts de `herramientas/regresion-visual` | OBJ06 |
+| Sistema | Caja negra, no funcional (robustez) | **Reconocimiento aleatorio**: eventos al azar por lotes de semillas fijas | Monkey de Android | OBJ07 |
+| Sistema | Caja negra, funcional y no funcional | **Reconocimiento por exploración sistemática** en profundidad, con guion de Coleccionista | DroidBot | OBJ07 |
+| Aceptación | Caja negra, no funcional (accesibilidad) | Revisión de cada pantalla con escáner, lector de pantalla y fuente al 200 % | Accessibility Scanner, TalkBack | OBJ08 |
+| Sistema | Caja blanca, no funcional (desempeño) | **Análisis estático** para encontrar micro-optimizaciones | Lint, Inspect Code | OBJ09 |
+| Sistema | Caja negra, no funcional (desempeño) | **Perfilamiento** de un recorrido fijo por HU, antes y después de las micro-optimizaciones | Android Studio Profiler | OBJ09 |
+| Aceptación | Caja negra, funcional | Verificación manual de cada historia y exploración de los revisores de cada PR, con defectos como issues | — | OBJ04, OBJ05 |
+
+### Trazabilidad por historia de usuario
+
+✅ cubierta · ◐ cubierta en parte (ver la nota) · — no aplica o no alcanzada
+
+| HU | E2E (escenarios) | Regresión | Monkey | DroidBot | Accesibilidad | Desempeño |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| HU00 · Ingreso | ✅ 3 | ✅ | ✅ | ✅ | ✅ | ✅ ¹ |
+| HU01 · Catálogo de álbumes | ✅ 5 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU02 · Detalle de álbum | ✅ 3 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU03 · Listado de artistas | ✅ 7 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU04 · Detalle de artista | ✅ 7 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU07 · Crear álbum | ✅ 7 | ✅ | — | ◐ ² | ✅ | ✅ |
+| HU08 · Agregar canción | ✅ 7 | ³ | — | ◐ ² | ✅ | ✅ |
+| HU09 · Comentar álbum | ✅ 3 | ³ | — | ◐ ² | ✅ | ✅ |
+| HU10 · Artistas favoritos | ✅ 8 | ✅ | — | ✅ | ✅ | ✅ |
+| HU15 · Álbum a un artista | ✅ 3 | ³ | — | ◐ ² | ✅ | ✅ |
+
+1. Todos los recorridos del perfilamiento pasan por el ingreso y la pantalla de inicio.
+2. DroidBot abrió el formulario o la ventana, pero no completó el envío (ver las [limitaciones](#limitaciones-y-cómo-se-cubren)). El envío lo cubren las E2E.
+3. Son nuevas en develop: no hay una versión anterior con qué compararlas. Entran en la regresión sobre la v3.1.0.
+
+Las pruebas unitarias y de interfaz cubren todas las HU: su detalle por criterio está en `docs/pruebas/sprint-N/HUxx/`.
 
 ### Distribución del esfuerzo
 
 ![Distribución de esfuerzo del Sprint 3](images/gantt-sprint-3.png)
 
-La primera semana se dedicó a implementar con TDD las tres historias, a corregir los hallazgos de accesibilidad y a evaluar y ejecutar las herramientas de reconocimiento. HU08 quedó parcial: las mejoras pedidas en la revisión de su PR se hacen al inicio de la semana 8, junto con los E2E de las tres historias, la regresión funcional de todas las historias, el perfilamiento y el release final v3.1.0. La versión [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0), con HU09 y HU15, se entregó al cierre de la semana 7.
+La primera semana se dedicó a implementar con TDD las tres historias, a corregir los hallazgos de accesibilidad y a evaluar y ejecutar las herramientas de reconocimiento. HU08 quedó parcial: las mejoras pedidas en la revisión de su PR se hicieron al inicio de la semana 8, junto con los E2E de las tres historias, la regresión funcional de todas las historias, la segunda corrida de reconocimiento, el perfilamiento y el release final v3.1.0. La versión [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0), con HU09 y HU15, se entregó al cierre de la semana 7.
 
 ### Pruebas E2E del sprint
 
-Las pruebas E2E del PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) siguen el formato de las de HU07 y HU10: un escenario por ID, evidencia en PDF y cambio de OpenSpec por historia. Por historia quedan los tres escenarios más importantes: una validación o salida sin guardar, el flujo completo contra el backend real y el error con reintento.
+Las pruebas E2E del PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) siguen el formato de las de HU07 y HU10: un escenario por ID, evidencia en PDF y cambio de OpenSpec por historia. Por historia hay al menos tres escenarios: una validación o salida sin guardar, el flujo completo contra el backend real y el error con reintento. HU08 suma cuatro más (Visitante, cancelar, rotar y álbum eliminado); su detalle está en `docs/pruebas/sprint-3/HU08/README.md`.
 
 | Historia | ESC01 (BackVynils) | ESC02 (BackVynils) | ESC03 (`MockWebServer`) |
 |---|---|---|---|
@@ -547,20 +601,40 @@ Las pruebas E2E del PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/1
 
 ### Regresión entre versiones
 
-La regresión de la v1.1.0 a la v2.2.0 y de la v2.2.0 a develop (`827d420`), con las E2E de cada versión y con un recorrido por adb, está en **[Regresión entre versiones](Sprint-3-Regresion)** (PR [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). Resultado al 25/11: ninguna prueba que pasaba deja de pasar y cada diferencia visual corresponde a algo planeado. Falta repetirla sobre la v3.1.0.
+La regresión de la v1.1.0 a la v2.2.0 y de la v2.2.0 a develop (`827d420`), con las E2E de cada versión y con un recorrido por adb, está en **[Regresión entre versiones](Sprint-3-Regresion)** (PR [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). Resultado al 25/11: ninguna prueba que pasaba deja de pasar y cada diferencia visual corresponde a algo planeado. Se repite sobre la v3.1.0.
 
-### Pruebas de reconocimiento
+### Pruebas de reconocimiento (aleatorias y de exploración sistemática)
 
-Se ejecutaron el 22/11 en un **Motorola Edge 30 (Android 14)**, 20 minutos por herramienta, sobre una variante de la app con otro identificador (`com.example.vinilos.revision`) y contra una instancia propia de BackVynils en Docker, porque las herramientas crean comentarios, favoritos y otros datos. Ninguna encontró cierres inesperados (crashes) ni bloqueos por falta de respuesta (ANR) de la app.
+Las pruebas de reconocimiento recorren la app sin un guion fijo de pasos, para encontrar cierres inesperados (crashes) y bloqueos por falta de respuesta (ANR, Application Not Responding) que las pruebas guionadas no buscan. Se combinan dos técnicas:
 
-| Prueba | Herramienta y ajustes | Resultado |
+- **Aleatorias**, con **Monkey de Android**: envía toques, gestos y texto al azar. Mide la robustez de la app ante entradas que nadie planeó.
+- **Exploración sistemática**, con **DroidBot**: recorre las pantallas de forma ordenada y construye un mapa de estados y transiciones. Mide hasta dónde llega una exploración automática y si algún camino rompe la app.
+
+#### Plan
+
+| Aspecto | Monkey (aleatorias) | DroidBot (exploración sistemática) |
 |---|---|---|
-| Exploración sistemática | **DroidBot**, estrategia sistemática en profundidad (`dfs_greedy`). Dos ajustes: un parche de una línea que corrige un error de DroidBot por el cual sus gestos de desplazamiento no movían la pantalla, y un guion JSON que entra como Coleccionista (Manolo Bellon) y, desde el inicio, abre el listado de artistas el 60 % de las veces | **8 de las 9 historias integradas** (HU00 a HU04, HU09, HU10 y HU15) y 25 estados distintos; agregó un favorito en el backend de prueba. Abrió la ventana de HU15 sin completar una asociación. Genera un mapa navegable de pantallas en HTML |
-| Aleatorias | **Monkey de Android** por lotes de semillas fijas (1001 a 1026), con 300 ms entre eventos y sin teclas de sistema (`--pct-syskeys 0`), con la app fijada en pantalla (`am task lock`). Un script propio toma una captura cada 4 segundos y genera un reporte HTML | **17.935 eventos**, 0 crashes y 0 ANR; las 293 capturas quedaron dentro de la app. Cada semilla se puede repetir con su comando para reproducir una falla |
+| Objetivo | 0 crashes y 0 ANR de la app ante eventos al azar | Alcanzar las 9 HU del MVP sin crashes ni ANR |
+| Alcance | Todas las pantallas a las que se llega desde el ingreso | Todas las pantallas, con las funciones del Coleccionista |
+| Configuración | Lotes de 1.000 eventos con semillas consecutivas (1001, 1002, …) hasta completar 30 minutos; 300 ms entre eventos (`--throttle 300`); sin teclas de sistema (`--pct-syskeys 0`); `--monitor-native-crashes`; la app fijada en pantalla (`am task lock`) para que no salga a otras apps | Estrategia en profundidad (`dfs_greedy`), 30 minutos, un evento cada 2 s y permisos concedidos (`-grant_perm`). Un parche de una línea corrige su desplazamiento (scroll), que no movía la pantalla |
+| Guion | — | `guion_9hu.json`: entra como Coleccionista (Manolo Bellon); en el inicio abre álbumes o artistas (45 % cada uno) y, cuando ve una acción del Coleccionista, la toca con una probabilidad: "Crear álbum" 15 %, "Agregar canción" 30 %, "Comentar álbum" 30 %, "Agregar Favorito" 30 % y "Agregar álbum" 35 % |
+| Evidencia | Un script propio toma una captura cada 4 s y genera un reporte HTML; las capturas se clasifican por pantalla y HU | Mapa navegable de estados y transiciones en HTML, con una captura por estado, y el registro de eventos |
+| Detección de fallas | `CRASH` o `ANR` en la salida de cada lote, y `FATAL EXCEPTION` o `ANR in` del paquete en el logcat | `FATAL EXCEPTION` o `ANR in` del paquete en el logcat |
+| Si hay una falla | Issue con la semilla y el comando: con la misma semilla Monkey repite exactamente la misma secuencia | Issue con el estado, el evento y la captura del mapa |
 
-HU08 se explorará cuando se integre su PR. HU10 y HU15 se completan con exploración manual guiada, porque DroidBot abrió sus pantallas pero no completó un favorito nuevo por la interfaz ni una asociación.
+**Entorno común:**
+- **Dispositivo:** Motorola Edge 30 (Android 14), físico.
+- **App:** compilada desde develop con otro identificador (`com.example.vinilos.revision`), para instalarla junto a la app original sin reemplazarla.
+- **Backend:** una instancia propia de BackVynils en Docker con los datos de ejemplo, separada del backend compartido, porque las herramientas crean comentarios, favoritos y otros datos. Se conecta con `adb reverse`.
+- **Ajustes del dispositivo:** se respaldan antes (teclado, accesibilidad, rotación) y se restauran al terminar.
 
-**Por qué estas herramientas:** antes de ejecutarlas se evaluaron tres rippers en los emuladores Pixel 8 (API 34) y Nexus 5X (API 23), con la misma instancia de BackVynils.
+**Criterio de salida:** 0 crashes y 0 ANR de la app sin issue abierto, y cada HU alcanzada por alguna de las dos herramientas o cubierta por otra prueba declarada.
+
+**Cuándo:** al cierre de la semana 7 (22/11), con las HU integradas a esa fecha, y al cierre de la semana 8 (27/11), con las 9 HU en develop.
+
+#### Por qué estas herramientas
+
+Antes de ejecutarlas se evaluaron tres rippers en los emuladores Pixel 8 (API 34) y Nexus 5X (API 23), con la misma instancia de BackVynils.
 
 | Herramienta | ¿Corre tal cual? | Historias alcanzadas | Decisión |
 |---|---|:---:|---|
@@ -569,15 +643,66 @@ HU08 se explorará cuando se integre su PR. HU10 y HU15 se completan con explora
 | Fastbot2 (ByteDance) | Sí | 6 de 9, guiado | Alternativa: no llega a las funciones del Coleccionista ni genera un mapa de pantallas |
 | Monkey de Android | Sí, viene con el SDK | — | **Elegida** para las aleatorias: reproducible por semilla |
 
-📂 **[Evidencias de las pruebas de reconocimiento (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBYwe_EYlK7Q4jvhFK9CDLhAUHs2XRQaEXLKksf2ddsiPU?e=NYb04v)**: mapa de pantallas de DroidBot, reporte de Monkey con sus capturas, el guion, el script y el respaldo de los ajustes del dispositivo. Se sugiere descargar la carpeta para ver los reportes HTML con normalidad.
+#### Resultados
 
-### Accesibilidad
+| | 22/11 (semana 7) | 27/11 (semana 8) |
+|---|---|---|
+| App | develop con HU09 y HU15 | develop (`d7c6034`) con las 9 HU |
+| **DroidBot** | 20 min · 8 de 9 HU · 25 estados | 29 min · **9 de 9 HU** (más el ingreso) · 26 estados y 48 transiciones · 173 eventos (146 toques, 16 desplazamientos y 4 textos, entre otros) |
+| **Monkey** | 20 min · 26 lotes (1001 a 1026) · 17.935 eventos · 293 capturas | 30 min · 35 lotes (1001 a 1035) · **27.392 eventos** · 443 capturas, todas dentro de la app |
+| Crashes y ANR de la app | 0 y 0 | **0 y 0** |
 
-La revisión con el Accessibility Scanner, la fuente ampliada al 200 % y TalkBack de las ocho pantallas de los Sprints 1 y 2 está en **[Adopción de accesibilidad](Sprint-3-Accesibilidad)** (PR [#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)). Las pantallas de HU08, HU09 y HU15 se revisan con el mismo procedimiento en la semana 8.
+Pantallas que alcanzó DroidBot el 27/11: ingreso, selector de coleccionista e inicio (HU00); catálogo (HU01); detalle de álbum (HU02); listado y detalle de artista (HU03 y HU04); formulario de crear álbum (HU07); formulario de agregar canción (HU08); comentar álbum (HU09); favorito agregado (HU10), y la ventana para asociar un álbum (HU15).
 
-### Perfilamiento
+#### Limitaciones y cómo se cubren
 
-El perfilamiento de las nueve HU, incluidas HU08, HU09 y HU15, en tres dispositivos físicos y un emulador, está en **[Análisis general del perfilamiento](Sprint-3-Perfilamiento)**. Compara `develop` antes y después de las micro-optimizaciones del PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123). Ninguna HU empeora. El método puente `access$filtrar` desaparece de las pilas, y las ilustraciones del inicio pesan 232 KB menos sin cambiar la memoria. HU15 es la HU con más memoria del sprint.
+| Limitación | Cómo se cubre |
+|---|---|
+| DroidBot abrió los formularios de HU07, HU08 y HU09, pero solo escribe su texto por defecto ("Hello World"), que no pasa las validaciones; abrió la ventana de HU15 sin asociar un álbum | El envío completo de esas HU lo cubren sus E2E contra el backend real (FN07, FN08, FN09 y FN15) |
+| Monkey no pasa del Visitante: llegó a HU00 a HU04, y el 75 % de sus capturas (330 de 443) quedó en el listado de artistas. En 30 minutos no llegó a entrar como Coleccionista | Las funciones del Coleccionista las recorre DroidBot con su guion |
+| Las dos herramientas corren en un solo dispositivo (Android 14) | La compatibilidad con otras versiones la cubre la suite instrumentada en API 23 y 34 (OBJ04) |
+
+📂 **[Evidencias de las pruebas de reconocimiento (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBfLLiZWErdR5fnQxU0xjs3AQ3vRuiBB17hDohT9Cwek1I?e=Mrv8AC)**: mapa de pantallas de DroidBot, reporte de Monkey con sus capturas, los resúmenes por HU, el guion, los scripts y el respaldo de los ajustes del dispositivo. Se sugiere descargar la carpeta para ver los reportes HTML con normalidad.
+
+### Revisión de accesibilidad
+
+La revisión con el Accessibility Scanner, la fuente ampliada al 200 % y TalkBack cubre todas las pantallas de la app y está en **[Adopción de accesibilidad](Sprint-3-Accesibilidad)**:
+
+- **Primera revisión:** las ocho pantallas de los Sprints 1 y 2 (PR [#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)).
+- **Segunda revisión (24/11):** toda la app, con HU08, HU09 y HU15 (PR [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120)). Quedan dos avisos en la ventana de HU15: el fondo oscurecido de la hoja de Material y las portadas con texto impreso del backend.
+
+### Análisis de desempeño
+
+El análisis de desempeño mide cuánta memoria, CPU, red e hilos usa la app en el flujo de cada historia, y comprueba que las micro-optimizaciones mejoran lo que deben sin empeorar nada. Tiene dos partes: un análisis estático para encontrar las micro-optimizaciones y un perfilamiento antes y después de aplicarlas.
+
+#### Plan
+
+| Aspecto | Detalle |
+|---|---|
+| Objetivo | OBJ09: sin ANR, sin ninguna HU que empeore, y con el efecto de cada micro-optimización medido |
+| Nivel y tipo | Sistema, caja negra, no funcional (desempeño); el análisis estático es de caja blanca |
+| Análisis estático | Lint con todos los checks e Inspect Code de Android Studio ([revisión de calidad](#revisión-de-calidad-con-lint-e-inspect-code)). Las micro-optimizaciones que salen de ahí se aplican en un solo PR ([#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123)), para poder atribuirles cada diferencia |
+| Herramientas de perfilamiento | Android Studio Profiler: **View Live Telemetry** (CPU, memoria por capa e hilos), **Network Inspector** (peticiones, códigos de respuesta y tamaños) y **Java/Kotlin Allocations** (objetos y bytes asignados, con la pila de cada asignación) |
+| App | Variante `perf` (`com.example.vinilos.perf`) depurable (`assemblePerf -PperfDepurable`), necesaria para las asignaciones de memoria |
+| Versiones comparadas | **baseline:** develop antes de las micro-optimizaciones (`d7c6034`) · **latest:** develop con ellas (`278dedc`) |
+| Dispositivos | Tres físicos: Samsung Galaxy S25 Ultra (Android 17), Motorola Edge 30 (Android 14) y Samsung Galaxy A35 5G (Android 16). El emulador Pixel 8 (API 34) se usa como referencia adicional |
+| Backend | BackVynils local en Docker, con `adb reverse tcp:3000` |
+| Recorridos | Un recorrido fijo por cada una de las 9 HU, con una espera de 3 a 5 s después de cada acción ([recorridos](Sprint-3-Perfilamiento#15-recorridos-por-hu)) |
+| Preparación | Antes de cada grabación, la app se reinicia sin datos (`pm clear`) y se deshace en el backend lo que crean HU07, HU08, HU09, HU10 y HU15 |
+| Indicadores | Objetos y KB asignados por la app y en total, asignaciones por librería (Compose, Coil, OkHttp, Gson y Retrofit, Room), memoria al abrir y máxima, tiempo de CPU, CPU promedio y pico, hilos, y KB recibidos de la API |
+| Criterio de comparación | Un cambio cuenta como mejora o costo real solo si va en la misma dirección en los tres dispositivos comparables, es de al menos 3 % y lo explica un cambio de latest. Si no, se considera variación entre grabaciones |
+| Hallazgos | Cada hallazgo que no se corrige en el sprint queda como issue ([#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108) a [#111](https://github.com/dnunezd/IngSoftAppMobile/issues/111)) |
+| Cuándo y quién | Semana 8, todos los integrantes, cada uno con su dispositivo |
+
+#### Resultados
+
+El análisis completo, con las cifras por HU y por dispositivo, está en **[Análisis general del perfilamiento](Sprint-3-Perfilamiento)**. En resumen:
+
+- **Las micro-optimizaciones del PR #123 hacen lo que se esperaba:** el método puente `access$filtrar` desaparece de las pilas, y las ilustraciones del inicio pesan 232 KB menos.
+- **No hay regresiones:** ningún indicador empeora en los tres dispositivos.
+- **No hay riesgo de ANR:** en los teléfonos, la app usa en promedio entre el 0,7 % y el 4,1 % de la CPU.
+- **HU15 es la HU con más memoria del sprint**, por las portadas de la ventana para asociar un álbum.
+- **Siguen abiertos** los hallazgos de mayor peso: la vista previa de la portada en HU07 ([#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108)), las consultas que se lanzan dos veces ([#109](https://github.com/dnunezd/IngSoftAppMobile/issues/109)) y el tamaño de las portadas ([#110](https://github.com/dnunezd/IngSoftAppMobile/issues/110)).
 
 ## Revisión de calidad con Lint e Inspect Code
 
