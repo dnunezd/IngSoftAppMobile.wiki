@@ -52,7 +52,7 @@ La velocidad es la cantidad de puntos de historia entregados en cada sprint: his
 
 ```mermaid
 xychart-beta
-    title "Velocidad por sprint (puntos de historia entregados)"
+    title "Velocidad por sprint"
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3"]
     y-axis "Puntos de historia" 0 --> 18
     bar [16, 13, 11]
