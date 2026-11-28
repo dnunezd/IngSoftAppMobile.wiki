@@ -7,6 +7,17 @@ Este documento compara dos versiones de la app en nueve historias de usuario (HU
 
 HU08, HU09 y HU15 se perfilan por primera vez. Solo se reporta lo que muestran las grabaciones.
 
+> ### 📂 Resultados completos del perfilamiento
+>
+> **[Abrir la carpeta compartida con los resultados (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBoAwyi_KDtTJ68WiY9OguZAW42ZlTztJte3KD0j-7LW4w)**
+>
+> Contiene las capturas originales de los cuatro dispositivos, en **baseline** y **latest**, que respaldan cada cifra de este análisis:
+>
+> - Los archivos `.asdb` de Live Telemetry y Java/Kotlin Allocations, que se abren en Android Studio.
+> - Los `connections.json` del Network Inspector.
+> - Los pantallazos de cada grabación.
+> - La ficha de cada dispositivo (`dispositivo.txt`).
+
 ## Contenido
 
 - [Resumen](#resumen)
@@ -17,6 +28,7 @@ HU08, HU09 y HU15 se perfilan por primera vez. Solo se reporta lo que muestran l
 - [5. Perfil de las HU nuevas: HU08, HU09 y HU15](#5-perfil-de-las-hu-nuevas-hu08-hu09-y-hu15)
 - [6. Hallazgos que siguen abiertos](#6-hallazgos-que-siguen-abiertos)
 - [7. Conclusión](#7-conclusión)
+- [📂 Resultados completos (SharePoint)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBoAwyi_KDtTJ68WiY9OguZAW42ZlTztJte3KD0j-7LW4w)
 
 ## Resumen
 
@@ -133,7 +145,7 @@ Por cada HU y fase se hicieron dos grabaciones del mismo recorrido, con tres cap
 
 Antes de cada grabación, la app se reinicia sin datos (`pm clear`) y se deshace en la base del Docker lo que crean HU07, HU08, HU09, HU10 y HU15.
 
-Las capturas de los cuatro dispositivos, en baseline y latest, se organizaron como `<integrante>--<dispositivo>/HUxx/<fase>/`.
+> 📂 **Resultados completos:** las capturas de los cuatro dispositivos, en baseline y latest, están en la **[carpeta compartida del perfilamiento](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBoAwyi_KDtTJ68WiY9OguZAW42ZlTztJte3KD0j-7LW4w)**, organizadas como `<integrante>--<dispositivo>/HUxx/<fase>/`.
 
 ### 2.2 Indicadores
 
