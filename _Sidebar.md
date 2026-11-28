@@ -29,8 +29,6 @@
   * [Estrategia de pruebas](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#estrategia-de-pruebas-del-sprint-3)
   * [Adopción de accesibilidad](Sprint-3-Accesibilidad)
   * [Regresión entre versiones](Sprint-3-Regresion)
-  * [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#burndownchart-sprint-2)
-  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#retrospectiva-del-sprint-2)
 
 
 
