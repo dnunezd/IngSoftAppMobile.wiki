@@ -13,6 +13,27 @@ Ejecución del 27/11 sobre `develop` (`278dedc`, después de integrar [#123](htt
 | Pruebas unitarias (`testDebugUnitTest`) | **540 pruebas en 43 clases: 540 pasan, 0 fallan y 0 se omiten** |
 | Android Lint | **0 errores** y 8 avisos |
 
+Informe de las pruebas unitarias de esa ejecución (artefacto `informes-calidad`):
+
+![Informe de pruebas unitarias de la CI en develop: 540 pruebas, 0 fallos, 100 % exitosas](images/pruebas-unitarias-informe-ci.png)
+
+### Evolución de las pruebas automatizadas
+
+Número de pruebas (`@Test`) en cada release y en `develop` al cierre del Sprint 3. El conteo en `develop` coincide con las 540 pruebas que ejecuta la CI.
+
+| Versión | Fecha | Sprint | Pruebas unitarias | Clases unitarias | Pruebas instrumentadas |
+|---|---|---|---:|---:|---:|
+| [v1.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v1.1.0) | 01/11 | 1 | 152 | 19 | 128 |
+| [v2.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v2.0.0) | 08/11 | 2 | 220 | 23 | 131 |
+| [v2.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v2.1.0) | 14/11 | 2 | 341 | 32 | 212 |
+| [v2.2.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v2.2.0) | 15/11 | 2 | 404 | 33 | 224 |
+| [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0) | 22/11 | 3 | 507 | 39 | 265 |
+| `develop` (`278dedc`) | 27/11 | 3 | **540** | **43** | **307** |
+
+![Evolución de las pruebas unitarias e instrumentadas por versión](images/pruebas-evolucion-por-version.png)
+
+En el Sprint 3 se sumaron 136 pruebas unitarias (de 404 a 540) y 83 instrumentadas (de 224 a 307).
+
 ### PR del Sprint 3
 
 Estado al cierre del sprint (28/11), con fechas en hora de Colombia.
