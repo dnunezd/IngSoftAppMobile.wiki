@@ -1,12 +1,20 @@
 ### [Vinilos · Equipo 9](Home)
 
+**Historias de usuario**
+* [Listado de historias](Listado-de-historias-de-usuario)
+* Sprint 1: [HU00](HU00) · [HU01](HU01) · [HU02](HU02) · [HU03](HU03)
+* Sprint 2: [HU04](HU04) · [HU07](HU07) · [HU10](HU10)
+* Sprint 3: [HU08](HU08) · [HU09](HU09) · [HU15](HU15)
+
+**Equipo**
+* [Actas de reunión](Actas-de-reunión)
+
 **Iteraciones**
 - [Inception](Inception)
   - [Listado de Historias de usuario](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#listado-de-historias-de-usuario)
   - [Producto Backlog](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#producto-backlog)
   - [Wireframe prototipo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#wireframe-prototipo)
   - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#retrospectiva)
-  - [Reuniones del equipo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#reuniones-del-equipo)
 
 - [Sprint 1](Sprint-1)
   - [Información Sprint 1](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#informaci%C3%B3n-sprint-1)
@@ -16,14 +24,12 @@
   - [Estrategia de pruebas](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#estrategia-de-pruebas)
   - [Inventario Pruebas E2E - Sprint 1](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#inventario-pruebas-e2e---sprint-1)
   - [Evidencias pruebas unitarias en GitHubAction por PR](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#evidencias-pruebas-unitarias-en-githubaction-por-pr)
-  - [Reuniones del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#reuniones-del-sprint)
   - [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#an%C3%A1lisis-del-burndown-chart--sprint-1)
   - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#retrospectiva-sprint-1)
 
 - [Sprint 2](Sprint-2)
   - [Información Sprint 2](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#informaci%C3%B3n-sprint-2)
   - [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#historias-de-usuario-del-sprint-2)
-  - [Reuniones del sprint 2](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#reuniones-del-sprint-2)
   - [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#definici%C3%B3n-de-terminado)
   - [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#arquitectura)
   - [Evidencias de pruebas unitarias en GitHub Actions por PR](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#evidencias-de-pruebas-unitarias-en-github-actions-por-pr)
@@ -39,7 +45,6 @@
 - [Sprint 3](Sprint-3)
   - [Información Sprint 3](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#informaci%C3%B3n-sprint-3)
   - [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#historias-de-usuario-del-sprint)
-  - [Reuniones del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#reuniones-del-sprint)
   - [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#definici%C3%B3n-de-terminado)
   - [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#arquitectura)
   - [Evidencias de pruebas unitarias en GitHub Actions por PR](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#evidencias-de-pruebas-unitarias-en-github-actions-por-pr)
@@ -48,15 +53,8 @@
   - [Regresión entre versiones](Sprint-3-Regresion)
   - [Análisis del perfilamiento](Sprint-3-Perfilamiento)
   - [Revisión de calidad con Lint e Inspect Code](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#revisi%C3%B3n-de-calidad-con-lint-e-inspect-code)
-  - [Retrospectiva Sprint 3](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#retrospectiva-sprint-3)
+  - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#retrospectiva-sprint-3)
 
 
 
-**Historias de usuario**
-* [Listado de historias](Listado-de-historias-de-usuario)
-* Sprint 1: [HU00](HU00) · [HU01](HU01) · [HU02](HU02) · [HU03](HU03)
-* Sprint 2: [HU04](HU04) · [HU07](HU07) · [HU10](HU10)
-* Sprint 3: [HU08](HU08) · [HU09](HU09) · [HU15](HU15)
 
-**Equipo**
-* [Actas de reunión](Actas-de-reunión)
