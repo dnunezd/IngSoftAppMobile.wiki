@@ -15,11 +15,20 @@ Ejecución del 27/11 sobre `develop` (`278dedc`, después de integrar [#123](htt
 
 Informe de las pruebas unitarias de esa ejecución (artefacto `informes-calidad`):
 
+**Dónde encontrar el artefacto `informes-calidad`:**
+
+- **Qué es:** un archivo que GitHub Actions guarda en cada ejecución del flujo de CI ([`ci.yml`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/.github/workflows/ci.yml), paso "Publicar informes"), tanto en los PR como en `develop`. No está en el repositorio ni en la wiki.
+- **Cómo descargarlo:** en el repositorio, pestaña **Actions** → flujo **CI** → la ejecución que se quiere revisar (la de esta página es [esta](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46088992565)) → al final de la página, sección **Artifacts** → **informes-calidad**. Se descarga como un zip de unos 99 KB.
+- **Qué contiene:**
+  - `tests/testDebugUnitTest/index.html`: el informe de las pruebas unitarias, por clase y por prueba (de ahí sale la captura);
+  - `lint-results-debug.html` y `lint-results-debug.xml`: el informe de Android Lint.
+- **Cuánto dura:** el flujo lo conserva 14 días (`retention-days: 14`). El de esta ejecución vence el 12/12/2026; después, la ejecución sigue visible, pero el zip ya no se puede descargar. La captura de abajo deja el resultado en la wiki.
+
 ![Informe de pruebas unitarias de la CI en develop: 540 pruebas, 0 fallos, 100 % exitosas](images/pruebas-unitarias-informe-ci.png)
 
 ### Evolución de las pruebas automatizadas
 
-Número de pruebas (`@Test`) en cada release y en `develop` al cierre del Sprint 3. El conteo en `develop` coincide con las 540 pruebas que ejecuta la CI.
+Número de pruebas (`@Test`) en cada release, hasta la v3.1.0 del cierre del Sprint 3. El conteo de la v3.1.0, tomado de `develop`, coincide con las 540 pruebas que ejecuta la CI.
 
 | Versión | Fecha | Sprint | Pruebas unitarias | Clases unitarias | Pruebas instrumentadas |
 |---|---|---|---:|---:|---:|
@@ -28,7 +37,7 @@ Número de pruebas (`@Test`) en cada release y en `develop` al cierre del Sprint
 | [v2.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v2.1.0) | 14/11 | 2 | 341 | 32 | 212 |
 | [v2.2.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v2.2.0) | 15/11 | 2 | 404 | 33 | 224 |
 | [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0) | 22/11 | 3 | 507 | 39 | 265 |
-| `develop` (`278dedc`) | 27/11 | 3 | **540** | **43** | **307** |
+| [v3.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.1.0) (release final, desde `develop` en `278dedc`) | 28/11 | 3 | **540** | **43** | **307** |
 
 ![Evolución de las pruebas unitarias e instrumentadas por versión](images/pruebas-evolucion-por-version.png)
 
