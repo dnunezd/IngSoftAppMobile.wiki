@@ -153,9 +153,9 @@ flowchart TB
 
 ### Diagramas de clases
 
-#### Agregar una canción a un álbum (HU08, en revisión)
+#### Agregar una canción a un álbum (HU08)
 
-Diseño de la rama de [#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115), que puede cambiar con las mejoras pedidas en la revisión. El formulario valida el nombre y la duración `m:ss` en cada cambio y conserva lo escrito si el guardado falla.
+Diseño integrado en `develop` el 24/11 con [#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115), con las mejoras pedidas en la revisión. El formulario valida el nombre y la duración `m:ss` en cada cambio y conserva lo escrito si el guardado falla.
 
 ```mermaid
 classDiagram

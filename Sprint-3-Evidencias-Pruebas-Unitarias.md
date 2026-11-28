@@ -4,9 +4,9 @@ Como en los sprints anteriores, cada historia se desarrolla en una rama `feature
 
 Cada release pasa por una rama `release/*` que lleva la versión a `main`, donde se etiqueta: `release/3.0.0` en la semana 7 y `release/3.1.0` al cierre del sprint.
 
-### Resultado de la última ejecución en `develop`
+### Resultado de la CI en la versión final (v3.1.0)
 
-Ejecución del 27/11 sobre `develop` (`278dedc`, después de integrar [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123)): ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46088992565)
+Ejecución del 28/11 sobre `main` (`7e8b75c`, al integrar el release [#125](https://github.com/dnunezd/IngSoftAppMobile/pull/125)), que es el código de la v3.1.0: ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46190447990). La última ejecución en `develop` (al integrar [#124](https://github.com/dnunezd/IngSoftAppMobile/pull/124), [ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46186607707)) da el mismo resultado.
 
 | Indicador | Resultado |
 |---|---|
@@ -18,17 +18,17 @@ Informe de las pruebas unitarias de esa ejecución (artefacto `informes-calidad`
 **Dónde encontrar el artefacto `informes-calidad`:**
 
 - **Qué es:** un archivo que GitHub Actions guarda en cada ejecución del flujo de CI ([`ci.yml`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/.github/workflows/ci.yml), paso "Publicar informes"), tanto en los PR como en `develop`. No está en el repositorio ni en la wiki.
-- **Cómo descargarlo:** en el repositorio, pestaña **Actions** → flujo **CI** → la ejecución que se quiere revisar (la de esta página es [esta](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46088992565)) → al final de la página, sección **Artifacts** → **informes-calidad**. Se descarga como un zip de unos 99 KB.
+- **Cómo descargarlo:** en el repositorio, pestaña **Actions** → flujo **CI** → la ejecución que se quiere revisar (la de esta página es [esta](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46190447990)) → al final de la página, sección **Artifacts** → **informes-calidad**. Se descarga como un zip de unos 99 KB.
 - **Qué contiene:**
   - `tests/testDebugUnitTest/index.html`: el informe de las pruebas unitarias, por clase y por prueba (de ahí sale la captura);
   - `lint-results-debug.html` y `lint-results-debug.xml`: el informe de Android Lint.
 - **Cuánto dura:** el flujo lo conserva 14 días (`retention-days: 14`). El de esta ejecución vence el 12/12/2026; después, la ejecución sigue visible, pero el zip ya no se puede descargar. La captura de abajo deja el resultado en la wiki.
 
-![Informe de pruebas unitarias de la CI en develop: 540 pruebas, 0 fallos, 100 % exitosas](images/pruebas-unitarias-informe-ci.png)
+![Informe de pruebas unitarias de la CI en main (v3.1.0): 540 pruebas, 0 fallos y 0 omitidas](images/pruebas-unitarias-informe-ci.png)
 
 ### Evolución de las pruebas automatizadas
 
-Número de pruebas (`@Test`) en cada release, hasta la v3.1.0 del cierre del Sprint 3. El conteo de la v3.1.0, tomado de `develop`, coincide con las 540 pruebas que ejecuta la CI.
+Número de pruebas (`@Test`) en cada release, hasta la v3.1.0 del cierre del Sprint 3. El conteo de la v3.1.0, tomado de `main`, coincide con las 540 pruebas que ejecuta la CI.
 
 | Versión | Fecha | Sprint | Pruebas unitarias | Clases unitarias | Pruebas instrumentadas |
 |---|---|---|---:|---:|---:|
@@ -37,7 +37,7 @@ Número de pruebas (`@Test`) en cada release, hasta la v3.1.0 del cierre del Spr
 | [v2.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v2.1.0) | 14/11 | 2 | 341 | 32 | 212 |
 | [v2.2.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v2.2.0) | 15/11 | 2 | 404 | 33 | 224 |
 | [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0) | 22/11 | 3 | 507 | 39 | 265 |
-| [v3.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.1.0) (release final, desde `develop` en `278dedc`) | 28/11 | 3 | **540** | **43** | **307** |
+| [v3.1.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.1.0) (release final, `main` en `7e8b75c`) | 28/11 | 3 | **540** | **43** | **307** |
 
 ![Evolución de las pruebas unitarias e instrumentadas por versión](images/pruebas-evolucion-por-version.png)
 
@@ -59,7 +59,8 @@ Estado al cierre del sprint (28/11), con fechas en hora de Colombia.
 | [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121) test(regresion): regresión entre v1.1.0, v2.2.0 y develop | Regresión entre versiones | Daniel Nuñez | Integrado el 25/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45742018995) | ✅ [Ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45742621136) |
 | [#122](https://github.com/dnunezd/IngSoftAppMobile/pull/122) refactor(naming): código fuente en inglés | Todo el código | Lorena Nossa | Integrado el 26/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45918261669) | ✅ [Ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45931850934) |
 | [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123) perf(lint): micro-optimizaciones del linter de Android (SyntheticAccessor y WebP) | Desempeño | Daniel Nuñez | Integrado el 27/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46082047416) | ✅ [Ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46088992565) |
-| [#124](https://github.com/dnunezd/IngSoftAppMobile/pull/124) docs(pruebas): prueba de cada criterio de aceptación (HU00, HU03, HU04, HU08 y HU09) y nombres actualizados | Documentación de pruebas | Jeffrey Díaz | Integrado el 28/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46179755134) | — |
+| [#124](https://github.com/dnunezd/IngSoftAppMobile/pull/124) docs(pruebas): prueba de cada criterio de aceptación (HU00, HU03, HU04, HU08 y HU09) y nombres actualizados | Documentación de pruebas | Jeffrey Díaz | Integrado el 28/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46179755134) | ✅ [Ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46186607707) |
+| [#125](https://github.com/dnunezd/IngSoftAppMobile/pull/125) chore(release): versión 3.1.0 (Sprint 3) | Release v3.1.0 hacia `main` | Jeffrey Díaz | Integrado el 28/11 con *merge commit* | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46181775909) | ✅ [Ejecución en `main`](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46190447990) |
 | [#119](https://github.com/dnunezd/IngSoftAppMobile/pull/119) chore(backport): llevar `main` (release v3.0.0) a `develop` | Backport | Jeffrey Díaz | Cerrado sin integrar el 28/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45932360593) | — |
 
 **Nota sobre la ejecución fallida en `develop` (25/11):** al integrar #116, el flujo falló a los 8 segundos, antes de compilar, porque Gradle no pudo descargar el plugin de Kotlin (`org.jetbrains.kotlin.android` no estaba disponible en los repositorios). No falló ninguna prueba: el mismo código pasó en el PR, y la siguiente ejecución en `develop` (la de #121) pasó con todas las pruebas.
