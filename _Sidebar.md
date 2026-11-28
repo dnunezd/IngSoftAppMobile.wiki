@@ -31,7 +31,7 @@
   - [Información Sprint 2](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#informaci%C3%B3n-sprint-2)
   - [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#historias-de-usuario-del-sprint-2)
   - [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#definici%C3%B3n-de-terminado)
-  - [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#arquitectura)
+  - [Arquitectura](Sprint-2-Arquitectura)
   - [Evidencias de pruebas unitarias en GitHub Actions por PR](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#evidencias-de-pruebas-unitarias-en-github-actions-por-pr)
   - [Buenas prácticas de memoria y para evitar ANR](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#buenas-pr%C3%A1cticas-de-memoria-y-para-evitar-anr)
   - [Perfilamiento de las HU: cómo se hizo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#perfilamiento-de-las-hu-c%C3%B3mo-se-hizo)
