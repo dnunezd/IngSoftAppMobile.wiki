@@ -23,8 +23,16 @@
   
 
 * [Sprint 3](Sprint-3)
+  * [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#historias-de-usuario-del-sprint)
+  * [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#definici%C3%B3n-de-terminado)
+  * [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#arquitectura)
+  * [Estrategia de pruebas](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#estrategia-de-pruebas-del-sprint-3)
   * [Adopción de accesibilidad](Sprint-3-Accesibilidad)
   * [Regresión entre versiones](Sprint-3-Regresion)
+  * [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#burndownchart-sprint-2)
+  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#retrospectiva-del-sprint-2)
+
+
 
 **Historias de usuario**
 * [Listado de historias](Listado-de-historias-de-usuario)
