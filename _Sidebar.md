@@ -61,6 +61,7 @@
   - [Regresión entre versiones](Sprint-3-Regresion)
   - [Análisis del perfilamiento](Sprint-3-Perfilamiento)
   - [Revisión de calidad con Lint e Inspect Code](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#revisi%C3%B3n-de-calidad-con-lint-e-inspect-code)
+  - [Revisión de calidad con Lint e Inspect Code](Sprint-3-Lint-Inspect-Code)
   - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#retrospectiva-final-del-proyecto-modelo-4-ls)
 
 
