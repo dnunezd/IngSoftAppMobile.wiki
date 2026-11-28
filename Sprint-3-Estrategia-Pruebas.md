@@ -12,7 +12,7 @@ La estrategia completa de los tres sprints está en el documento [Estrategia de 
 | [Pruebas E2E del sprint](#pruebas-e2e-del-sprint) | Escenarios de HU08, HU09 y HU15 |
 | [Regresión entre versiones](#regresión-entre-versiones) | v1.1.0 → v2.2.0 → develop |
 | [Pruebas de reconocimiento](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática) | Plan, herramientas, resultados y limitaciones de Monkey (aleatorias) y DroidBot (exploración sistemática) |
-| [Revisión de accesibilidad](#revisión-de-accesibilidad) | Accessibility Scanner, TalkBack y fuente ampliada |
+| [Revisión de accesibilidad](Sprint-3-Accesibilidad) | Accessibility Scanner, TalkBack y fuente ampliada (página propia) |
 | [Análisis de desempeño](#análisis-de-desempeño) | Plan del perfilamiento, indicadores, criterios y resultados |
 
 ### Objetivos
@@ -164,6 +164,8 @@ Antes de ejecutarlas se evaluaron tres rippers en los emuladores Pixel 8 (API 34
 | **DroidBot** | 20 min · 8 de 9 HU · 25 estados | 29 min · **9 de 9 HU** (más el ingreso) · 26 estados y 48 transiciones · 173 eventos (146 toques, 16 desplazamientos y 4 textos, entre otros) |
 | **Monkey** | 20 min · 26 lotes (1001 a 1026) · 17.935 eventos · 293 capturas | 30 min · 35 lotes (1001 a 1035) · **27.392 eventos** · 443 capturas, todas dentro de la app |
 | Crashes y ANR de la app | 0 y 0 | **0 y 0** |
+
+No hubo crashes ni ANR en ninguna de las dos corridas, por eso no se abrió ningún issue de reconocimiento. Se cumple el criterio de salida.
 
 Pantallas que alcanzó DroidBot el 27/11: ingreso, selector de coleccionista e inicio (HU00); catálogo (HU01); detalle de álbum (HU02); listado y detalle de artista (HU03 y HU04); formulario de crear álbum (HU07); formulario de agregar canción (HU08); comentar álbum (HU09); favorito agregado (HU10), y la ventana para asociar un álbum (HU15).
 
