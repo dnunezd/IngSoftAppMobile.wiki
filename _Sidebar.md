@@ -55,7 +55,7 @@
     - [Pruebas E2E de todas las HU](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3-Estrategia-Pruebas#pruebas-e2e-de-todas-las-historias-de-usuario)
     - [Pruebas E2E del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3-Estrategia-Pruebas#pruebas-e2e-del-sprint)
     - [Pruebas de reconocimiento](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3-Estrategia-Pruebas#pruebas-de-reconocimiento-aleatorias-y-de-exploraci%C3%B3n-sistem%C3%A1tica)
-    - [Análisis de desempeño](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#an%C3%A1lisis-de-desempe%C3%B1o)
+    - [Análisis de desempeño](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3-Estrategia-Pruebas#an%C3%A1lisis-de-desempe%C3%B1o)
   - [Adopción de accesibilidad](Sprint-3-Accesibilidad)
   - [Regresión entre versiones](Sprint-3-Regresion)
   - [Análisis del perfilamiento](Sprint-3-Perfilamiento)
