@@ -118,6 +118,10 @@ La regresión de la v1.1.0 a la v2.2.0 y de la v2.2.0 a develop (`827d420`), con
 
 ### Pruebas de reconocimiento (aleatorias y de exploración sistemática)
 
+> 📂 **[Evidencias de las pruebas de reconocimiento (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBfLLiZWErdR5fnQxU0xjs3AQ3vRuiBB17hDohT9Cwek1I?e=9nZv0I)**
+>
+> Mapa de pantallas de DroidBot, reporte de Monkey con sus capturas, los resúmenes por HU, el guion, los scripts y el respaldo de los ajustes del dispositivo. Se sugiere descargar la carpeta para ver los reportes HTML con normalidad.
+
 Las pruebas de reconocimiento recorren la app sin un guion fijo de pasos, para encontrar cierres inesperados (crashes) y bloqueos por falta de respuesta (ANR, Application Not Responding) que las pruebas guionadas no buscan. Se combinan dos técnicas:
 
 - **Aleatorias**, con **Monkey de Android**: envía toques, gestos y texto al azar. Mide la robustez de la app ante entradas que nadie planeó.
@@ -176,8 +180,6 @@ Pantallas que alcanzó DroidBot el 27/11: ingreso, selector de coleccionista e i
 | DroidBot abrió los formularios de HU07, HU08 y HU09, pero solo escribe su texto por defecto ("Hello World"), que no pasa las validaciones; abrió la ventana de HU15 sin asociar un álbum | El envío completo de esas HU lo cubren sus E2E contra el backend real (FN07, FN08, FN09 y FN15) |
 | Monkey no pasa del Visitante: llegó a HU00 a HU04, y el 75 % de sus capturas (330 de 443) quedó en el listado de artistas. En 30 minutos no llegó a entrar como Coleccionista | Las funciones del Coleccionista las recorre DroidBot con su guion |
 | Las dos herramientas corren en un solo dispositivo (Android 14) | La compatibilidad con otras versiones la cubre la suite instrumentada en API 23 y 34 (OBJ04) |
-
-📂 **[Evidencias de las pruebas de reconocimiento (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBfLLiZWErdR5fnQxU0xjs3AQ3vRuiBB17hDohT9Cwek1I?e=9nZv0I)**: mapa de pantallas de DroidBot, reporte de Monkey con sus capturas, los resúmenes por HU, el guion, los scripts y el respaldo de los ajustes del dispositivo. Se sugiere descargar la carpeta para ver los reportes HTML con normalidad.
 
 ### Análisis de desempeño
 
