@@ -61,7 +61,7 @@
   - [Análisis del perfilamiento](Sprint-3-Perfilamiento)
   - [Revisión de calidad con Lint e Inspect Code](Sprint-3-Lint-Inspect-Code)
   - [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#an%C3%A1lisis-del-burndown-chart--sprint-3)
-  - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#retrospectiva-final-del-proyecto-modelo-4-ls)
+  - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#retrospectiva-sprint-3--final-del-proyecto-modelo-4-ls)
 
 
 
