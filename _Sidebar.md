@@ -11,10 +11,17 @@
   * [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#arquitectura)
   * [Estrategia de pruebas](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#estrategia-de-pruebas)
   * [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#an%C3%A1lisis-del-burndown-chart--sprint-1)
-  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#estrategia-de-pruebas)
+  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#retrospectiva-sprint-1)
 
 * [Sprint 2](Sprint-2)
+   * [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#historias-de-usuario-del-sprint-2)
+  * [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#definici%C3%B3n-de-terminado)
+  * [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#arquitectura)
   * [Análisis del perfilamiento](Sprint-2-Perfilamiento)
+  * [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#burndownchart-sprint-2)
+  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#retrospectiva-del-sprint-2)
+  
+
 * [Sprint 3](Sprint-3)
   * [Adopción de accesibilidad](Sprint-3-Accesibilidad)
   * [Regresión entre versiones](Sprint-3-Regresion)
