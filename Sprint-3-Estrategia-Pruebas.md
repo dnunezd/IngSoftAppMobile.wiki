@@ -186,7 +186,7 @@ El análisis de desempeño mide cuánta memoria, CPU, red e hilos usa la app en 
 |---|---|
 | Objetivo | OBJ09: sin ANR, sin ninguna HU que empeore, y con el efecto de cada micro-optimización medido |
 | Nivel y tipo | Sistema, caja negra, no funcional (desempeño); el análisis estático es de caja blanca |
-| Análisis estático | Lint con todos los checks e Inspect Code de Android Studio ([revisión de calidad](#revisión-de-calidad-con-lint-e-inspect-code)). Las micro-optimizaciones que salen de ahí se aplican en un solo PR ([#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123)), para poder atribuirles cada diferencia |
+| Análisis estático | Lint con todos los checks e Inspect Code de Android Studio ([revisión de calidad](Sprint-3-Lint-Inspect-Code)). Las micro-optimizaciones que salen de ahí se aplican en un solo PR ([#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123)), para poder atribuirles cada diferencia |
 | Herramientas de perfilamiento | Android Studio Profiler: **View Live Telemetry** (CPU, memoria por capa e hilos), **Network Inspector** (peticiones, códigos de respuesta y tamaños) y **Java/Kotlin Allocations** (objetos y bytes asignados, con la pila de cada asignación) |
 | App | Variante `perf` (`com.example.vinilos.perf`) depurable (`assemblePerf -PperfDepurable`), necesaria para las asignaciones de memoria |
 | Versiones comparadas | **baseline:** develop antes de las micro-optimizaciones (`d7c6034`) · **latest:** develop con ellas (`278dedc`) |
