@@ -46,7 +46,7 @@
   - [Información Sprint 3](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#informaci%C3%B3n-sprint-3)
   - [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#historias-de-usuario-del-sprint)
   - [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#definici%C3%B3n-de-terminado)
-  - [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#arquitectura)
+  - [Arquitectura](Sprint-3-Arquitectura)
   - [Evidencias de pruebas unitarias en GitHub Actions por PR](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#evidencias-de-pruebas-unitarias-en-github-actions-por-pr)
   - [Estrategia de pruebas](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#estrategia-de-pruebas-del-sprint-3)
     - [Documento completo (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=7iR6ej)
