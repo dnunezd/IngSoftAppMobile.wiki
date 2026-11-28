@@ -117,7 +117,7 @@ El PR [#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113) fue revisado 
 | Dispositivo | Resultado informado en la revisión |
 |---|---|
 | Pixel 8 (API 34) | Instrumentadas completas 244 de 244 |
-| Nexus 5X (API 23) | 242 de 242 (las 2 de `PortadaAlbumTest` exigen API 26); `AccesibilidadPantallasTest` 20 de 20 |
+| Nexus 5X (API 23) | 242 de 242 (las 2 de `AlbumCoverTest` exigen API 26); `AccesibilidadPantallasTest` 20 de 20 |
 | Motorola Edge 30 (Android 14) | 243 de 244; falla `ExampleInstrumentedTest.useAppContext`, por instalarla con otro `applicationId`, sin relación con el PR |
 
 La prueba de accesibilidad no se ejecutó en API 23 en nuestro equipo por la lentitud del emulador; la revisión la corrió ahí y pasó.
@@ -132,7 +132,7 @@ La prueba de accesibilidad no se ejecutó en API 23 en nuestro equipo por la len
 | El promedio repetía el número ("5,0. 5,0 de 5 estrellas") | Un solo elemento: "5,0 de 5 estrellas" |
 | La spec decía que la prueba instrumentada fallaría por contraste insuficiente, y esa prueba no mide contraste | El requisito dice que el contraste se verifica con `ContrasteDePaletaTest` y con el Scanner a mano; la prueba instrumentada cubre etiquetas, destinos táctiles, elementos duplicados y encabezados |
 
-`AccesibilidadPantallasTest` pasó a 22 pruebas: ahora comprueba que cada pantalla marque sus encabezados y que fecha y listas sean un nodo accionable sin el texto interno como segundo elemento, que era lo que dejaba pasar el fallo de "Rock". `ContenidoAlbumTest` se ajustó porque buscaba el promedio y las estrellas por texto.
+`AccesibilidadPantallasTest` pasó a 22 pruebas: ahora comprueba que cada pantalla marque sus encabezados y que fecha y listas sean un nodo accionable sin el texto interno como segundo elemento, que era lo que dejaba pasar el fallo de "Rock". `AlbumContentTest` se ajustó porque buscaba el promedio y las estrellas por texto.
 
 **Sugerencia menor de la revisión, también aplicada** (commit `0f8857d`): la etiqueta visible de cada campo ("Nombre del álbum \*") se leía aparte y luego el campo la repetía. Ahora cada campo anuncia su etiqueta y que es obligatorio, y la etiqueta visible se oculta al lector. Así el asterisco deja de ser la única señal de que el campo es obligatorio.
 
@@ -237,7 +237,7 @@ jeffrey-uandes validó el PR en tres dispositivos y encontró cinco oportunidade
 
 | Hallazgo | Corrección | Prueba |
 |---|---|---|
-| La fecha del artista quedaba guardada en español y salía así sin conexión tras cambiar a inglés | El repositorio y Room guardan la fecha en ISO, y `PantallaDetalleArtista` la formatea en el idioma de la app. Room pasa a la versión 3 para borrar lo guardado en español | Detalle de artista guardado en español y en inglés, y prueba unitaria del formato |
+| La fecha del artista quedaba guardada en español y salía así sin conexión tras cambiar a inglés | El repositorio y Room guardan la fecha en ISO, y `ArtistDetailScreen` la formatea en el idioma de la app. Room pasa a la versión 3 para borrar lo guardado en español | Detalle de artista guardado en español y en inglés, y prueba unitaria del formato |
 | El botón principal mientras se envía quedaba en 3,08:1 | Naranja pleno con texto blanco (4,86:1); el indicador de Asociar en blanco; Crear álbum usa el mismo helper | `ContrasteDePaletaTest` |
 | Con el teléfono en un tercer idioma, los textos de Material del selector de fecha salían en ese idioma | `Dialog` abre otra composición con el contexto del dispositivo; su contenido también se envuelve en el idioma de la app | `SelectorFechaEnOtroIdiomaTest` (app en francés), que falla sin la corrección |
 | `FN08_ESC03` del PR #116 busca "Guardando..." | Se corrige en el PR que se integre segundo: la búsqueda pasa a "Guardando…" | — |

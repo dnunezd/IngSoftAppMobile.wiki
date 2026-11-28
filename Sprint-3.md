@@ -17,7 +17,7 @@
 | Regresión | [Regresión entre versiones](Sprint-3-Regresion): v1.1.0 → v2.2.0 → develop (`827d420`) con las E2E de cada versión y un recorrido por adb ([#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)) |
 | Perfilamiento | [Análisis general del perfilamiento](Sprint-3-Perfilamiento): nueve HU, incluidas HU08, HU09 y HU15, en cuatro dispositivos, antes y después de las micro-optimizaciones del PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123) |
 | Calidad: Lint e Inspect Code | [Revisión de calidad con Lint e Inspect Code](Sprint-3-Lint-Inspect-Code): Inspect Code, Lint con todos los checks y microoptimizaciones ([#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123)) |
-| Retrospectivas | • **Sprint 2:** [Retrospectiva](Sprint-2#retrospectiva-del-sprint-2), [Burndown Chart](Sprint-2#burndownchart-sprint-2) y [reflexión sobre la estimación](#reflexión-sobre-la-estimación-del-sprint-2)<br>• **Sprint 3:** [Burndown Chart](#análisis-del-burndown-chart--sprint-3) y [retrospectiva final del proyecto (4 Ls)](#retrospectiva-sprint-3--final-del-proyecto-modelo-4-ls) |
+| Retrospectivas | • **Sprint 2:** [Retrospectiva](Sprint-2#retrospectiva-del-sprint-2), [Burndown Chart](Sprint-2#burndownchart-sprint-2) y [reflexión sobre la estimación](#reflexión-sobre-la-estimación-del-sprint-2) con la [gráfica de velocidad](#gráfica-de-velocidad)<br>• **Sprint 3:** [Burndown Chart](#análisis-del-burndown-chart--sprint-3) y [retrospectiva final del proyecto (4 Ls)](#retrospectiva-sprint-3--final-del-proyecto-modelo-4-ls) |
 
 ## Retrospectiva Sprint 2
 
@@ -45,6 +45,26 @@ El Sprint 2 se planeó con **13 puntos**, por debajo de la velocidad del Sprint 
 - **Las integraciones se adelantaron.** A diferencia del Sprint 1, las tres historias se integraron en la primera mitad del sprint y las tareas se cerraron entre el 7 y el 14 de noviembre.
 - **El trabajo sin estimar creció.** Caché con Room ([#89](https://github.com/dnunezd/IngSoftAppMobile/pull/89), [#93](https://github.com/dnunezd/IngSoftAppMobile/pull/93)), refactor de la capa de datos ([#92](https://github.com/dnunezd/IngSoftAppMobile/pull/92)), micro-optimizaciones ([#95](https://github.com/dnunezd/IngSoftAppMobile/pull/95)), Inspect Code ([#96](https://github.com/dnunezd/IngSoftAppMobile/pull/96)) y tres releases: 10 de los 16 PR integrados en el sprint no correspondían a una tarea estimada. El margen de 3 puntos frente al Sprint 1 fue el que permitió absorberlo.
 - **Dos tareas se cerraron tarde.** La actualización de la wiki de HU04 y HU10 (T04-6 y T10-7) se cerró el 16/11, un día después del cierre (ver el [análisis del Burndown Chart](Sprint-2#burndownchart-sprint-2)).
+
+### Gráfica de velocidad
+
+La velocidad es la cantidad de puntos de historia entregados en cada sprint: historias integradas en `develop` con sus pruebas E2E. La **velocidad del Sprint 2 es de 13 puntos**; la del Sprint 3, al cierre del 28/11, de 11.
+
+```mermaid
+xychart-beta
+    title "Velocidad por sprint (puntos de historia entregados)"
+    x-axis ["Sprint 1", "Sprint 2", "Sprint 3"]
+    y-axis "Puntos de historia" 0 --> 18
+    bar [16, 13, 11]
+```
+
+| Sprint | Historias | Puntos planeados | Puntos entregados (velocidad) |
+|---|---|:---:|:---:|
+| Sprint 1 | HU00, HU01, HU02, HU03 | 16 | **16** |
+| Sprint 2 | HU04, HU07, HU10 | 13 | **13** |
+| Sprint 3 | HU08, HU09, HU15 | 11 | **11** |
+
+Cada sprint entregó todo lo planeado. La velocidad baja porque así se planeó: después de cada sprint se comprometieron menos puntos para dejar margen al trabajo transversal sin estimar (caché con Room, accesibilidad, pruebas de reconocimiento, perfilamiento y releases), no porque el equipo entregara menos de lo comprometido.
 
 ### Qué ajustamos para el Sprint 3
 

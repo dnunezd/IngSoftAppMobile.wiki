@@ -53,9 +53,9 @@ La app consume [BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils) 
 | Capa | Paquete | Responsabilidad | Qué NO hace |
 |---|---|---|---|
 | **Vista** (Compose) | `ui`, `navigation` | Dibuja el `UiState` que recibe y avisa los eventos del usuario por callbacks (entrar, buscar, "Reintentar", "Atrás"). Las pantallas son sin estado y exponen `testTag` para las pruebas. | No llama a la API ni contiene reglas de negocio. |
-| **ViewModel** | `viewmodel` | Mantiene el estado de la pantalla como un estado sellado (`Cargando`, `Exito`, `Vacio`, `Error`), pide los datos al repositorio con corrutinas en `viewModelScope` y sobrevive a la rotación. | No conoce componentes de Compose. |
+| **ViewModel** | `viewmodel` | Mantiene el estado de la pantalla como un estado sellado (`Cargando`, `Success`, `Empty`, `Error`), pide los datos al repositorio con corrutinas en `viewModelScope` y sobrevive a la rotación. | No conoce componentes de Compose. |
 | **Repository** | `data.repository` | Única fuente de datos para los `ViewModel`. Pide los datos al `ServiceAdapter`, convierte los DTO (campos anulables) en modelos de la app y descarta los elementos incompletos. Devuelve `Result<T>`. | No crea clientes de red ni captura errores de red por su cuenta. |
-| **Service Adapter** | `data.remote` | Construye una sola vez Retrofit y OkHttp (tiempo de espera de 10 s), entrega la interfaz Retrofit de cada entidad y envuelve cada llamada con `llamar { }`, que traduce los fallos de red, del servidor y de lectura del JSON a `ErrorDeCarga`. | No conoce los modelos de la app ni cómo se muestran los errores. |
+| **Service Adapter** | `data.remote` | Construye una sola vez Retrofit y OkHttp (tiempo de espera de 10 s), entrega la interfaz Retrofit de cada entidad y envuelve cada llamada con `call { }`, que traduce los fallos de red, del servidor y de lectura del JSON a `LoadError`. | No conoce los modelos de la app ni cómo se muestran los errores. |
 | **Modelo** | `data.model` | Clases de datos inmutables que usan las demás capas (`Collector`, `Album`, `Artist`, `Session`). | No depende de ninguna otra capa. |
 
 ### Convenciones UML de los diagramas
@@ -127,11 +127,11 @@ flowchart TB
 
 | Entidad | Historias | View | ViewModel | Model | Estado |
 |---|---|---|---|---|---|
-| Coleccionistas | HU00 | `PantallaIngreso`, `PantallaColeccionistas`, `PantallaInicio` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` (#64) |
-| Álbumes | HU01 | `PantallaCatalogo` | `AlbumsViewModel` | `AlbumRepository` → `GET /albums` | En `develop` (#72) |
-| Álbumes | HU02 | `PantallaDetalleAlbum` | `AlbumViewModel` | `AlbumRepository` → `GET /albums/{id}` | En desarrollo |
-| Artistas | HU03 | `PantallaArtistas` | `ArtistsViewModel` | `ArtistRepository` → `GET /musicians`, `GET /bands` | En revisión (#66) |
-| Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost`, `Rutas` | Sesión: `SessionViewModel` | `ServiceAdapter` (#68) | En `develop` |
+| Coleccionistas | HU00 | `EntryScreen`, `CollectorsScreen`, `HomeScreen` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors` | En `develop` (#64) |
+| Álbumes | HU01 | `CatalogScreen` | `AlbumsViewModel` | `AlbumRepository` → `GET /albums` | En `develop` (#72) |
+| Álbumes | HU02 | `AlbumDetailScreen` | `AlbumViewModel` | `AlbumRepository` → `GET /albums/{id}` | En desarrollo |
+| Artistas | HU03 | `ArtistsScreen` | `ArtistsViewModel` | `ArtistRepository` → `GET /musicians`, `GET /bands` | En revisión (#66) |
+| Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost`, `Routes` | Sesión: `SessionViewModel` | `ServiceAdapter` (#68) | En `develop` |
 
 En los sprints siguientes, cada historia nueva se agrega como fila de esta tabla y a la etiqueta del componente de su entidad (por ejemplo, HU04 en artistas y HU07 en álbumes). `AppContainer` crea una sola vez el `ServiceAdapter` y los repositorios (ver [Base de la arquitectura](#base-de-la-arquitectura)).
 
@@ -172,11 +172,11 @@ Se omiten las dependencias que no aportan a la lectura de la arquitectura: todos
 | Paquete | Capa | Contenido |
 |---|---|---|
 | `com.example.vinilos` | — | `MainActivity`, `VinilosApplication` y `AppContainer` (inyección manual de dependencias). |
-| `navigation` | View | `VinilosNavHost` y `Rutas`: grafo de navegación entre las pantallas. |
+| `navigation` | View | `VinilosNavHost` y `Routes`: grafo de navegación entre las pantallas. |
 | `ui` | View | Pantallas Compose sin estado, en un subpaquete por funcionalidad: `ingreso` e `inicio` (coleccionistas), `catalogo` y `detalle` (álbumes), `artistas` (artistas), y `theme` (tema compartido). |
 | `viewmodel` | ViewModel | `SessionViewModel` y un `ViewModel` con su `UiState` por pantalla. |
 | `data.repository` | Model | Repositorios por entidad: `CollectorRepository`, `AlbumRepository`, `ArtistRepository`. |
-| `data.remote` | Model | `ServiceAdapter`, `ErrorDeCarga`, interfaces Retrofit y DTO. |
+| `data.remote` | Model | `ServiceAdapter`, `LoadError`, interfaces Retrofit y DTO. |
 | `data.model` | Model | Modelos de la app y la `Session`. |
 
 ### Diagramas de clases
@@ -189,7 +189,7 @@ Arranque de la app, inyección manual de dependencias, sesión del usuario y acc
 
 * `VinilosApplication.container` es `var`: las pruebas instrumentadas reemplazan el `AppContainer` antes de abrir la Activity.
 * `VinilosNavHost` crea el `ViewModel` de cada destino con `viewModelFactory`, pasándole su repositorio del `AppContainer`.
-* `ServiceAdapter.llamar()` devuelve `Result.failure(ErrorDeCarga)` ante `IOException`, `HttpException` o `JsonParseException`, y relanza `CancellationException`.
+* `ServiceAdapter.call()` devuelve `Result.failure(LoadError)` ante `IOException`, `HttpException` o `JsonParseException`, y relanza `CancellationException`.
 
 ```mermaid
 classDiagram
@@ -230,10 +230,10 @@ classDiagram
     class ServiceAdapter {
         +ServiceAdapter(baseUrl: String, cliente: OkHttpClient)
         +api(clase: Class~T~) T
-        +llamar(bloque: suspend → T) Result~T~
+        +call(bloque: suspend → T) Result~T~
     }
-    class ErrorDeCarga {
-        +ErrorDeCarga(causa: Throwable?)
+    class LoadError {
+        +LoadError(causa: Throwable?)
     }
     class Collector
     class CollectorRepository
@@ -243,7 +243,7 @@ classDiagram
     Application <|-- VinilosApplication
     ComponentActivity <|-- MainActivity
     ViewModel <|-- SessionViewModel
-    Exception <|-- ErrorDeCarga
+    Exception <|-- LoadError
     VinilosApplication "1" *-- "1" AppContainer : +container
     AppContainer "1" *-- "1" ServiceAdapter : +serviceAdapter
     AppContainer "1" *-- "1" CollectorRepository : +collectorRepository
@@ -256,7 +256,7 @@ classDiagram
     Session <|.. SessionVisitor
     Session <|.. SessionCollector
     SessionCollector --> "1" Collector : +collector
-    ServiceAdapter ..> ErrorDeCarga : «create»
+    ServiceAdapter ..> LoadError : «create»
 
 ```
 
@@ -273,8 +273,8 @@ classDiagram
     class CollectorsViewModel {
         +uiState: StateFlow~CollectorsUiState~
         -carga: Job?
-        +reintentar() Unit
-        +buscar(texto: String) Unit
+        +retry() Unit
+        +search(texto: String) Unit
         -cargar() Unit
     }
     class CollectorsUiState {
@@ -283,19 +283,19 @@ classDiagram
     class CuCargando["CollectorsUiState.Cargando"] {
         <<object>>
     }
-    class CuExito["CollectorsUiState.Exito"] {
+    class CuExito["CollectorsUiState.Success"] {
         <<dataclass>>
         +consulta: String
         +/visibles: List~Collector~
     }
-    class CuVacio["CollectorsUiState.Vacio"] {
+    class CuVacio["CollectorsUiState.Empty"] {
         <<object>>
     }
     class CuError["CollectorsUiState.Error"] {
         <<object>>
     }
     class CollectorRepository {
-        +obtenerColeccionistas() Result~List~Collector~~
+        +getCollectors() Result~List~Collector~~
         -aModelo(dto: CollectorDto) Collector?
     }
     class ServiceAdapter
@@ -332,10 +332,10 @@ Clases de cada historia del sprint según el patrón:
 
 | Entidad · HU | `ViewModel` | `UiState` | Repositorio | Interfaz Retrofit → DTO | Modelo | Particularidades |
 |---|---|---|---|---|---|---|
-| Coleccionistas · HU00 | `CollectorsViewModel` | `CollectorsUiState`: `Cargando`, `Exito`, `Vacio`, `Error` | `CollectorRepository.obtenerColeccionistas()` | `CollectorApi.getCollectors()` → `CollectorDto` | `Collector` | Búsqueda por nombre o correo con `buscar(texto)`. |
-| Álbumes · HU01 | `AlbumsViewModel` | `AlbumsUiState`: `Cargando`, `Exito(albumes)`, `Vacio`, `Error`; `Exito` y `Vacio` llevan `actualizando` y `errorAlActualizar` | `AlbumRepository.obtenerAlbumes()` | `AlbumApi.obtenerAlbumes()` → `AlbumDto` | `AlbumResumen` (id, nombre, portada, género, artista y año) | El repositorio descarta los álbumes incompletos y los ordena alfabéticamente. Actualización al deslizar con `actualizar()`; si falla, la lista se conserva y se avisa una vez (`avisoMostrado()`). |
-| Álbumes · HU02 | `AlbumViewModel` | `AlbumUiState`: `Cargando`, `Exito(album)`, `NoDisponible`, `Error` | `AlbumRepository.obtenerAlbum(id)` | `AlbumApi.obtenerAlbum(id)` → `Response<AlbumDto>` | `Album`, compuesto por `Cancion`, `Artista` y `Comentario` (0..* cada uno) | Si el backend responde 404 el repositorio devuelve `AlbumNoDisponible` (subclase de `Exception`) en lugar de `ErrorDeCarga`. Comparte `AlbumRepository` con HU01. |
-| Artistas · HU03 | `ArtistsViewModel` | `ArtistsUiState`: mismos estados que coleccionistas | `ArtistRepository.obtenerArtistas()` | `ArtistApi.getMusicians()` → `MusicianDto` y `ArtistApi.getBands()` → `BandDto` | `Artist` con `type: ArtistType` (`MUSICO`, `BANDA`) | Consulta músicos y bandas en paralelo, los une y los ordena alfabéticamente sin distinguir tildes ni mayúsculas. Búsqueda por nombre. |
+| Coleccionistas · HU00 | `CollectorsViewModel` | `CollectorsUiState`: `Cargando`, `Success`, `Empty`, `Error` | `CollectorRepository.getCollectors()` | `CollectorApi.getCollectors()` → `CollectorDto` | `Collector` | Búsqueda por nombre o correo con `search(texto)`. |
+| Álbumes · HU01 | `AlbumsViewModel` | `AlbumsUiState`: `Cargando`, `Success(albumes)`, `Empty`, `Error`; `Success` y `Empty` llevan `actualizando` y `errorAlActualizar` | `AlbumRepository.getAlbums()` | `AlbumApi.getAlbums()` → `AlbumDto` | `AlbumSummary` (id, nombre, portada, género, artista y año) | El repositorio descarta los álbumes incompletos y los ordena alfabéticamente. Actualización al deslizar con `actualizar()`; si falla, la lista se conserva y se avisa una vez (`avisoMostrado()`). |
+| Álbumes · HU02 | `AlbumViewModel` | `AlbumUiState`: `Cargando`, `Success(album)`, `NotAvailable`, `Error` | `AlbumRepository.getAlbum(id)` | `AlbumApi.getAlbum(id)` → `Response<AlbumDto>` | `Album`, compuesto por `Track`, `Performer` y `Comment` (0..* cada uno) | Si el backend responde 404 el repositorio devuelve `AlbumNotAvailable` (subclase de `Exception`) en lugar de `LoadError`. Comparte `AlbumRepository` con HU01. |
+| Artistas · HU03 | `ArtistsViewModel` | `ArtistsUiState`: mismos estados que coleccionistas | `ArtistRepository.getArtists()` | `ArtistApi.getMusicians()` → `MusicianDto` y `ArtistApi.getBands()` → `BandDto` | `Artist` con `type: ArtistType` (`MUSICO`, `BANDA`) | Consulta músicos y bandas en paralelo, los une y los ordena alfabéticamente sin distinguir tildes ni mayúsculas. Búsqueda por nombre. |
 
 ### Diagrama de secuencia
 
@@ -345,7 +345,7 @@ Muestra cómo se cargan los datos de una pantalla, con el selector de coleccioni
 sequenceDiagram
     autonumber
     actor U as Usuario
-    participant P as :PantallaColeccionistas
+    participant P as :CollectorsScreen
     participant VM as :CollectorsViewModel
     participant R as :CollectorRepository
     participant SA as :ServiceAdapter
@@ -354,20 +354,20 @@ sequenceDiagram
     Note over P,VM: Al abrir el selector, VinilosNavHost crea el ViewModel
     activate VM
     VM-)P: uiState = Cargando
-    VM->>R: obtenerColeccionistas()
+    VM->>R: getCollectors()
     activate R
-    R->>SA: llamar { api.getCollectors() }
+    R->>SA: call { api.getCollectors() }
     activate SA
     SA->>B: GET /collectors
     alt respuesta 200
         B-->>SA: lista de CollectorDto
         SA-->>R: Result.success(dtos)
         R-->>VM: Result.success(coleccionistas)
-        VM-)P: uiState = Exito(coleccionistas) o Vacio
+        VM-)P: uiState = Success(coleccionistas) o Empty
     else sin conexión, error 4xx/5xx o JSON ilegible
         B--xSA: falla
-        SA-->>R: Result.failure(ErrorDeCarga)
-        R-->>VM: Result.failure(ErrorDeCarga)
+        SA-->>R: Result.failure(LoadError)
+        R-->>VM: Result.failure(LoadError)
         VM-)P: uiState = Error
     end
     deactivate SA
@@ -375,7 +375,7 @@ sequenceDiagram
     deactivate VM
     opt el usuario pulsa "Reintentar"
         U->>P: Reintentar
-        P->>VM: reintentar()
+        P->>VM: retry()
         Note over VM: repite desde el paso 1
     end
 ```

@@ -14,7 +14,7 @@ A las tecnologías del Sprint 1 se suman **Room 2.8.5** y **KSP 2.3.10**. Con el
 |---|---|---|
 | Músico o banda (HU04) | Son dos recursos: `GET /musicians/{id}` y `GET /bands/{id}` | El listado (HU03) ya conoce el tipo (`ArtistType`); la navegación pasa el id y el tipo, y el repositorio elige el endpoint |
 | Premios (HU04) | Los recursos del artista traen `performerPrizes` solo con id y fecha | Si el artista tiene alguna, el repositorio consulta `GET /performerprizes` y cruza el id de cada premiación para obtener el nombre y la organización del premio. Todo va en una sola llamada al adaptador: si falla la de premiaciones, falla el detalle, porque "Sin premios" sería falso |
-| Favoritos (HU10) | Se agregan con `POST /collectors/{id}/musicians/{musicianId}` o `/bands/{bandId}`; la lista sale de `GET /collectors/{id}/performers`. No comprueba si ya era favorito | La app consulta primero si el artista ya es favorito y, si lo es, muestra "Ya es favorito" sin ofrecer agregarlo. Si el `POST` responde 404, el repositorio señala `ArtistaNoDisponible` |
+| Favoritos (HU10) | Se agregan con `POST /collectors/{id}/musicians/{musicianId}` o `/bands/{bandId}`; la lista sale de `GET /collectors/{id}/performers`. No comprueba si ya era favorito | La app consulta primero si el artista ya es favorito y, si lo es, muestra "Ya es favorito" sin ofrecer agregarlo. Si el `POST` responde 404, el repositorio señala `ArtistNotAvailable` |
 | Quitar favorito | `DELETE` responde 204 pero **no elimina** el favorito (defecto del backend) | HU10 solo agrega; no se ofrece quitar. Se registra como issue del backend, no de la app |
 | Crear álbum (HU07) | `POST /albums` responde 200 con el álbum; datos inválidos responden 400. Género y disquera son valores fijos | La app valida los campos obligatorios y la URL de la portada antes de enviar y limita género (Classical, Salsa, Rock, Folk) y disquera (Sony Music, EMI, Discos Fuentes, Elektra, Fania Records) a listas desplegables. El álbum que devuelve el backend se guarda de inmediato en Room, para que el catálogo lo muestre sin esperar `GET /albums` |
 | Consultas sin conexión (Room) | El backend desplegado se duerme, y la app corta cada consulta a los 10 s, así que la primera apertura podía terminar en error | Cada pantalla de lectura pide primero lo guardado y después consulta el backend. Si la consulta sale bien, lo guardado queda igual a la respuesta, así que un registro borrado en el backend desaparece. Si falla, se conserva lo guardado con un aviso breve ("No pudimos actualizar el catálogo", y su equivalente en el detalle de artista); la pantalla de error queda solo para cuando no hay nada guardado. El orden se sigue calculando en Kotlin, porque SQLite no ignora tildes. Si la base local falla, la pantalla sigue solo con la red |
@@ -22,7 +22,7 @@ A las tecnologías del Sprint 1 se suman **Room 2.8.5** y **KSP 2.3.10**. Con el
 | Esquema de la caché | No aplica | La base es una caché que la siguiente consulta vuelve a llenar, así que un cambio de esquema la borra en lugar de migrar datos (`fallbackToDestructiveMigration`). Va en la versión 2 y exporta su esquema en `app/schemas/` |
 | Escribir solo lo que cambió | Cada respuesta `GET` trae una cabecera `ETag` | Cada repositorio recuerda en memoria las filas que escribió en cada tabla (`CopiaTabla`) y la `ETag` de cada consulta (`Versiones`). Con la misma versión no compara ni escribe; si el contenido cambió, guarda solo las filas nuevas o modificadas y borra las que ya no llegan, todo en una transacción por consulta. Sin saber qué hay guardado (al abrir la app o tras un fallo de escritura), reemplaza la tabla entera. Toda escritura pasa por un único punto protegido con un `Mutex` |
 | Caché HTTP | Responde 304 sin cuerpo si la `ETag` no cambió | El cliente de red guarda las respuestas en `cacheDir/http` (10 MiB) y un interceptor las revalida siempre (`max-age=0`): una consulta repetida envía `If-None-Match` y, si nada cambió, el backend responde 304. Sin conexión la consulta falla como antes y cada pantalla muestra lo que guardó Room. Sin carpeta de caché (pruebas), el cliente no guarda nada |
-| Errores del servidor | Un recurso inexistente responde 404 | El `ServiceAdapter` traduce los fallos a `ErrorDeCarga` y, para un 404, a `RecursoNoEncontrado` (que sigue siendo un `ErrorDeCarga`). Cada repositorio decide qué hace con él: `AlbumRepository` lo vuelve `AlbumNoDisponible` (HU02) y `FavoriteRepository`, `ArtistaNoDisponible` (HU10) |
+| Errores del servidor | Un recurso inexistente responde 404 | El `ServiceAdapter` traduce los fallos a `LoadError` y, para un 404, a `ResourceNotFound` (que sigue siendo un `LoadError`). Cada repositorio decide qué hace con él: `AlbumRepository` lo vuelve `AlbumNotAvailable` (HU02) y `FavoriteRepository`, `ArtistNotAvailable` (HU10) |
 | Imágenes sin conexión | Las portadas y fotos vienen de servidores externos al backend | Room guarda solo la URL. Las imágenes quedan en la caché de disco de Coil (`image_cache`, 2 % del espacio disponible), que `VinilosApplication` declara como `ImageLoaderFactory`: sin conexión se ven las ya descargadas y las demás muestran la imagen genérica. Es una carpeta distinta de la caché HTTP, porque OkHttp y Coil no pueden compartirla |
 
 ### Diagrama de componentes
@@ -52,9 +52,9 @@ flowchart TB
             R_ART["«component»<br/>ArtistRepository"]
             I_SA(("Acceso al backend"))
             D_ALB["«component»<br/>AlbumDao"]
-            D_COL["«component»<br/>ColeccionistaDao"]
-            D_FAV["«component»<br/>FavoritoDao"]
-            D_ART["«component»<br/>ArtistaDao"]
+            D_COL["«component»<br/>CollectorDao"]
+            D_FAV["«component»<br/>FavoriteDao"]
+            D_ART["«component»<br/>ArtistDao"]
             SA["«component»<br/>ServiceAdapter"]
             DB_LOCAL[("«database»<br/>VinilosDb (Room)")]
             CACHE_HTTP[("«database»<br/>Caché HTTP")]
@@ -98,13 +98,13 @@ flowchart TB
 
 | Entidad | Historias | View | ViewModel | Model | Estado |
 |---|---|---|---|---|---|
-| Coleccionistas | HU00 | `PantallaIngreso`, `PantallaColeccionistas`, `PantallaInicio` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors`; selector guardado con `ColeccionistaDao` (Room) | En `develop` |
-| Coleccionistas | HU10 | Botón de favorito en `PantallaDetalleArtista` | `FavoritoViewModel` | `FavoriteRepository` → `GET /collectors/{id}/performers`, `POST /collectors/{id}/musicians/{musicianId}` y `/bands/{bandId}`; favoritos guardados con `FavoritoDao` (Room) | En `develop` |
-| Álbumes | HU01, HU02 | `PantallaCatalogo`, `PantallaDetalleAlbum` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}`; catálogo y detalles guardados con `AlbumDao` (Room) | En `develop` |
-| Álbumes | HU07 | `PantallaCrearAlbum` | `CrearAlbumViewModel` | `AlbumRepository` → `POST /albums` | En `develop` |
-| Artistas | HU03 | `PantallaArtistas` | `ArtistsViewModel` | `ArtistRepository` → `GET /musicians`, `GET /bands`; listado guardado con `ArtistaDao` (Room) | En `develop` |
-| Artistas | HU04 | `PantallaDetalleArtista` | `ArtistaDetalleViewModel` | `ArtistRepository` → `GET /musicians/{id}`, `GET /bands/{id}`, `GET /performerprizes`; detalle guardado con `ArtistaDao` (Room) | En `develop` |
-| Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost`, `Rutas` | Sesión: `SessionViewModel` | `ServiceAdapter` | En `develop` |
+| Coleccionistas | HU00 | `EntryScreen`, `CollectorsScreen`, `HomeScreen` | `CollectorsViewModel` | `CollectorRepository` → `GET /collectors`; selector guardado con `CollectorDao` (Room) | En `develop` |
+| Coleccionistas | HU10 | Botón de favorito en `ArtistDetailScreen` | `FavoriteViewModel` | `FavoriteRepository` → `GET /collectors/{id}/performers`, `POST /collectors/{id}/musicians/{musicianId}` y `/bands/{bandId}`; favoritos guardados con `FavoriteDao` (Room) | En `develop` |
+| Álbumes | HU01, HU02 | `CatalogScreen`, `AlbumDetailScreen` | `AlbumsViewModel`, `AlbumViewModel` | `AlbumRepository` → `GET /albums`, `GET /albums/{id}`; catálogo y detalles guardados con `AlbumDao` (Room) | En `develop` |
+| Álbumes | HU07 | `CreateAlbumScreen` | `CreateAlbumViewModel` | `AlbumRepository` → `POST /albums` | En `develop` |
+| Artistas | HU03 | `ArtistsScreen` | `ArtistsViewModel` | `ArtistRepository` → `GET /musicians`, `GET /bands`; listado guardado con `ArtistDao` (Room) | En `develop` |
+| Artistas | HU04 | `ArtistDetailScreen` | `ArtistDetailViewModel` | `ArtistRepository` → `GET /musicians/{id}`, `GET /bands/{id}`, `GET /performerprizes`; detalle guardado con `ArtistDao` (Room) | En `develop` |
+| Compartidos | — | Navegación: `MainActivity`, `VinilosNavHost`, `Routes` | Sesión: `SessionViewModel` | `ServiceAdapter` | En `develop` |
 
 ### Diagrama de paquetes
 
@@ -145,11 +145,11 @@ Como en el Sprint 1, se omiten las dependencias que no aportan a la lectura: tod
 | Paquete | Contenido nuevo del sprint |
 |---|---|
 | `ui` | Subpaquetes `artistas` (ahora también el detalle del artista y el botón de favorito) y `crear` (formulario de álbum nuevo). |
-| `viewmodel` | `ArtistaDetalleViewModel`, `FavoritoViewModel` y `CrearAlbumViewModel`, con su estado (`ArtistaDetalleUiState`, `FavoritoUiState` y `CrearAlbumUiState`). |
-| `data.repository` | Cada repositorio es una interfaz con su `*RepositoryImpl`. Se suma `FavoriteRepository` (HU10), y `ArtistRepository`, `CollectorRepository` y `AlbumRepository` se amplían con las consultas guardadas. `CopiaTabla` y `Versiones` llevan la cuenta de lo último escrito; `OrdenAlbumes` ordena sin distinguir tildes. |
-| `data.remote` | `ArtistApi` (con `performerprizes`), `CollectorApi` (favoritos) y los DTO de artista, premiación, creación de álbum y favoritos. `ConVersion` lleva la `ETag` de cada respuesta y `AgenteDeUsuarioInterceptor` identifica a la app. `ServiceAdapter` suma la caché HTTP y `RecursoNoEncontrado`. |
-| `data.local` (nuevo) | Caché con Room: seis entidades (`AlbumEntity`, `AlbumDetalleEntity`, `ColeccionistaEntity`, `ArtistaEntity`, `ArtistaDetalleEntity` y `FavoritoEntity`), cuatro DAO (`AlbumDao`, `ColeccionistaDao`, `ArtistaDao` y `FavoritoDao`), `VinilosDb`, `Conversores` (listas guardadas como JSON) y `CambiosDeTabla` (qué escribir en cada tabla). El esquema se exporta en `app/schemas/`. |
-| `data.model` | `ArtistaDetalle` con `IntegranteArtista`, `AlbumArtista` y `PremioArtista`; `AlbumNuevo` y las listas de géneros y disqueras (`OpcionesAlbum`). |
+| `viewmodel` | `ArtistDetailViewModel`, `FavoriteViewModel` y `CreateAlbumViewModel`, con su estado (`ArtistDetailUiState`, `FavoriteUiState` y `CreateAlbumUiState`). |
+| `data.repository` | Cada repositorio es una interfaz con su `*RepositoryImpl`. Se suma `FavoriteRepository` (HU10), y `ArtistRepository`, `CollectorRepository` y `AlbumRepository` se amplían con las consultas guardadas. `CopiaTabla` y `Versiones` llevan la cuenta de lo último escrito; `ordenCatalogo` (en `AlbumOrder.kt`) ordena sin distinguir tildes. |
+| `data.remote` | `ArtistApi` (con `performerprizes`), `CollectorApi` (favoritos) y los DTO de artista, premiación, creación de álbum y favoritos. `ConVersion` lleva la `ETag` de cada respuesta y `UserAgentInterceptor` identifica a la app. `ServiceAdapter` suma la caché HTTP y `ResourceNotFound`. |
+| `data.local` (nuevo) | Caché con Room: seis entidades (`AlbumEntity`, `AlbumDetailEntity`, `CollectorEntity`, `ArtistEntity`, `ArtistDetailEntity` y `FavoriteEntity`), cuatro DAO (`AlbumDao`, `CollectorDao`, `ArtistDao` y `FavoriteDao`), `VinilosDb`, `Conversores` (listas guardadas como JSON) y `TableChanges` (qué escribir en cada tabla). El esquema se exporta en `app/schemas/`. |
+| `data.model` | `ArtistDetail` con `ArtistMember`, `ArtistAlbum` y `ArtistPrize`; `NewAlbum` y las listas de géneros y disqueras (`GenerosAlbum` y `DisquerasAlbum`, en `AlbumOptions.kt`). |
 
 ### Diagramas de clases
 
@@ -157,7 +157,7 @@ Los diagramas muestran las clases nuevas de cada historia. La base común (`AppC
 
 #### Detalle de artista (HU04)
 
-Sigue el patrón del detalle de álbum (HU02), con una diferencia: no tiene un estado propio para el 404. Un `RecursoNoEncontrado` lleva a `Error` aunque haya un detalle guardado, porque el artista ya no existe. La novedad es que el repositorio combina el recurso del artista con las premiaciones, que solo consulta si el artista tiene alguna.
+Sigue el patrón del detalle de álbum (HU02), con una diferencia: no tiene un estado propio para el 404. Un `ResourceNotFound` lleva a `Error` aunque haya un detalle guardado, porque el artista ya no existe. La novedad es que el repositorio combina el recurso del artista con las premiaciones, que solo consulta si el artista tiene alguna.
 
 ```mermaid
 classDiagram
@@ -165,40 +165,40 @@ classDiagram
     class ViewModel["androidx.lifecycle.ViewModel"] {
         <<abstract>>
     }
-    class ArtistaDetalleViewModel {
-        +uiState: StateFlow~ArtistaDetalleUiState~
-        +reintentar() Unit
+    class ArtistDetailViewModel {
+        +uiState: StateFlow~ArtistDetailUiState~
+        +retry() Unit
         +avisoMostrado() Unit
         -cargar() Unit
     }
-    class ArtistaDetalleUiState {
+    class ArtistDetailUiState {
         <<interface>>
     }
-    class AuCargando["ArtistaDetalleUiState.Cargando"] {
+    class AuCargando["ArtistDetailUiState.Cargando"] {
         <<object>>
     }
-    class AuExito["ArtistaDetalleUiState.Exito"] {
+    class AuExito["ArtistDetailUiState.Success"] {
         <<dataclass>>
         +actualizando: Boolean
         +errorAlActualizar: Boolean
     }
-    class AuError["ArtistaDetalleUiState.Error"] {
+    class AuError["ArtistDetailUiState.Error"] {
         <<object>>
     }
     class ArtistRepository {
         <<interface>>
-        +obtenerDetalle(tipo: ArtistType, id: Int) Result~ArtistaDetalle~
-        +obtenerDetalleGuardado(tipo: ArtistType, id: Int) ArtistaDetalle?
+        +getDetail(tipo: ArtistType, id: Int) Result~ArtistDetail~
+        +getCachedDetail(tipo: ArtistType, id: Int) ArtistDetail?
     }
     class ArtistRepositoryImpl
     class ServiceAdapter
     class ArtistApi {
         <<interface>>
-        +getMusician(id: Int) Response~ArtistaDetalleDto~
-        +getBand(id: Int) Response~ArtistaDetalleDto~
-        +getPerformerPrizes() Response~List~PremiacionDto~~
+        +getMusician(id: Int) Response~ArtistDetailDto~
+        +getBand(id: Int) Response~ArtistDetailDto~
+        +getPerformerPrizes() Response~List~AwardDto~~
     }
-    class ArtistaDetalle {
+    class ArtistDetail {
         <<dataclass>>
         +id: Int
         +nombre: String
@@ -207,38 +207,38 @@ classDiagram
         +tipo: ArtistType
         +fecha: String?
     }
-    class IntegranteArtista {
+    class ArtistMember {
         <<dataclass>>
     }
-    class AlbumArtista {
+    class ArtistAlbum {
         <<dataclass>>
     }
-    class PremioArtista {
+    class ArtistPrize {
         <<dataclass>>
         +nombre: String
         +organizacion: String
         +fecha: String?
     }
 
-    ViewModel <|-- ArtistaDetalleViewModel
-    ArtistaDetalleViewModel ..> ArtistaDetalleUiState : «create»
-    ArtistaDetalleUiState <|.. AuCargando
-    ArtistaDetalleUiState <|.. AuExito
-    ArtistaDetalleUiState <|.. AuError
-    AuExito --> "1" ArtistaDetalle : +detalle
-    ArtistaDetalleViewModel --> "1" ArtistRepository : -repositorio
+    ViewModel <|-- ArtistDetailViewModel
+    ArtistDetailViewModel ..> ArtistDetailUiState : «create»
+    ArtistDetailUiState <|.. AuCargando
+    ArtistDetailUiState <|.. AuExito
+    ArtistDetailUiState <|.. AuError
+    AuExito --> "1" ArtistDetail : +detalle
+    ArtistDetailViewModel --> "1" ArtistRepository : -repositorio
     ArtistRepository <|.. ArtistRepositoryImpl
     ArtistRepositoryImpl --> "1" ServiceAdapter : -adaptador
     ArtistRepositoryImpl --> "1" ArtistApi : -api
-    ArtistRepositoryImpl ..> ArtistaDetalle : «create»
-    ArtistaDetalle *-- "0..*" IntegranteArtista : +integrantes
-    ArtistaDetalle *-- "0..*" AlbumArtista : +albumes
-    ArtistaDetalle *-- "0..*" PremioArtista : +premios
+    ArtistRepositoryImpl ..> ArtistDetail : «create»
+    ArtistDetail *-- "0..*" ArtistMember : +integrantes
+    ArtistDetail *-- "0..*" ArtistAlbum : +albumes
+    ArtistDetail *-- "0..*" ArtistPrize : +premios
 ```
 
 #### Crear álbum (HU07)
 
-Es la primera escritura de la app. El `ViewModel` guarda el formulario como un solo estado (`CrearAlbumUiState`), valida los campos obligatorios y la URL de la portada antes de enviarlo (`validarAlbum` devuelve el error de cada campo) y publica el resultado en `envio`. Si el servidor falla, el formulario se conserva.
+Es la primera escritura de la app. El `ViewModel` guarda el formulario como un solo estado (`CreateAlbumUiState`), valida los campos obligatorios y la URL de la portada antes de enviarlo (`validarAlbum` devuelve el error de cada campo) y publica el resultado en `envio`. Si el servidor falla, el formulario se conserva.
 
 ```mermaid
 classDiagram
@@ -246,8 +246,8 @@ classDiagram
     class ViewModel["androidx.lifecycle.ViewModel"] {
         <<abstract>>
     }
-    class CrearAlbumViewModel {
-        +uiState: StateFlow~CrearAlbumUiState~
+    class CreateAlbumViewModel {
+        +uiState: StateFlow~CreateAlbumUiState~
         +cambiarNombre(valor: String) Unit
         +cambiarPortada(valor: String) Unit
         +cambiarFecha(millis: Long) Unit
@@ -256,7 +256,7 @@ classDiagram
         +cambiarDescripcion(valor: String) Unit
         +crear() Unit
     }
-    class CrearAlbumUiState {
+    class CreateAlbumUiState {
         <<dataclass>>
         +nombre: String
         +portada: String
@@ -284,7 +284,7 @@ classDiagram
     class EaFallido["EnvioAlbum.Fallido"] {
         <<object>>
     }
-    class CampoAlbum {
+    class AlbumField {
         <<enumeration>>
         Nombre
         Portada
@@ -293,12 +293,12 @@ classDiagram
         Disquera
         Descripcion
     }
-    class ErrorCampo {
+    class FieldError {
         <<enumeration>>
         Obligatorio
         UrlInvalida
     }
-    class AlbumNuevo {
+    class NewAlbum {
         <<dataclass>>
         +nombre: String
         +portada: String
@@ -309,38 +309,38 @@ classDiagram
     }
     class AlbumRepository {
         <<interface>>
-        +crearAlbum(album: AlbumNuevo) Result~Int~
+        +createAlbum(album: NewAlbum) Result~Int~
     }
     class AlbumRepositoryImpl
     class ServiceAdapter
     class AlbumApi {
         <<interface>>
-        +crearAlbum(album: CrearAlbumDto) AlbumDto
+        +createAlbum(album: CreateAlbumDto) AlbumDto
     }
-    class CrearAlbumDto {
+    class CreateAlbumDto {
         <<DTO>>
     }
 
-    ViewModel <|-- CrearAlbumViewModel
-    CrearAlbumViewModel ..> CrearAlbumUiState : «create»
-    CrearAlbumUiState --> "1" EnvioAlbum : +envio
+    ViewModel <|-- CreateAlbumViewModel
+    CreateAlbumViewModel ..> CreateAlbumUiState : «create»
+    CreateAlbumUiState --> "1" EnvioAlbum : +envio
     EnvioAlbum <|.. EaEditando
     EnvioAlbum <|.. EaEnviando
     EnvioAlbum <|.. EaCreado
     EnvioAlbum <|.. EaFallido
-    CrearAlbumUiState --> "0..*" CampoAlbum : +errores
-    CrearAlbumUiState --> "0..*" ErrorCampo : +errores
-    CrearAlbumViewModel ..> AlbumNuevo : «create»
-    CrearAlbumViewModel --> "1" AlbumRepository : -repositorio
+    CreateAlbumUiState --> "0..*" AlbumField : +errores
+    CreateAlbumUiState --> "0..*" FieldError : +errores
+    CreateAlbumViewModel ..> NewAlbum : «create»
+    CreateAlbumViewModel --> "1" AlbumRepository : -repositorio
     AlbumRepository <|.. AlbumRepositoryImpl
     AlbumRepositoryImpl --> "1" ServiceAdapter : -adaptador
     AlbumRepositoryImpl --> "1" AlbumApi : -api
-    AlbumApi ..> CrearAlbumDto : «use»
+    AlbumApi ..> CreateAlbumDto : «use»
 ```
 
 #### Agregar artistas favoritos (HU10)
 
-El `FavoritoViewModel` pertenece al detalle del artista y recibe el id del coleccionista, el del artista y su tipo. Al abrirlo comprueba si el artista ya es favorito, porque el backend no evita duplicados, y después solo permite agregarlo. No existe un estado para quitar, por el defecto del `DELETE` del backend. Si el artista ya no existe (404), el estado es `NoDisponible`.
+El `FavoriteViewModel` pertenece al detalle del artista y recibe el id del coleccionista, el del artista y su tipo. Al abrirlo comprueba si el artista ya es favorito, porque el backend no evita duplicados, y después solo permite agregarlo. No existe un estado para quitar, por el defecto del `DELETE` del backend. Si el artista ya no existe (404), el estado es `NotAvailable`.
 
 ```mermaid
 classDiagram
@@ -349,46 +349,46 @@ classDiagram
         <<abstract>>
     }
     class Exception["kotlin.Exception"]
-    class FavoritoViewModel {
-        +uiState: StateFlow~FavoritoUiState~
-        +agregarFavorito() Unit
-        +reintentarComprobacion() Unit
+    class FavoriteViewModel {
+        +uiState: StateFlow~FavoriteUiState~
+        +addFavorite() Unit
+        +retryCheck() Unit
         +confirmacionMostrada() Unit
         -comprobar() Unit
     }
-    class FavoritoUiState {
+    class FavoriteUiState {
         <<interface>>
     }
-    class FvComprobando["FavoritoUiState.Comprobando"] {
+    class FvComprobando["FavoriteUiState.Comprobando"] {
         <<object>>
     }
-    class FvErrorComprobacion["FavoritoUiState.ErrorComprobacion"] {
+    class FvErrorComprobacion["FavoriteUiState.ErrorComprobacion"] {
         <<object>>
     }
-    class FvNoFavorito["FavoritoUiState.NoFavorito"] {
+    class FvNoFavorito["FavoriteUiState.NoFavorito"] {
         <<object>>
     }
-    class FvGuardando["FavoritoUiState.Guardando"] {
+    class FvGuardando["FavoriteUiState.Guardando"] {
         <<object>>
     }
-    class FvFavorito["FavoritoUiState.Favorito"] {
+    class FvFavorito["FavoriteUiState.Favorito"] {
         <<dataclass>>
         +mostrarConfirmacion: Boolean
     }
-    class FvErrorGuardado["FavoritoUiState.ErrorGuardado"] {
+    class FvErrorGuardado["FavoriteUiState.ErrorGuardado"] {
         <<object>>
     }
-    class FvNoDisponible["FavoritoUiState.NoDisponible"] {
+    class FvNoDisponible["FavoriteUiState.NotAvailable"] {
         <<object>>
     }
     class FavoriteRepository {
         <<interface>>
         +esFavorito(collectorId: Int, artistId: Int) Result~Boolean~
-        +agregarFavorito(collectorId: Int, artistId: Int, tipo: ArtistType) Result~Unit~
+        +addFavorite(collectorId: Int, artistId: Int, tipo: ArtistType) Result~Unit~
         +esFavoritoGuardado(collectorId: Int, artistId: Int) Boolean
     }
     class FavoriteRepositoryImpl
-    class ArtistaNoDisponible
+    class ArtistNotAvailable
     class ServiceAdapter
     class CollectorApi {
         <<interface>>
@@ -397,26 +397,26 @@ classDiagram
         +addFavoriteBand(collectorId: Int, bandId: Int) PerformerDto
     }
 
-    ViewModel <|-- FavoritoViewModel
-    Exception <|-- ArtistaNoDisponible
-    FavoritoViewModel ..> FavoritoUiState : «create»
-    FavoritoUiState <|.. FvComprobando
-    FavoritoUiState <|.. FvErrorComprobacion
-    FavoritoUiState <|.. FvNoFavorito
-    FavoritoUiState <|.. FvGuardando
-    FavoritoUiState <|.. FvFavorito
-    FavoritoUiState <|.. FvErrorGuardado
-    FavoritoUiState <|.. FvNoDisponible
-    FavoritoViewModel --> "1" FavoriteRepository : -repositorio
+    ViewModel <|-- FavoriteViewModel
+    Exception <|-- ArtistNotAvailable
+    FavoriteViewModel ..> FavoriteUiState : «create»
+    FavoriteUiState <|.. FvComprobando
+    FavoriteUiState <|.. FvErrorComprobacion
+    FavoriteUiState <|.. FvNoFavorito
+    FavoriteUiState <|.. FvGuardando
+    FavoriteUiState <|.. FvFavorito
+    FavoriteUiState <|.. FvErrorGuardado
+    FavoriteUiState <|.. FvNoDisponible
+    FavoriteViewModel --> "1" FavoriteRepository : -repositorio
     FavoriteRepository <|.. FavoriteRepositoryImpl
     FavoriteRepositoryImpl --> "1" ServiceAdapter : -adaptador
     FavoriteRepositoryImpl --> "1" CollectorApi : -api
-    FavoriteRepositoryImpl ..> ArtistaNoDisponible : «create»
+    FavoriteRepositoryImpl ..> ArtistNotAvailable : «create»
 ```
 
 #### Consultas sin conexión (Room)
 
-La caché no cambia las pantallas: lo guardado se muestra con los mismos estados que ya usaba deslizar para actualizar (`Exito` con `actualizando` o con `errorAlActualizar`). Los `ViewModel` solo cambian su carga inicial, que primero pide lo guardado al repositorio. Cada repositorio recibe su DAO como dependencia opcional (multiplicidad `0..1`): sin él se comporta como si no hubiera caché, que es lo que usan las pruebas sin `Context`. `VinilosApplication` crea la base en `onCreate` y entrega los cuatro DAO y la carpeta de la caché HTTP a `AppContainer`, que construye una sola vez el `ServiceAdapter` y los repositorios.
+La caché no cambia las pantallas: lo guardado se muestra con los mismos estados que ya usaba deslizar para actualizar (`Success` con `actualizando` o con `errorAlActualizar`). Los `ViewModel` solo cambian su carga inicial, que primero pide lo guardado al repositorio. Cada repositorio recibe su DAO como dependencia opcional (multiplicidad `0..1`): sin él se comporta como si no hubiera caché, que es lo que usan las pruebas sin `Context`. `VinilosApplication` crea la base en `onCreate` y entrega los cuatro DAO y la carpeta de la caché HTTP a `AppContainer`, que construye una sola vez el `ServiceAdapter` y los repositorios.
 
 El diagrama muestra el caso del catálogo y los detalles de álbum, el más completo; los otros tres repositorios (`ArtistRepositoryImpl`, `CollectorRepositoryImpl` y `FavoriteRepositoryImpl`) siguen el mismo patrón con su propio DAO, y la tabla de abajo resume qué guarda cada uno.
 
@@ -436,10 +436,10 @@ classDiagram
     }
     class AlbumRepository {
         <<interface>>
-        +obtenerAlbumes() Result~List~AlbumResumen~~
-        +obtenerAlbumesGuardados() List~AlbumResumen~
-        +obtenerAlbum(id: Int) Result~Album~
-        +obtenerAlbumGuardado(id: Int) Album?
+        +getAlbums() Result~List~AlbumSummary~~
+        +getCachedAlbums() List~AlbumSummary~
+        +getAlbum(id: Int) Result~Album~
+        +getCachedAlbum(id: Int) Album?
     }
     class AlbumRepositoryImpl {
         -dispatcher: CoroutineDispatcher
@@ -450,8 +450,8 @@ classDiagram
     class CopiaTabla {
         <<internal>>
         +completa: Boolean
-        +cambiosPara(nuevas: List) CambiosDeTabla
-        +aplicar(cambios: CambiosDeTabla) Unit
+        +cambiosPara(nuevas: List) TableChanges
+        +aplicar(cambios: TableChanges) Unit
         +descartar() Unit
     }
     class Versiones {
@@ -459,17 +459,17 @@ classDiagram
         +igual(consulta, version: String?) Boolean
         +anotar(consulta, version: String?) Unit
     }
-    class CambiosDeTabla {
+    class TableChanges {
         <<dataclass>>
         +reemplazarTodo: Boolean
-        +guardar: List
+        +save: List
         +borrar: List
     }
     class AlbumDao {
         <<abstract>>
         +todos() List~AlbumEntity~
-        +detalle(id: Int) AlbumDetalleEntity?
-        +aplicarCatalogo(albumes: CambiosDeTabla, detalles: CambiosDeTabla) Unit
+        +detalle(id: Int) AlbumDetailEntity?
+        +aplicarCatalogo(albumes: TableChanges, detalles: TableChanges) Unit
         +borrarAlbum(id: Int) Unit
     }
     class AlbumEntity {
@@ -481,24 +481,24 @@ classDiagram
         +artista: String
         +anio: String?
     }
-    class AlbumDetalleEntity {
+    class AlbumDetailEntity {
         <<entity>>
         +id: Int
         +nombre: String
-        +canciones: List~Cancion~
-        +artistas: List~Artista~
-        +comentarios: List~Comentario~
+        +canciones: List~Track~
+        +artistas: List~Performer~
+        +comentarios: List~Comment~
     }
     class VinilosDb {
         <<abstract>>
         +albumDao() AlbumDao
-        +coleccionistaDao() ColeccionistaDao
-        +artistaDao() ArtistaDao
-        +favoritoDao() FavoritoDao
+        +coleccionistaDao() CollectorDao
+        +artistaDao() ArtistDao
+        +favoritoDao() FavoriteDao
         +crear(context: Context)$ VinilosDb
     }
     class ServiceAdapter {
-        +llamar(bloque) Result~T~
+        +call(bloque) Result~T~
         +clientePorDefecto(carpetaCache: File?)$ OkHttpClient
     }
     class ConVersion {
@@ -506,15 +506,15 @@ classDiagram
         +valor: Any
         +version: String?
     }
-    class RecursoNoEncontrado
-    class ErrorDeCarga
+    class ResourceNotFound
+    class LoadError
     class VinilosApplication
     class AppContainer
-    class AlbumResumen
+    class AlbumSummary
 
     ViewModel <|-- AlbumsViewModel
     RoomDatabase <|-- VinilosDb
-    ErrorDeCarga <|-- RecursoNoEncontrado
+    LoadError <|-- ResourceNotFound
     AlbumsViewModel --> "1" AlbumRepository : -repositorio
     AlbumRepository <|.. AlbumRepositoryImpl
     AlbumRepositoryImpl --> "1" ServiceAdapter : -adaptador
@@ -522,12 +522,12 @@ classDiagram
     AlbumRepositoryImpl --> "2" CopiaTabla : -copias
     AlbumRepositoryImpl --> "1" Versiones : -versionesDetalle
     AlbumRepositoryImpl ..> ConVersion : «use»
-    AlbumRepositoryImpl ..> AlbumResumen : «create»
-    CopiaTabla ..> CambiosDeTabla : «create»
+    AlbumRepositoryImpl ..> AlbumSummary : «create»
+    CopiaTabla ..> TableChanges : «create»
     AlbumDao ..> AlbumEntity : «use»
-    AlbumDao ..> AlbumDetalleEntity : «use»
-    AlbumDao ..> CambiosDeTabla : «use»
-    ServiceAdapter ..> RecursoNoEncontrado : «create»
+    AlbumDao ..> AlbumDetailEntity : «use»
+    AlbumDao ..> TableChanges : «use»
+    ServiceAdapter ..> ResourceNotFound : «create»
     VinilosDb ..> AlbumDao : «create»
     VinilosApplication ..> VinilosDb : «create»
     VinilosApplication --> "1" AppContainer : +container
@@ -550,8 +550,8 @@ Muestra la primera escritura de la app con el formulario de crear álbum (HU07).
 sequenceDiagram
     autonumber
     actor U as Coleccionista
-    participant P as :PantallaCrearAlbum
-    participant VM as :CrearAlbumViewModel
+    participant P as :CreateAlbumScreen
+    participant VM as :CreateAlbumViewModel
     participant R as :AlbumRepositoryImpl
     participant SA as :ServiceAdapter
     participant B as :BackVynils
@@ -563,22 +563,22 @@ sequenceDiagram
         VM-)P: uiState = errores por campo, envio = Editando
     else formulario válido
         VM-)P: uiState = envio Enviando
-        VM->>R: crearAlbum(álbumNuevo)
+        VM->>R: createAlbum(álbumNuevo)
         activate R
-        R->>SA: llamar { api.crearAlbum(cuerpo) }
+        R->>SA: call { api.createAlbum(cuerpo) }
         activate SA
         SA->>B: POST /albums
         alt respuesta 200
             B-->>SA: AlbumDto con id
             SA-->>R: Result.success(dto)
-            R->>R: guardar el álbum creado en Room
+            R->>R: save el álbum creado en Room
             R-->>VM: Result.success(id)
             VM-)P: uiState = envio Creado(id)
             Note over P: navega al catálogo, donde el álbum aparece marcado como nuevo
         else error 400, sin conexión o error del servidor
             B--xSA: falla
-            SA-->>R: Result.failure(ErrorDeCarga)
-            R-->>VM: Result.failure(ErrorDeCarga)
+            SA-->>R: Result.failure(LoadError)
+            R-->>VM: Result.failure(LoadError)
             VM-)P: uiState = envio Fallido (se conserva el formulario)
         end
         deactivate SA
@@ -593,7 +593,7 @@ La apertura del catálogo primero lee lo guardado y después consulta el backend
 sequenceDiagram
     autonumber
     actor U as Usuario
-    participant P as :PantallaCatalogo
+    participant P as :CatalogScreen
     participant VM as :AlbumsViewModel
     participant R as :AlbumRepositoryImpl
     participant D as :AlbumDao
@@ -604,18 +604,18 @@ sequenceDiagram
     P->>VM: cargar()
     activate VM
     VM-)P: uiState = Cargando
-    VM->>R: obtenerAlbumesGuardados()
+    VM->>R: getCachedAlbums()
     activate R
     R->>D: todos()
     D-->>R: álbumes guardados
     R-->>VM: álbumes guardados, ordenados
     deactivate R
     opt hay álbumes guardados
-        VM-)P: uiState = Exito(guardados, actualizando)
+        VM-)P: uiState = Success(guardados, actualizando)
     end
-    VM->>R: obtenerAlbumes()
+    VM->>R: getAlbums()
     activate R
-    R->>SA: llamar { api.obtenerAlbumes() }
+    R->>SA: call { api.getAlbums() }
     activate SA
     SA->>B: GET /albums (If-None-Match si hay respuesta en la caché HTTP)
     alt respuesta 200 o 304
@@ -630,13 +630,13 @@ sequenceDiagram
             end
         end
         R-->>VM: Result.success(álbumes)
-        VM-)P: uiState = Exito(álbumes) o Vacio
+        VM-)P: uiState = Success(álbumes) o Empty
     else sin conexión, backend dormido o error del servidor
         B--xSA: falla
-        SA-->>R: Result.failure(ErrorDeCarga)
-        R-->>VM: Result.failure(ErrorDeCarga)
+        SA-->>R: Result.failure(LoadError)
+        R-->>VM: Result.failure(LoadError)
         alt había álbumes guardados
-            VM-)P: uiState = Exito(guardados, errorAlActualizar)
+            VM-)P: uiState = Success(guardados, errorAlActualizar)
             Note over P: aviso "No pudimos actualizar el catálogo"
         else no había nada guardado
             VM-)P: uiState = Error

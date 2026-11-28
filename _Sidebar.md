@@ -44,6 +44,8 @@
 
 - [Sprint 3](Sprint-3)
   - [Información Sprint 3](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#informaci%C3%B3n-sprint-3)
+  - [Reflexión sobre la estimación del Sprint 2](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#reflexi%C3%B3n-sobre-la-estimaci%C3%B3n-del-sprint-2)
+  - [Gráfica de velocidad](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#gr%C3%A1fica-de-velocidad)
   - [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#historias-de-usuario-del-sprint)
   - [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#definici%C3%B3n-de-terminado)
   - [Arquitectura](Sprint-3-Arquitectura)
