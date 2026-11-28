@@ -17,10 +17,10 @@ La estrategia completa de los tres sprints está en el documento [Estrategia de 
 
 ### Objetivos
 
-| Objetivo | Qué mide | Estado al cierre (27/11) |
+| Objetivo | Qué mide | Estado al cierre (28/11) |
 |---|---|---|
-| OBJ01 · Cobertura de criterios con pruebas unitarias y de integración | Cada criterio de aceptación con al menos una prueba automatizada, con TDD | ✅ HU08 ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)), HU09 ([#112](https://github.com/dnunezd/IngSoftAppMobile/pull/112)) y HU15 ([#114](https://github.com/dnunezd/IngSoftAppMobile/pull/114)) integradas con sus pruebas; lint y pruebas unitarias en la CI de cada PR |
-| OBJ02 · Interfaz y navegación con Compose Test | Todos los estados visibles y rutas de navegación de las historias del sprint | ✅ En verde en la suite instrumentada de las tres historias |
+| OBJ01 · Cobertura de criterios con pruebas unitarias y de integración | Cada criterio de aceptación con al menos una prueba automatizada, con TDD | ◐ HU08 ([#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115)) y HU15 ([#114](https://github.com/dnunezd/IngSoftAppMobile/pull/114)): todos sus criterios tienen prueba automatizada. HU09 ([#112](https://github.com/dnunezd/IngSoftAppMobile/pull/112)): 6 de 7; el criterio "el Visitante no ve el formulario para comentar" no tiene prueba automatizada ([matriz de HU09](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU09/resultados.md#prueba-de-cada-criterio-de-aceptación)). Lint y 540 pruebas unitarias en verde en la CI |
+| OBJ02 · Interfaz y navegación con Compose Test | Todos los estados visibles y rutas de navegación de las historias del sprint | ◐ HU08 y HU15: en verde en el Nexus 5X (API 23), el Pixel 8 (API 34) y el Motorola Edge 30. HU09: su pantalla solo la recorren las pruebas de accesibilidad y de inglés; sus estados se prueban en el `ViewModel` y en las E2E, y ninguna prueba de interfaz comprueba que el Visitante no vea "Comentar álbum" |
 | OBJ03 · E2E contra el backend real | Al menos 2 escenarios por historia, con evidencia en PDF | ✅ 13 escenarios: 7 de FN08, 3 de FN09 y 3 de FN15 ([#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116)), con su PDF en `docs/pruebas/sprint-3/HUxx/e2e/` |
 | OBJ04 · Compatibilidad en versiones de Android | Suite instrumentada y verificación manual en al menos dos entornos, incluida la API 23 | ✅ Suite completa en el Nexus 5X (API 23), el Pixel 8 (API 34) y el Motorola Edge 30 (Android 14), en los PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) y [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120) |
 | OBJ05 · Reporte de resultados y defectos | Resultados en el repositorio y defectos como issues | ✅ Resultados por historia en `docs/pruebas/sprint-3/`; los hallazgos del perfilamiento siguen como issues ([#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108) a [#111](https://github.com/dnunezd/IngSoftAppMobile/issues/111)) |
@@ -51,24 +51,25 @@ La estrategia completa de los tres sprints está en el documento [Estrategia de 
 
 ✅ cubierta · ◐ cubierta en parte (ver la nota) · — no aplica o no alcanzada
 
-| HU | E2E (escenarios) | Regresión | Monkey | DroidBot | Accesibilidad | Desempeño |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| HU00 · Ingreso | ✅ 3 | ✅ | ✅ | ✅ | ✅ | ✅ ¹ |
-| HU01 · Catálogo de álbumes | ✅ 5 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| HU02 · Detalle de álbum | ✅ 3 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| HU03 · Listado de artistas | ✅ 7 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| HU04 · Detalle de artista | ✅ 7 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| HU07 · Crear álbum | ✅ 7 | ✅ | — | ◐ ² | ✅ | ✅ |
-| HU08 · Agregar canción | ✅ 7 | ³ | — | ◐ ² | ✅ | ✅ |
-| HU09 · Comentar álbum | ✅ 3 | ³ | — | ◐ ² | ✅ | ✅ |
-| HU10 · Artistas favoritos | ✅ 8 | ✅ | — | ✅ | ✅ | ✅ |
-| HU15 · Álbum a un artista | ✅ 3 | ³ | — | ◐ ² | ✅ | ✅ |
+| HU | Unitarias e interfaz | E2E (escenarios) | Regresión | Monkey | DroidBot | Accesibilidad | Desempeño |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| HU00 · Ingreso | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU00/README.md) | ✅ 3 | ✅ | ✅ | ✅ | ✅ | ✅ ¹ |
+| HU01 · Catálogo de álbumes | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU01/README.md) | ✅ 5 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU02 · Detalle de álbum | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU02/README.md) | ✅ 3 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU03 · Listado de artistas | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU03/README.md) | ✅ 7 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU04 · Detalle de artista | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-2/HU04/resultados.md) | ✅ 7 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| HU07 · Crear álbum | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-2/HU07/README.md) | ✅ 7 | ✅ | — | ◐ ² | ✅ | ✅ |
+| HU08 · Agregar canción | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU08/resultados.md) | ✅ 7 | ³ | — | ◐ ² | ✅ | ✅ |
+| HU09 · Comentar álbum | ◐ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU09/resultados.md) ⁴ | ✅ 3 | ³ | — | ◐ ² | ✅ | ✅ |
+| HU10 · Artistas favoritos | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-2/HU10/README.md) | ✅ 8 | ✅ | — | ✅ | ✅ | ✅ |
+| HU15 · Álbum a un artista | ✅ [matriz](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU15/resultados.md) | ✅ 3 | ³ | — | ◐ ² | ✅ | ✅ |
 
 1. Todos los recorridos del perfilamiento pasan por el ingreso y la pantalla de inicio.
 2. DroidBot abrió el formulario o la ventana, pero no completó el envío (ver las [limitaciones](#limitaciones-y-cómo-se-cubren)). El envío lo cubren las E2E.
 3. Son nuevas en el Sprint 3: no hay una versión anterior con qué compararlas. Sus E2E están en verde en develop (OBJ03).
+4. El criterio "el Visitante no ve el formulario para comentar" no tiene prueba automatizada, y la pantalla de comentar no tiene una clase de Compose Test propia.
 
-Las pruebas unitarias y de interfaz cubren todas las HU: su detalle por criterio está en `docs/pruebas/sprint-N/HUxx/`.
+La columna «Unitarias e interfaz» enlaza a la matriz de cada historia en `docs/pruebas/sprint-N/HUxx/`: la prueba unitaria, de interfaz y E2E de cada criterio de aceptación.
 
 ### Distribución del esfuerzo
 

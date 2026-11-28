@@ -29,6 +29,7 @@ Estado al cierre del sprint (28/11), con fechas en hora de Colombia.
 | [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121) test(regresion): regresión entre v1.1.0, v2.2.0 y develop | Regresión entre versiones | Daniel Nuñez | Integrado el 25/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45742018995) | ✅ [Ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45742621136) |
 | [#122](https://github.com/dnunezd/IngSoftAppMobile/pull/122) refactor(naming): código fuente en inglés | Todo el código | Lorena Nossa | Integrado el 26/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45918261669) | ✅ [Ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45931850934) |
 | [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123) perf(lint): micro-optimizaciones del linter de Android (SyntheticAccessor y WebP) | Desempeño | Daniel Nuñez | Integrado el 27/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46082047416) | ✅ [Ejecución](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46088992565) |
+| [#124](https://github.com/dnunezd/IngSoftAppMobile/pull/124) docs(pruebas): prueba de cada criterio de aceptación (HU00, HU03, HU04, HU08 y HU09) y nombres actualizados | Documentación de pruebas | Jeffrey Díaz | Integrado el 28/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/46179755134) | — |
 | [#119](https://github.com/dnunezd/IngSoftAppMobile/pull/119) chore(backport): llevar `main` (release v3.0.0) a `develop` | Backport | Jeffrey Díaz | Cerrado sin integrar el 28/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45932360593) | — |
 
 **Nota sobre la ejecución fallida en `develop` (25/11):** al integrar #116, el flujo falló a los 8 segundos, antes de compilar, porque Gradle no pudo descargar el plugin de Kotlin (`org.jetbrains.kotlin.android` no estaba disponible en los repositorios). No falló ninguna prueba: el mismo código pasó en el PR, y la siguiente ejecución en `develop` (la de #121) pasó con todas las pruebas.
@@ -44,5 +45,22 @@ Cada historia se desarrolló con TDD: las pruebas se escribieron antes del códi
 | HU15 · Álbum a un artista | `AssociateAlbumViewModelTest`, `ArtistRepositoryAsociarTest` | 47 | Búsqueda, "Ya asociado", un solo álbum a la vez, "Asociar" deshabilitado, error con la selección conservada, cancelar, y la asociación con `POST` para los músicos y `GET` + `PUT` para las bandas |
 
 Además, las tres historias sumaron pruebas en clases compartidas (`AlbumViewModelTest`, `ArtistDetailViewModelTest`, `RepositoriosDispatcherTest` y `AppContainerTest`). La accesibilidad y el inglés agregaron `ContrasteDePaletaTest` (7) y `ParidadDeTraduccionesTest` (3).
+
+### Prueba de cada criterio de aceptación
+
+Cada historia tiene en `docs/pruebas/` una matriz con la prueba unitaria, de interfaz y E2E de cada criterio de aceptación (OBJ01):
+
+| Sprint | Historia | Matriz |
+|---|---|---|
+| 1 | HU00 · Ingreso | [`sprint-1/HU00/README.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU00/README.md) |
+| 1 | HU01 · Catálogo de álbumes | [`sprint-1/HU01/README.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU01/README.md) |
+| 1 | HU02 · Detalle de álbum | [`sprint-1/HU02/README.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU02/README.md) |
+| 1 | HU03 · Listado de artistas | [`sprint-1/HU03/README.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-1/HU03/README.md) |
+| 2 | HU04 · Detalle de artista | [`sprint-2/HU04/resultados.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-2/HU04/resultados.md) |
+| 2 | HU07 · Crear álbum | [`sprint-2/HU07/README.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-2/HU07/README.md) |
+| 2 | HU10 · Artistas favoritos | [`sprint-2/HU10/README.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-2/HU10/README.md) |
+| 3 | HU08 · Agregar canción | [`sprint-3/HU08/resultados.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU08/resultados.md) |
+| 3 | HU09 · Comentar álbum | [`sprint-3/HU09/resultados.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU09/resultados.md) (el criterio del Visitante no tiene prueba automatizada) |
+| 3 | HU15 · Álbum a un artista | [`sprint-3/HU15/resultados.md`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU15/resultados.md) |
 
 **Nota:** las pruebas instrumentadas y E2E no corren en la CI porque necesitan un dispositivo. Sus resultados están en la [estrategia de pruebas](Sprint-3-Estrategia-Pruebas) y en [`docs/pruebas/sprint-3/`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-3) del repositorio.
