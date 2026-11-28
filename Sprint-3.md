@@ -799,8 +799,9 @@ En el PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123):
 
 ## Retrospectiva Final del Proyecto (Modelo 4 Ls)
 
-**Equipo:** Jeffrey, Michael, Daniel y Lorena  
 **Metodología:** Las 4 Ls (*Liked, Learned, Lacked, Longed for*)
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/5ad4f15d-6237-4a2c-9040-490aa86169d7" />
 
 | Categoría (4 Ls) | Diagnóstico y Experiencia Global del Proyecto | Compromisos y Lecciones de Futuro |
 | :--- | :--- | :--- |
