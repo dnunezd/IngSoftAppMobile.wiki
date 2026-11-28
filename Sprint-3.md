@@ -797,8 +797,14 @@ En el PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123):
 - Inspect Code pasó de 267 a 265 advertencias; los errores (18) y las advertencias débiles (64) no cambian. Lint con los checks por defecto (los de la CI) sigue sin errores.
 - Las pruebas unitarias pasan sin fallos (540).
 
-## Retrospectiva Sprint 3
+# Retrospectiva Final del Proyecto (Modelo 4 Ls)
 
-| Qué salió bien | Qué se puede mejorar | Acciones para el siguiente sprint |
-|---|---|---|
-| *Por completar al cierre del sprint* | *Por completar al cierre del sprint* | *Por completar al cierre del sprint* |
+**Equipo:** Jeffrey, Michael, Daniel y Lorena  
+**Metodología:** Las 4 Ls (*Liked, Learned, Lacked, Longed for*)
+
+| Categoría (4 Ls) | Diagnóstico y Experiencia Global del Proyecto | Compromisos y Lecciones de Futuro |
+| :--- | :--- | :--- |
+| **Liked** *(Lo que nos gustó)* | • **Open Spec y Arquitectura:** Definir la estructura desde el inicio dio claridad a todo el equipo.<br>• **Metodología TDD:** Desarrollo guiado por pruebas aportó gran calidad al código.<br>• **Clima laboral:** Respeto, autonomía y disposición constante para guiar y pedir ayuda.<br>• **Flexibilidad de acuerdos:** Madurez para cumplir acuerdos y alzar la mano cuando requirieron ajustes.<br>• **Evolución del Tablero:** Mejora continua en el seguimiento y uso del tablero Kanban. | Consolidar la definición temprana de arquitectura, TDD y la cultura de respeto en todos los proyectos futuros. |
+| **Learned** *(Lo que aprendimos)* | • **Creación de App End-to-End:** Experiencia real de analizar, diseñar e implementar una aplicación desde cero.<br>• **Calidad sobre "funcionar":** Las pruebas automatizadas y la arquitectura son fundamentales.<br>• **Conciencia de Recursos:** Optimizar el desarrollo considerando los recursos reales de la plataforma.<br>• **Fidelidad a Mockups:** Implementar respetando rigurosamente los diseños e indicaciones iniciales. | Aplicar la optimización de recursos y el enfoque en calidad automatizada desde la fase inicial de cada proyecto. |
+| **Lacked** *(Lo que nos faltó)* | • **Alineación de Nomenclatura:** Presencia de "spanglish" en variables, código y documentación.<br>• **Control dedicado de PRs:** Falta de un tablero o visualizador para tiempos y revisión de PRs (dependencia de Slack).<br>• **Evolución Tareas vs PRs:** Dificultad para visibilizar el avance diario cuando el trabajo gira en torno a PRs. | Definir convenciones estrictas de idioma e implementar tableros/flujos automáticos para el seguimiento de PRs. |
+| **Longed for** *(Lo que anhelamos)* | • **Código 100% en Inglés:** Escribir código, comentarios y nomenclaturas totalmente en inglés desde el primer día.<br>• **SLA y Control de PRs:** Tableros y límites de tiempo definidos para revisión y aprobación de Pull Requests.<br>• **Replicar Aprendizajes:** Llevar la madurez en TDD, CI/CD, Open Spec y colaboración a futuros desarrollos. | Adoptar el inglés como estándar de código y automatizar el control de PRs en proyectos futuros. |
