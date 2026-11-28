@@ -1,0 +1,14 @@
+## Evidencias de pruebas unitarias en GitHub Actions por PR
+
+Como en los sprints anteriores, cada historia se desarrolla en una rama `feature/*` que sale de `develop` y vuelve a ella por Pull Request (GitFlow). Cada PR ejecuta el flujo de integración continua ([`ci.yml`](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/.github/workflows/ci.yml)), con Android Lint y las pruebas unitarias, y solo se integra con *squash and merge*, el flujo en verde y la revisión de dos integrantes. Cada release pasa por una rama `release/*` que lleva la versión a `main`, donde se etiqueta: `release/3.0.0` en la semana 7 y `release/3.1.0` al cierre del sprint.
+
+| PR | Alcance | Autor | Estado al 22/11 | Resultado de la CI |
+|---|---|---|---|---|
+| [#112](https://github.com/dnunezd/IngSoftAppMobile/pull/112) feat(HU09): comentar un álbum | HU09 | Michael Mora | Integrado el 19/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/44447311209) |
+| [#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113) feat(accesibilidad): hallazgos del Accessibility Scanner, fuente ampliada y TalkBack | Accesibilidad | Daniel Nuñez | Integrado el 20/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/44649792255) |
+| [#114](https://github.com/dnunezd/IngSoftAppMobile/pull/114) feat(HU15): agregar un álbum a un artista | HU15 | Jeffrey Díaz | Integrado el 20/11 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/44668871272) |
+| [#115](https://github.com/dnunezd/IngSoftAppMobile/pull/115) Feature/hu08 asociar tracks con álbum | HU08 | Lorena Nossa | En revisión: mejoras pedidas | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/44950963628) |
+| [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) test(HU08, HU09, HU15): pruebas E2E | HU08, HU09 y HU15 | Daniel Nuñez | En revisión: depende de #115 | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45050498337) |
+| [#118](https://github.com/dnunezd/IngSoftAppMobile/pull/118) chore(release): versión 3.0.0 (Sprint 3) | Release v3.0.0 hacia `main` | Jeffrey Díaz | Integrado el 22/11 con *merge commit* | ✅ [Lint y pruebas unitarias](https://github.com/dnunezd/IngSoftAppMobile/actions/runs/45085947042) |
+
+Las pruebas instrumentadas y E2E necesitan un dispositivo, así que se corren a mano antes de integrar, en paralelo en el emulador Nexus 5X (API 23), el emulador Pixel 8 (API 34) y un Motorola Edge 30, cada uno con su propio BackVynils en Docker. Los resultados de cada historia están en `docs/pruebas/sprint-3/` del repositorio (por ejemplo, [HU15](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU15/resultados.md)).
