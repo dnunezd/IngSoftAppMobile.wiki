@@ -797,7 +797,7 @@ En el PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123):
 - Inspect Code pasó de 267 a 265 advertencias; los errores (18) y las advertencias débiles (64) no cambian. Lint con los checks por defecto (los de la CI) sigue sin errores.
 - Las pruebas unitarias pasan sin fallos (540).
 
-# Retrospectiva Final del Proyecto (Modelo 4 Ls)
+## Retrospectiva Final del Proyecto (Modelo 4 Ls)
 
 **Equipo:** Jeffrey, Michael, Daniel y Lorena  
 **Metodología:** Las 4 Ls (*Liked, Learned, Lacked, Longed for*)
