@@ -268,42 +268,44 @@ classDiagram
     class AddTrackViewModel {
         -albumId: Int
         +uiState: StateFlow~AddTrackUiState~
-        +cambiarNombre(valor: String) Unit
-        +cambiarDuracion(valor: String) Unit
+        +changeName(value: String) Unit
+        +changeDuration(value: String) Unit
         +save() Unit
     }
     class AddTrackUiState {
         <<dataclass>>
-        +nombre: String
-        +duracion: String
-        +errores: Map~TrackField, TrackError~
-        +envio: TrackSubmission
+        +name: String
+        +duration: String
+        +errors: Map~TrackField, TrackError~
+        +submission: TrackSubmission
         +albumInfo: TargetAlbumInfo?
-        +/puedeGuardar: Boolean
+        +/canSave: Boolean
     }
     class TrackSubmission {
         <<enumeration>>
-        Editando
-        Guardando
-        Agregada
-        Fallida
+        Editing
+        Saving
+        Added
+        Failed
         AlbumNotAvailable
     }
     class AlbumRepository {
         <<interface>>
-        +addTrack(albumId: Int, cancion: Track) Result~Unit~
+        +addTrack(albumId: Int, track: Track) Result~Unit~
     }
     class TrackApi {
         <<interface>>
-        +addTrack(albumId: Int, cancion: CrearTrackDto) Response~Unit~
+        +addTrack(albumId: Int, track: CrearTrackDto) Response~Unit~
     }
 
     ViewModel <|-- AddTrackViewModel
     AddTrackViewModel ..> AddTrackUiState : «create»
-    AddTrackUiState --> "1" TrackSubmission : +envio
-    AddTrackViewModel --> "1" AlbumRepository : -repositorio
+    AddTrackUiState --> "1" TrackSubmission : +submission
+    AddTrackViewModel --> "1" AlbumRepository : -repository
     AlbumRepository ..> TrackApi : «use»
 ```
+
+
 
 #### Comentar un álbum (HU09)
 
@@ -317,40 +319,40 @@ classDiagram
     }
     class AddCommentViewModel {
         -albumId: Int
-        -coleccionistaId: Int
+        -collectorId: Int
         +uiState: StateFlow~AddCommentUiState~
-        +calificar(calificacion: Int) Unit
-        +cambiarOpinion(opinion: String) Unit
+        +rate(rating: Int) Unit
+        +changeOpinion(opinion: String) Unit
         +post() Unit
         +retry() Unit
-        +pedirSalir() Unit
-        +continuarEscribiendo() Unit
-        +descartar() Unit
+        +requestExit() Unit
+        +continueWriting() Unit
+        +discard() Unit
     }
     class AddCommentUiState {
         <<dataclass>>
-        +calificacion: Int?
+        +rating: Int?
         +opinion: String
-        +confirmarDescarte: Boolean
-        +salir: Boolean
-        +/puedePublicar: Boolean
-        +/tieneBorrador: Boolean
+        +confirmDiscard: Boolean
+        +exit: Boolean
+        +/canPublish: Boolean
+        +/hasDraft: Boolean
     }
-    class CargaAlbum {
+    class AlbumLoad {
         <<interface>>
     }
-    class EnvioComment {
+    class CommentSubmission {
         <<interface>>
     }
     class NewComment {
         <<dataclass>>
-        +coleccionistaId: Int
-        +calificacion: Int
-        +descripcion: String
+        +collectorId: Int
+        +rating: Int
+        +description: String
     }
     class CommentRepository {
         <<interface>>
-        +postComment(albumId: Int, comentario: NewComment) Result~Unit~
+        +postComment(albumId: Int, comment: NewComment) Result~Unit~
     }
     class CommentRepositoryImpl {
         -dispatcher: CoroutineDispatcher
@@ -363,21 +365,21 @@ classDiagram
         <<interface>>
     }
     class ServiceAdapter {
-        +call(bloque: suspend → T) Result~T~
+        +call(block: suspend → T) Result~T~
     }
 
     ViewModel <|-- AddCommentViewModel
     AddCommentViewModel ..> AddCommentUiState : «create»
-    AddCommentUiState --> "1" CargaAlbum : +album
-    AddCommentUiState --> "1" EnvioComment : +envio
+    AddCommentUiState --> "1" AlbumLoad : +album
+    AddCommentUiState --> "1" CommentSubmission : +submission
     AddCommentViewModel ..> NewComment : «create»
-    AddCommentViewModel --> "1" CommentRepository : -comentarioRepository
+    AddCommentViewModel --> "1" CommentRepository : -commentRepository
     AddCommentViewModel --> "1" AlbumRepository : -albumRepository
     CommentRepository <|.. CommentRepositoryImpl
-    CommentRepositoryImpl --> "1" ServiceAdapter : -adaptador
+    CommentRepositoryImpl --> "1" ServiceAdapter : -adapter
     CommentRepositoryImpl --> "1" CommentApi : -api
-    note for CargaAlbum "Loading, Listo(album) y Error"
-    note for EnvioComment "Editando, Enviando, Fallido (conserva lo escrito) y Publicado"
+    note for AlbumLoad "Loading, Ready(album) and Error"
+    note for CommentSubmission "Editing, Sending, Failed (keeps what was written) and Published"
 ```
 
 #### Agregar un álbum a un artista (HU15)
@@ -391,42 +393,42 @@ classDiagram
         <<abstract>>
     }
     class AssociateAlbumViewModel {
-        -tipo: ArtistType
-        -idArtista: Int
+        -type: ArtistType
+        -artistId: Int
         +uiState: StateFlow~AssociateAlbumUiState~
-        +abrir(asociados: Set~Int~) Unit
-        +search(texto: String) Unit
+        +open(associated: Set~Int~) Unit
+        +search(text: String) Unit
         +select(id: Int) Unit
         +associate() Unit
-        +cancelar() Unit
+        +cancel() Unit
         +retryLoad() Unit
-        +asociadoNotificado() Unit
+        +associatedNotified() Unit
     }
     class AssociateAlbumUiState {
         <<dataclass>>
-        +abierta: Boolean
-        +busqueda: String
-        +seleccionado: Int?
-        +asociando: Boolean
-        +errorAlAsociar: Boolean
-        +asociados: Set~Int~
-        +albumAsociado: AlbumSummary?
-        +/visibles: List~AlbumSummary~
-        +/sinDisponibles: Boolean
-        +/puedeAsociar: Boolean
+        +open: Boolean
+        +search: String
+        +selected: Int?
+        +associating: Boolean
+        +associateError: Boolean
+        +associated: Set~Int~
+        +associatedAlbum: AlbumSummary?
+        +/visible: List~AlbumSummary~
+        +/noneAvailable: Boolean
+        +/canAssociate: Boolean
     }
-    class ListadoAsociable {
+    class AssociableList {
         <<interface>>
     }
     class ArtistType {
         <<enumeration>>
-        MUSICO
-        BANDA
+        MUSICIAN
+        BAND
     }
     class ArtistRepository {
         <<interface>>
-        +getDetail(tipo: ArtistType, id: Int) Result~ArtistDetail~
-        +associateAlbum(tipo: ArtistType, idArtista: Int, idAlbum: Int) Result~Unit~
+        +getDetail(type: ArtistType, id: Int) Result~ArtistDetail~
+        +associateAlbum(type: ArtistType, artistId: Int, albumId: Int) Result~Unit~
     }
     class AlbumRepository {
         <<interface>>
@@ -435,18 +437,18 @@ classDiagram
     class ArtistApi {
         <<interface>>
         +associateAlbumWithPerformer(id: Int, albumId: Int) Response~Unit~
-        +replaceBandAlbums(id: Int, albumes: List~IdAlbumDto~) Response~Unit~
+        +replaceBandAlbums(id: Int, albums: List~IdAlbumDto~) Response~Unit~
     }
 
     ViewModel <|-- AssociateAlbumViewModel
     AssociateAlbumViewModel ..> AssociateAlbumUiState : «create»
-    AssociateAlbumUiState --> "1" ListadoAsociable : +listado
-    AssociateAlbumViewModel --> "1" ArtistType : -tipo
-    AssociateAlbumViewModel --> "1" ArtistRepository : -artistas
-    AssociateAlbumViewModel --> "1" AlbumRepository : -albumes
+    AssociateAlbumUiState --> "1" AssociableList : +list
+    AssociateAlbumViewModel --> "1" ArtistType : -type
+    AssociateAlbumViewModel --> "1" ArtistRepository : -artists
+    AssociateAlbumViewModel --> "1" AlbumRepository : -albums
     ArtistRepository ..> ArtistApi : «use»
-    note for ListadoAsociable "Loading, Listo(albumes) y Error"
-    note for ArtistApi "Bandas: PUT con la lista completa más el nuevo, porque el POST reemplaza a los demás intérpretes del álbum"
+    note for AssociableList "Loading, Ready(albums) and Error"
+    note for ArtistApi "Bands: PUT with the full list plus the new one, because POST replaces the album's other performers"
 ```
 
 ### Diagrama de secuencia
