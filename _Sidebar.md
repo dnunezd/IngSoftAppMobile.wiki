@@ -6,6 +6,12 @@
   * [Wireframe prototipo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#wireframe-prototipo)
   * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#retrospectiva)
 * [Sprint 1](Sprint-1)
+  * [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#historias-de-usuario-del-sprint)
+  * [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#definici%C3%B3n-de-terminado)
+  * [Arquitectura](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#arquitectura)
+  * [Estrategia de pruebas](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#estrategia-de-pruebas)
+  * [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#an%C3%A1lisis-del-burndown-chart--sprint-1)
+  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#estrategia-de-pruebas)
 
 * [Sprint 2](Sprint-2)
   * [Análisis del perfilamiento](Sprint-2-Perfilamiento)
