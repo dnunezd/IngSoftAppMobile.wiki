@@ -45,6 +45,4 @@ Cada historia se desarrolló con TDD: las pruebas se escribieron antes del códi
 
 Además, las tres historias sumaron pruebas en clases compartidas (`AlbumViewModelTest`, `ArtistDetailViewModelTest`, `RepositoriosDispatcherTest` y `AppContainerTest`). La accesibilidad y el inglés agregaron `ContrasteDePaletaTest` (7) y `ParidadDeTraduccionesTest` (3).
 
-### Pruebas instrumentadas y E2E
-
-Las pruebas instrumentadas y E2E necesitan un dispositivo, así que no corren en la CI: se corren a mano antes de integrar, en paralelo en el emulador Nexus 5X (API 23), el emulador Pixel 8 (API 34) y un Motorola Edge 30, cada uno con su propio BackVynils en Docker. Los resultados de cada historia están en `docs/pruebas/sprint-3/` del repositorio: [HU08](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU08/README.md), [HU09](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU09/resultados.md) y [HU15](https://github.com/dnunezd/IngSoftAppMobile/blob/develop/docs/pruebas/sprint-3/HU15/resultados.md).
+**Nota:** las pruebas instrumentadas y E2E no corren en la CI porque necesitan un dispositivo. Sus resultados están en la [estrategia de pruebas](Sprint-3-Estrategia-Pruebas) y en [`docs/pruebas/sprint-3/`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-3) del repositorio.
