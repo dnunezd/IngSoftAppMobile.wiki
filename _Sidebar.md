@@ -36,7 +36,7 @@
   - [Buenas prácticas de memoria y para evitar ANR](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#buenas-pr%C3%A1cticas-de-memoria-y-para-evitar-anr)
   - [Perfilamiento de las HU: cómo se hizo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#perfilamiento-de-las-hu-c%C3%B3mo-se-hizo)
   - [Revisión de calidad con Lint e Inspect Code](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#revisi%C3%B3n-de-calidad-con-lint-e-inspect-code)
-   - [Revisión de calidad con Lint e Inspect Code](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#revisi%C3%B3n-de-calidad-con-lint-e-inspect-code)
+  - [Revisión de calidad con Lint e Inspect Code](Sprint-2-Lint-Inspect-Code)
   - [Resultados y análisis del perfilamiento](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#resultados-y-an%C3%A1lisis-del-perfilamiento)
   - [Análisis del perfilamiento](Sprint-2-Perfilamiento)
   - [Burndown Chart](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-2#burndownchart-sprint-2)
@@ -60,7 +60,6 @@
   - [Adopción de accesibilidad](Sprint-3-Accesibilidad)
   - [Regresión entre versiones](Sprint-3-Regresion)
   - [Análisis del perfilamiento](Sprint-3-Perfilamiento)
-  - [Revisión de calidad con Lint e Inspect Code](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#revisi%C3%B3n-de-calidad-con-lint-e-inspect-code)
   - [Revisión de calidad con Lint e Inspect Code](Sprint-3-Lint-Inspect-Code)
   - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#retrospectiva-final-del-proyecto-modelo-4-ls)
 
