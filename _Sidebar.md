@@ -49,7 +49,7 @@
   - [Arquitectura](Sprint-3-Arquitectura)
   - [Evidencias de pruebas unitarias en GitHub Actions por PR](Sprint-3-Evidencias-Pruebas-Unitarias)
   - [Estrategia de pruebas](Sprint-3-Estrategia-Pruebas)
-    - [Documento completo (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=7iR6ej)
+    - [Documento completo (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE)
     - [Técnicas, niveles y tipos](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3-Estrategia-Pruebas#t%C3%A9cnicas-niveles-y-tipos-de-prueba)
     - [Trazabilidad por HU](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3-Estrategia-Pruebas#trazabilidad-por-historia-de-usuario)
     - [Pruebas E2E de todas las HU](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3-Estrategia-Pruebas#pruebas-e2e-de-todas-las-historias-de-usuario)
