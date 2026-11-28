@@ -1,9 +1,14 @@
 ## Estrategia de pruebas del Sprint 3
 
-La estrategia completa de los tres sprints está en el documento [Estrategia de pruebas de los Sprints 1, 2 y 3 (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=7iR6ej). Esta sección resume lo que agrega el Sprint 3: sus objetivos, las técnicas de cada nivel, cómo se hacen las **pruebas de reconocimiento** (aleatorias y de exploración sistemática) y el **análisis de desempeño**, y el estado de cada objetivo al cierre.
+> 📄 **[Estrategia de pruebas de los Sprints 1, 2 y 3 · documento completo (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=7iR6ej)**
+>
+> Es el documento oficial de la estrategia: objetivos, niveles, técnicas, herramientas, inventario de pruebas, distribución del esfuerzo y resultados de los tres sprints. Esta página es su resumen del Sprint 3.
+
+Esta sección resume lo que agrega el Sprint 3: sus objetivos, las técnicas de cada nivel, cómo se hacen las **pruebas de reconocimiento** (aleatorias y de exploración sistemática) y el **análisis de desempeño**, y el estado de cada objetivo al cierre.
 
 | Sección | Contenido |
 |---|---|
+| 📄 **[Documento completo (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=7iR6ej)** | **Estrategia de pruebas de los Sprints 1, 2 y 3** |
 | [Objetivos](#objetivos) | OBJ01 a OBJ09 y su estado al cierre |
 | [Técnicas, niveles y tipos de prueba](#técnicas-niveles-y-tipos-de-prueba) | Qué técnica se usa en cada nivel y qué objetivo cubre |
 | [Trazabilidad por historia de usuario](#trazabilidad-por-historia-de-usuario) | Qué pruebas cubren cada HU |
