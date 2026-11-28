@@ -522,6 +522,7 @@ La estrategia completa de los tres sprints está en el documento [Estrategia de 
 | [Técnicas, niveles y tipos de prueba](#técnicas-niveles-y-tipos-de-prueba) | Qué técnica se usa en cada nivel y qué objetivo cubre |
 | [Trazabilidad por historia de usuario](#trazabilidad-por-historia-de-usuario) | Qué pruebas cubren cada HU |
 | [Distribución del esfuerzo](#distribución-del-esfuerzo) | Diagrama de Gantt del sprint |
+| [Pruebas E2E de todas las historias](#pruebas-e2e-de-todas-las-historias-de-usuario) | Inventario de los 53 escenarios, de HU00 a HU15 |
 | [Pruebas E2E del sprint](#pruebas-e2e-del-sprint) | Escenarios de HU08, HU09 y HU15 |
 | [Regresión entre versiones](#regresión-entre-versiones) | v1.1.0 → v2.2.0 → develop |
 | [Pruebas de reconocimiento](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática) | Plan, herramientas, resultados y limitaciones de Monkey (aleatorias) y DroidBot (exploración sistemática) |
@@ -588,6 +589,31 @@ Las pruebas unitarias y de interfaz cubren todas las HU: su detalle por criterio
 ![Distribución de esfuerzo del Sprint 3](images/gantt-sprint-3.png)
 
 La primera semana se dedicó a implementar con TDD las tres historias, a corregir los hallazgos de accesibilidad y a evaluar y ejecutar las herramientas de reconocimiento. HU08 quedó parcial: las mejoras pedidas en la revisión de su PR se hicieron al inicio de la semana 8, junto con los E2E de las tres historias, la regresión funcional de todas las historias, la segunda corrida de reconocimiento, el perfilamiento y el release final v3.1.0. La versión [v3.0.0](https://github.com/dnunezd/IngSoftAppMobile/releases/tag/v3.0.0), con HU09 y HU15, se entregó al cierre de la semana 7.
+
+### Pruebas E2E de todas las historias de usuario
+
+Todas las historias del MVP tienen pruebas E2E automatizadas con Compose Test, que interopera con Espresso. Cada prueba recorre la app desde el ingreso, como lo haría la persona. Son **53 escenarios**:
+
+- **Contra BackVynils real** (local, en Docker): los flujos completos y las validaciones.
+- **Con `MockWebServer`:** las fallas que el backend real no provoca a voluntad (backend caído y error del servidor).
+
+Cada escenario guarda su evidencia en PDF con `EvidenciaE2E`. La suite completa corre en el Nexus 5X (API 23), el Pixel 8 (API 34) y el Motorola Edge 30, y es también la base de la regresión (OBJ06).
+
+| Historia | Escenarios | Clase de prueba | Sprint | Evidencia |
+|---|---|---|:---:|---|
+| HU00 · Ingreso | `FN00-ESC01` a `ESC03` (3) | `EntryE2ETest` | 1 | [Inventario del Sprint 1](Sprint-1#inventario-pruebas-e2e---sprint-1) |
+| HU01 · Catálogo de álbumes | `FN01-ESC01` a `ESC05` (5) | `CatalogE2ETest` | 1 | [Inventario del Sprint 1](Sprint-1#inventario-pruebas-e2e---sprint-1) |
+| HU02 · Detalle de álbum | `FN02-ESC01` a `ESC03` (3) | `AlbumDetailE2ETest`, `AlbumDetailBackendRealTest` | 1 | [Inventario del Sprint 1](Sprint-1#inventario-pruebas-e2e---sprint-1) |
+| HU03 · Listado de artistas | `FN03-ESC01` a `ESC07` (7) | `ArtistsE2ETest` | 1 | [Inventario del Sprint 1](Sprint-1#inventario-pruebas-e2e---sprint-1) |
+| HU04 · Detalle de artista | `FN04-ESC01` a `ESC07` (7) | `ArtistDetailE2ETest` | 2 | [`sprint-2/HU04`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-2/HU04) (7 PDF) |
+| HU07 · Crear álbum | `FN07-ESC01` a `ESC07` (7) | `CreateAlbumE2ETest` | 2 | [`sprint-2/HU07`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-2/HU07) (7 PDF) |
+| HU08 · Agregar canción | `FN08-ESC01` a `ESC07` (7) | `AddTrackE2ETest` | 3 | [`sprint-3/HU08`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-3/HU08) (7 PDF) |
+| HU09 · Comentar álbum | `FN09-ESC01` a `ESC03` (3) | `AddCommentE2ETest` | 3 | [`sprint-3/HU09`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-3/HU09) (3 PDF) |
+| HU10 · Artistas favoritos | `FN10-ESC01` a `ESC08` (8) | `FavoriteArtistsE2ETest` | 2 | [`sprint-2/HU10`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-2/HU10) (8 PDF) |
+| HU15 · Álbum a un artista | `FN15-ESC01` a `ESC03` (3) | `AssociateAlbumE2ETest` | 3 | [`sprint-3/HU15`](https://github.com/dnunezd/IngSoftAppMobile/tree/develop/docs/pruebas/sprint-3/HU15) (3 PDF) |
+| **Total** | **53** | | | |
+
+Además, cinco clases `*SinConexionE2ETest` prueban el uso sin conexión, con lo guardado en Room. Cubren el selector de coleccionistas (HU00), el catálogo (HU01), el detalle de álbum (HU02), el listado de artistas (HU03) y los favoritos (HU10).
 
 ### Pruebas E2E del sprint
 
@@ -687,12 +713,30 @@ El análisis de desempeño mide cuánta memoria, CPU, red e hilos usa la app en 
 | Versiones comparadas | **baseline:** develop antes de las micro-optimizaciones (`d7c6034`) · **latest:** develop con ellas (`278dedc`) |
 | Dispositivos | Tres físicos: Samsung Galaxy S25 Ultra (Android 17), Motorola Edge 30 (Android 14) y Samsung Galaxy A35 5G (Android 16). El emulador Pixel 8 (API 34) se usa como referencia adicional |
 | Backend | BackVynils local en Docker, con `adb reverse tcp:3000` |
-| Recorridos | Un recorrido fijo por cada una de las 9 HU, con una espera de 3 a 5 s después de cada acción ([recorridos](Sprint-3-Perfilamiento#15-recorridos-por-hu)) |
+| Recorridos | Un recorrido fijo por cada una de las 9 HU, con una espera de 3 a 5 s después de cada acción ([recorrido de cada historia](#recorrido-de-cada-historia-de-usuario)) |
 | Preparación | Antes de cada grabación, la app se reinicia sin datos (`pm clear`) y se deshace en el backend lo que crean HU07, HU08, HU09, HU10 y HU15 |
 | Indicadores | Objetos y KB asignados por la app y en total, asignaciones por librería (Compose, Coil, OkHttp, Gson y Retrofit, Room), memoria al abrir y máxima, tiempo de CPU, CPU promedio y pico, hilos, y KB recibidos de la API |
 | Criterio de comparación | Un cambio cuenta como mejora o costo real solo si va en la misma dirección en los tres dispositivos comparables, es de al menos 3 % y lo explica un cambio de latest. Si no, se considera variación entre grabaciones |
 | Hallazgos | Cada hallazgo que no se corrige en el sprint queda como issue ([#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108) a [#111](https://github.com/dnunezd/IngSoftAppMobile/issues/111)) |
 | Cuándo y quién | Semana 8, todos los integrantes, cada uno con su dispositivo |
+
+#### Recorrido de cada historia de usuario
+
+Cada historia se perfila con el mismo recorrido en las dos versiones (baseline y latest) y en todos los dispositivos. Cada paso es una acción seguida de una espera de 3 a 5 s.
+
+| Historia | Recorrido |
+|---|---|
+| HU01 · Catálogo de álbumes | Entrar como Visitante, **Ver álbumes**, bajar hasta la mitad y hasta el final, y volver al inicio |
+| HU02 · Detalle de álbum | Abrir **Buscando América**, bajar hasta el final, volver al catálogo y **abrirlo otra vez** |
+| HU03 · Listado de artistas | **Ver artistas**, buscar `Juan` y luego `Rock`, borrar la búsqueda y bajar por la lista |
+| HU04 · Detalle de artista | Abrir **Rubén Blades**, bajar a su discografía, abrir **Buscando América** y volver dos veces |
+| HU07 · Crear álbum | Entrar como Coleccionista (Manolo Bellon), **Crear álbum**, llenar el formulario (con la URL de la portada) y guardar |
+| HU08 · Agregar canción | Entrar como Coleccionista, abrir **Poeta del pueblo**, **Agregar canción**, escribir nombre y duración y **Guardar** |
+| HU09 · Comentar álbum | Entrar como Coleccionista, abrir **A Day at the Races**, **Comentar álbum**, cuatro estrellas, escribir la opinión, **Publicar comentario** y **Aceptar** |
+| HU10 · Artistas favoritos | Entrar como Coleccionista, abrir **Queen**, **Agregar Favorito**, volver y **abrirlo otra vez** |
+| HU15 · Álbum a un artista | Entrar como Coleccionista, abrir **Rubén Blades**, **Agregar álbum**, buscar `Night`, elegir **A Night at the Opera** y **Asociar** |
+
+HU00 (ingreso) no tiene un recorrido propio: todos los recorridos pasan por el ingreso, la pantalla de inicio y, los del Coleccionista, por el selector de coleccionistas. Los resultados de cada historia en cada dispositivo están en el [análisis del perfilamiento](Sprint-3-Perfilamiento).
 
 #### Resultados
 

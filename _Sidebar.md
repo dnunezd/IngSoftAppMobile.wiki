@@ -52,6 +52,7 @@
     - [Documento completo (Word)](https://uniandes-my.sharepoint.com/:w:/g/personal/ma_morap1_uniandes_edu_co/IQAiG90_uju1RJnlNqklWpknATpIJX1v4HtSE6_3_biDTrE?e=7iR6ej)
     - [Técnicas, niveles y tipos](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#t%C3%A9cnicas-niveles-y-tipos-de-prueba)
     - [Trazabilidad por HU](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#trazabilidad-por-historia-de-usuario)
+    - [Pruebas E2E de todas las HU](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#pruebas-e2e-de-todas-las-historias-de-usuario)
     - [Pruebas E2E del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#pruebas-e2e-del-sprint)
     - [Pruebas de reconocimiento](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#pruebas-de-reconocimiento-aleatorias-y-de-exploraci%C3%B3n-sistem%C3%A1tica)
     - [Análisis de desempeño](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-3#an%C3%A1lisis-de-desempe%C3%B1o)
