@@ -109,6 +109,33 @@ La revisión con el Accessibility Scanner, la fuente ampliada al 200 % y TalkBac
 - **Primera revisión:** las ocho pantallas de los Sprints 1 y 2 (PR [#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)).
 - **Segunda revisión (24/11):** toda la app, con HU08, HU09 y HU15 (PR [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120)). Quedan dos avisos en la ventana de HU15: el fondo oscurecido de la hoja de Material y las portadas con texto impreso del backend.
 
+## Análisis del Burndown Chart – Sprint 3
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/bdf28e17-4fc4-40cf-b632-04c35d62287f" />
+
+Al revisar el Burndown Chart, se evidencia una mejora en la actualización del tablero con respecto a los sprints anteriores, ya que los cierres de actividades se reflejaron de forma más organizada y permiten identificar diferentes momentos de avance durante el sprint.
+
+El comportamiento del gráfico también coincide con la forma en que se organizó el trabajo del equipo, que se desarrolló en tres etapas principales:
+
+- **Finalización de las historias de usuario:** inicialmente, el objetivo fue terminar las HU pendientes, lo que se refleja en los primeros cierres de actividades entre el 20 y el 21 de noviembre.
+- **Pruebas E2E y de reconocimiento:** una vez finalizadas las historias de usuario, el equipo se concentró en realizar estas pruebas. Durante este periodo se observa una pausa en el cierre de actividades del tablero.
+- **Actualización de la Wiki y documentación:** finalmente, se trabajó en completar la documentación y actualizar la Wiki, lo que se refleja en los últimos cierres registrados entre el 25 y el 28 de noviembre.
+
+Aunque todavía se observan algunos periodos sin actualización, el tablero refleja mejor la organización del trabajo y permite identificar los avances correspondientes a cada etapa.
+
+### Oportunidades de mejora para el siguiente sprint
+
+A partir de esta experiencia, proponemos:
+
+1. Continuar actualizando el tablero conforme se avance en cada actividad.
+2. Mantener una mejor organización de las tareas para que los avances de cada etapa queden reflejados oportunamente.
+3. Procurar que las pruebas y la documentación también tengan un seguimiento visible dentro del tablero.
+
+### Conclusión
+
+En general, consideramos que hubo una mejora en el seguimiento y actualización del tablero durante el Sprint 3. Además, se logró completar las 16 actividades registradas, sin dejar tareas abiertas al finalizar el sprint. Esto permitió tener una mejor visibilidad del trabajo realizado y de las diferentes etapas que hicieron parte de la entrega.
+
+
 ## Retrospectiva Final del Proyecto (Modelo 4 Ls)
 
 **Metodología:** Las 4 Ls (*Liked, Learned, Lacked, Longed for*)
