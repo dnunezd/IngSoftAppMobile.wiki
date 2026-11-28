@@ -1,10 +1,12 @@
 ### [Vinilos · Equipo 9](Home)
 
 **Iteraciones**
-* [Inception](Inception)
-  * [Product Backlog](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#producto-backlog)
-  * [Wireframe prototipo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#wireframe-prototipo)
-  * [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#retrospectiva)
+- [Inception](Inception)
+  - [Listado de Historias de usuario](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#listado-de-historias-de-usuario)
+  - [Producto Backlog](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#producto-backlog)
+  - [Wireframe prototipo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#wireframe-prototipo)
+  - [Retrospectiva](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#retrospectiva)
+  - [Reuniones del equipo](https://github.com/dnunezd/IngSoftAppMobile/wiki/Inception#reuniones-del-equipo)
 * [Sprint 1](Sprint-1)
   * [Historias de usuario del sprint](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#historias-de-usuario-del-sprint)
   * [Definición de terminado](https://github.com/dnunezd/IngSoftAppMobile/wiki/Sprint-1#definici%C3%B3n-de-terminado)
