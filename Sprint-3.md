@@ -126,6 +126,81 @@ La app consume [BackVynils](https://github.com/TheSoftwareDesignLab/BackVynils).
 
 ### Diagrama de componentes
 
+Se mantiene la agrupación por **entidad del dominio**, no por historia: HU08 y HU09 se agregan a la entidad de álbumes y HU15 a la de artistas. `CommentRepository` es el único componente nuevo de la capa Model. La ventana de HU15 necesita el listado de álbumes, por eso los `ViewModel` de artistas también usan `AlbumRepository`. Las convenciones UML son las del [Sprint 1](Sprint-1#convenciones-uml-de-los-diagramas).
+
+```mermaid
+flowchart TB
+    subgraph APP["«component» App Vinilos"]
+        direction TB
+        subgraph V["«layer» View"]
+            NAV["«component»<br/>Navigation"]
+            V_ALB["«component»<br/>Albums screens<br/>HU01 · HU02 · HU07 · HU08 · HU09"]
+            V_ART["«component»<br/>Artists screens<br/>HU03 · HU04 · HU10 · HU15"]
+            V_COL["«component»<br/>Collectors screens<br/>HU00"]
+        end
+        subgraph VMS["«layer» ViewModel"]
+            SES["«component»<br/>Session"]
+            VM_ALB["«component»<br/>Albums ViewModels<br/>HU01 · HU02 · HU07 · HU08 · HU09"]
+            VM_ART["«component»<br/>Artists ViewModels<br/>HU03 · HU04 · HU15"]
+            VM_COL["«component»<br/>Collectors ViewModels<br/>HU00 · HU10"]
+        end
+        subgraph M["«layer» Model"]
+            R_COM["«component»<br/>CommentRepository"]
+            R_ALB["«component»<br/>AlbumRepository"]
+            R_ART["«component»<br/>ArtistRepository"]
+            R_COL["«component»<br/>CollectorRepository"]
+            R_FAV["«component»<br/>FavoriteRepository"]
+            I_SA(("Backend access"))
+            D_ALB["«component»<br/>AlbumDao"]
+            D_ART["«component»<br/>ArtistDao"]
+            D_COL["«component»<br/>CollectorDao"]
+            D_FAV["«component»<br/>FavoriteDao"]
+            SA["«component»<br/>ServiceAdapter"]
+            DB_LOCAL[("«database»<br/>VinilosDb (Room)")]
+            CACHE_HTTP[("«database»<br/>HTTP Cache")]
+        end
+        NAV -.->|«use»| SES
+        V_ALB -.->|«use»| VM_ALB
+        V_ART -.->|«use»| VM_ART
+        V_ART -.->|«use»| VM_COL
+        V_COL -.->|«use»| VM_COL
+        VM_ALB -.->|«use»| R_COM
+        VM_ALB -.->|«use»| R_ALB
+        VM_ART -.->|«use»<br/>HU15| R_ALB
+        VM_ART -.->|«use»| R_ART
+        VM_COL -.->|«use»| R_COL
+        VM_COL -.->|«use»| R_FAV
+        R_COM -.->|comments| I_SA
+        R_ALB -.->|/albums · tracks| I_SA
+        R_COL -.->|/collectors| I_SA
+        R_FAV -.->|favorites| I_SA
+        R_ART -.->|/musicians#nbsp;·#nbsp;/bands<br/>/performerprizes<br/>artist's albums| I_SA
+        R_ALB -..->|cache| D_ALB
+        R_ART -..->|cache| D_ART
+        R_COL -..->|cache| D_COL
+        R_FAV -..->|cache| D_FAV
+        I_SA --- SA
+        D_ALB -.->|«use»| DB_LOCAL
+        D_COL -.->|«use»| DB_LOCAL
+        D_FAV -.->|«use»| DB_LOCAL
+        D_ART -.->|«use»| DB_LOCAL
+        SA -.->|«use»| CACHE_HTTP
+    end
+    I_REST(("API REST"))
+    subgraph BACK["«subsystem» BackVynils"]
+        direction TB
+        API["«component»<br/>Vinilos Services"]
+        DB[("«database»<br/>Database")]
+        API -.->|«use»| DB
+    end
+    SA -.->|«use»| I_REST
+    I_REST --- API
+    CACHE_HTTP ~~~ I_REST
+    DB_LOCAL ~~~ I_REST
+
+
+### Diagrama de componentes
+
 Se mantiene la agrupación por **entidad del dominio**, no por historia: HU08 y HU09 se agregan a la entidad de álbumes y HU15 a la de artistas. `ComentarioRepository` es el único componente nuevo de la capa Model. La ventana de HU15 necesita el listado de álbumes, por eso los `ViewModel` de artistas también usan `AlbumRepository`. Las convenciones UML son las del [Sprint 1](Sprint-1#convenciones-uml-de-los-diagramas).
 
 ```mermaid
