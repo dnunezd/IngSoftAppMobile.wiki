@@ -537,7 +537,7 @@ La estrategia completa de los tres sprints está en el documento [Estrategia de 
 | OBJ03 · E2E contra el backend real | Al menos 2 escenarios por historia, con evidencia en PDF | ✅ 13 escenarios: 7 de FN08, 3 de FN09 y 3 de FN15 ([#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116)), con su PDF en `docs/pruebas/sprint-3/HUxx/e2e/` |
 | OBJ04 · Compatibilidad en versiones de Android | Suite instrumentada y verificación manual en al menos dos entornos, incluida la API 23 | ✅ Suite completa en el Nexus 5X (API 23), el Pixel 8 (API 34) y el Motorola Edge 30 (Android 14), en los PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/116) y [#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120) |
 | OBJ05 · Reporte de resultados y defectos | Resultados en el repositorio y defectos como issues | ✅ Resultados por historia en `docs/pruebas/sprint-3/`; los hallazgos del perfilamiento siguen como issues ([#108](https://github.com/dnunezd/IngSoftAppMobile/issues/108) a [#111](https://github.com/dnunezd/IngSoftAppMobile/issues/111)) |
-| OBJ06 · Regresión funcional de las iteraciones 1 a 3 | E2E de HU00 a HU15 en verde al cierre | ✅ Corrida el 25/11 sobre develop (`827d420`), sin regresiones ([página](Sprint-3-Regresion), [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). ⏳ Se repite sobre la v3.1.0 |
+| OBJ06 · Regresión funcional de las iteraciones 1 a 3 | E2E de HU00 a HU15 en verde al cierre | ✅ Última corrida el 25/11 sobre develop (`827d420`), que ya incluye las 9 HU: sin regresiones ([página](Sprint-3-Regresion), [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)) |
 | OBJ07 · Pruebas de reconocimiento | Aleatorias con Monkey y exploración sistemática con DroidBot, sin cierres ni ANR sin issue | ✅ Dos corridas en el Motorola Edge 30 (22/11 y 27/11). La del 27/11 alcanzó las 9 HU con DroidBot y envió 27.392 eventos con Monkey, con 0 crashes y 0 ANR ([plan y resultados](#pruebas-de-reconocimiento-aleatorias-y-de-exploración-sistemática)) |
 | OBJ08 · Revisión de accesibilidad | Accessibility Scanner en el 100 % de las pantallas, con TalkBack y fuente ampliada | ✅ Todas las pantallas: las de los Sprints 1 y 2 ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)) y las de HU08, HU09 y HU15 ([#120](https://github.com/dnunezd/IngSoftAppMobile/pull/120)) ([página](Sprint-3-Accesibilidad)) |
 | OBJ09 · Análisis de desempeño | Memoria, CPU, red e hilos de todas las historias en tres dispositivos físicos, antes y después de las micro-optimizaciones | ✅ Nueve HU en tres dispositivos físicos y un emulador, sin ANR y sin HU que empeore ([plan](#análisis-de-desempeño) y [análisis](Sprint-3-Perfilamiento)) |
@@ -579,7 +579,7 @@ La estrategia completa de los tres sprints está en el documento [Estrategia de 
 
 1. Todos los recorridos del perfilamiento pasan por el ingreso y la pantalla de inicio.
 2. DroidBot abrió el formulario o la ventana, pero no completó el envío (ver las [limitaciones](#limitaciones-y-cómo-se-cubren)). El envío lo cubren las E2E.
-3. Son nuevas en develop: no hay una versión anterior con qué compararlas. Entran en la regresión sobre la v3.1.0.
+3. Son nuevas en el Sprint 3: no hay una versión anterior con qué compararlas. Sus E2E están en verde en develop (OBJ03).
 
 Las pruebas unitarias y de interfaz cubren todas las HU: su detalle por criterio está en `docs/pruebas/sprint-N/HUxx/`.
 
@@ -601,7 +601,7 @@ Las pruebas E2E del PR [#116](https://github.com/dnunezd/IngSoftAppMobile/pull/1
 
 ### Regresión entre versiones
 
-La regresión de la v1.1.0 a la v2.2.0 y de la v2.2.0 a develop (`827d420`), con las E2E de cada versión y con un recorrido por adb, está en **[Regresión entre versiones](Sprint-3-Regresion)** (PR [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). Resultado al 25/11: ninguna prueba que pasaba deja de pasar y cada diferencia visual corresponde a algo planeado. Se repite sobre la v3.1.0.
+La regresión de la v1.1.0 a la v2.2.0 y de la v2.2.0 a develop (`827d420`), con las E2E de cada versión y con un recorrido por adb, está en **[Regresión entre versiones](Sprint-3-Regresion)** (PR [#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)). Resultado al 25/11: ninguna prueba que pasaba deja de pasar y cada diferencia visual corresponde a algo planeado. Es la última corrida de la regresión: develop (`827d420`) ya incluye las 9 HU.
 
 ### Pruebas de reconocimiento (aleatorias y de exploración sistemática)
 
