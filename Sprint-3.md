@@ -15,7 +15,7 @@
 | Pruebas de reconocimiento | • **Exploración sistemática:** DroidBot · **Aleatorias:** Monkey de Android<br>• [Resultados y herramientas evaluadas](#pruebas-de-reconocimiento)<br>• 📂 **[Evidencias (OneDrive)](https://uniandes-my.sharepoint.com/:f:/g/personal/ma_morap1_uniandes_edu_co/IgBYwe_EYlK7Q4jvhFK9CDLhAUHs2XRQaEXLKksf2ddsiPU?e=NYb04v)** (se sugiere descargar la carpeta para ver los reportes HTML) |
 | Accesibilidad | [Adopción de accesibilidad](Sprint-3-Accesibilidad): Accessibility Scanner, fuente ampliada y TalkBack ([#113](https://github.com/dnunezd/IngSoftAppMobile/pull/113)) |
 | Regresión | [Regresión entre versiones](Sprint-3-Regresion): v1.1.0 → v2.2.0 → develop (`827d420`) con las E2E de cada versión y un recorrido por adb ([#121](https://github.com/dnunezd/IngSoftAppMobile/pull/121)) |
-| Perfilamiento | Se perfilan HU08, HU09 y HU15 en la semana 8 con el mismo procedimiento del [Sprint 2](Sprint-2-Perfilamiento). |
+| Perfilamiento | [Análisis general del perfilamiento](Sprint-3-Perfilamiento): nueve HU, incluidas HU08, HU09 y HU15, en cuatro dispositivos, antes y después de las micro-optimizaciones del PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123) |
 | Calidad: Lint e Inspect Code | [Revisión de calidad con Lint e Inspect Code](#revisión-de-calidad-con-lint-e-inspect-code): Inspect Code, Lint con todos los checks y microoptimizaciones ([#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123)) |
 | Retrospectivas | • **Sprint 2:** [Retrospectiva](Sprint-2#retrospectiva-del-sprint-2), [Burndown Chart](Sprint-2#burndownchart-sprint-2) y [reflexión sobre la estimación](#reflexión-sobre-la-estimación-del-sprint-2)<br>• **Sprint 3:** [Retrospectiva](#retrospectiva-sprint-3), al cierre del sprint |
 
@@ -577,7 +577,7 @@ La revisión con el Accessibility Scanner, la fuente ampliada al 200 % y TalkBac
 
 ### Perfilamiento
 
-HU08, HU09 y HU15 se perfilan en la semana 8 en los tres dispositivos físicos, con el procedimiento del [análisis del Sprint 2](Sprint-2-Perfilamiento), y sus resultados se agregan a esta página.
+El perfilamiento de las nueve HU, incluidas HU08, HU09 y HU15, en tres dispositivos físicos y un emulador, está en **[Análisis general del perfilamiento](Sprint-3-Perfilamiento)**. Compara `develop` antes y después de las micro-optimizaciones del PR [#123](https://github.com/dnunezd/IngSoftAppMobile/pull/123). Ninguna HU empeora. El método puente `access$filtrar` desaparece de las pilas, y las ilustraciones del inicio pesan 232 KB menos sin cambiar la memoria. HU15 es la HU con más memoria del sprint.
 
 ## Revisión de calidad con Lint e Inspect Code
 
